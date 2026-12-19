@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131d">
+  <meta name="description" content="Launch Neon Gold Board 2.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Neon Gold Board 2">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <title>Neon Gold Board 2</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 0,#34304c,#10131d 58%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+    main{width:min(100%,420px);text-align:center;padding:30px 24px;border:1px solid #d8b65b55;border-radius:28px;background:#171a27dd;box-shadow:0 24px 70px #0008}
+    .mark{width:104px;height:104px;margin:0 auto 20px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#f8df91,#a87922);color:#17131a;font-size:48px;font-weight:900;box-shadow:0 10px 30px #d6ad4b44}
+    h1{font-size:27px;line-height:1.15;margin:0 0 10px}p{color:#c9cbd5;line-height:1.55;margin:0 0 24px}
+    a,button{display:block;width:100%;border:0;border-radius:15px;padding:16px 18px;font-size:17px;font-weight:750;text-decoration:none;cursor:pointer}
+    #launch{background:linear-gradient(100deg,#f2d37b,#c49332);color:#17131a}
+    #install{margin-top:12px;background:#303548;color:#fff;display:none}
+    small{display:block;margin-top:18px;color:#969baa;font-size:12px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">NG</div>
+    <h1>Neon Gold Board 2</h1>
+    <p>Your board game, ready to launch.</p>
+    <a id="launch" href="https://www.playdrop.ai/@vivekhyadav200/neon-gold-board-2-connector/studio?tab=playtest&amp;version=1.0.82" target="_blank" rel="noopener">PLAY GAME</a>
+    <button id="install" type="button">Install App</button>
+    <small>Internet connection and PlayDrop access are required to play.</small>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    let installPrompt;
+    const installButton = document.getElementById("install");
+    window.addEventListener("beforeinstallprompt", event => { event.preventDefault(); installPrompt = event; installButton.style.display = "block"; });
+    installButton.addEventListener("click", async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      installButton.style.display = "none";
+    });
+  </script>
+</body>
+</html>

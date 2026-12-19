@@ -617,7 +617,7 @@ const SAFE_POINT_CELLS=new Set([2,10,12,14,22]);
 const players={};P.forEach(p=>players[p.id]={...p,killCount:0,routeUnlocked:false,pieces:Array.from({length:4},(_,i)=>({id:i,pos:-1,centerArrivalPlayed:false}))});
 let order=['blue','green','orange','red'],turn=0,pending=[],selected=null,sound=true,music=false,animating=false,canTossAgain=false,highlightPlayer=null,movementGeneration=0,activeStepPiece=null,tossGeneration=0,returnAnimationCancel=null;
 let specialStreakPlayer=null,specialStreakValue=0,specialStreakCount=0;
-let gameStarted=false,winnerId=null,reducedMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),sfxVolume=.75,musicVolume=.14,gamePaused=false,pausedAnimations=[],pauseWaiters=[],homeArrivalSequence=0;
+let gameStarted=false,winnerId=null,reducedMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),sfxVolume=.75,musicVolume=.14,gamePaused=false,pausedAnimations=[],pauseWaiters=[],homeArrivalSequence=0,homeDepartureKey=null;
 let musicMasterNode=null,musicPadNodes=[],musicTimer=null,musicNoteIndex=0;
 const STEP_ANIMATION_MS=220;
 const LONG_MOVE_ANIMATION_MS=220;
@@ -638,10 +638,24 @@ function capturePieceLayouts(){
 }
 function homePieceLayout(items){
  const slots=[{left:9,top:9,size:36},{left:57,top:9,size:36},{left:9,top:57,size:36},{left:57,top:57,size:36}];
- if(items.length<=4){items.forEach(item=>pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,slots[item.piece.id]));return;}
- const latest=items.reduce((best,item)=>((item.piece.homeArrivalSeq||0)>(best?.piece.homeArrivalSeq||0)?item:best),null),side=items.filter(item=>item!==latest),cols=Math.ceil(side.length/2),size=Math.max(9,Math.min(26,88/cols-2));
+ if(!items.length)return;
+ const owner=items[0].p;
+ if(items.length<=4){
+  if(owner.homeExtended){
+   if(homeDepartureKey&&homeDepartureKey.cell===owner.home[0]){
+    const departed=pieceLayoutOverrides.get(homeDepartureKey.key);
+    const centre=items.find(item=>{const pos=pieceLayoutOverrides.get(item.p.id+'-'+item.piece.id);return pos&&Math.abs(pos.left-37)<3&&Math.abs(pos.top-37)<3;});
+    if(centre&&departed&&(Math.abs(departed.left-37)>3||Math.abs(departed.top-37)>3))pieceLayoutOverrides.set(centre.p.id+'-'+centre.piece.id,{...departed});
+   }
+   owner.homeExtended=false;homeDepartureKey=null;return;
+  }
+  items.forEach(item=>pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,slots[item.piece.id]));return;
+ }
+ owner.homeExtended=true;
+ const odd=items.length%2===1,latest=odd?items.reduce((best,item)=>((item.piece.homeArrivalSeq||0)>(best?.piece.homeArrivalSeq||0)?item:best),null):null;
+ const side=odd?items.filter(item=>item!==latest):items,cols=Math.ceil(side.length/2),size=Math.max(8,Math.min(26,88/cols-2));
  side.forEach((item,index)=>{const row=index<cols?0:1,col=index%cols,left=6+col*(88/Math.max(1,cols));pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,{left,top:row===0?13:61,size});});
- if(items.length%2===1&&latest)pieceLayoutOverrides.set(latest.p.id+'-'+latest.piece.id,{left:37,top:37,size:25});
+ if(odd&&latest)pieceLayoutOverrides.set(latest.p.id+'-'+latest.piece.id,{left:37,top:37,size:25});
 }
 function centerPieceLayout(items){
  const q={blue:[{left:58,top:8},{left:77,top:8},{left:58,top:27},{left:77,top:27}],red:[{left:58,top:58},{left:77,top:58},{left:58,top:77},{left:77,top:77}],orange:[{left:8,top:58},{left:27,top:58},{left:8,top:77},{left:27,top:77}],green:[{left:8,top:8},{left:27,top:8},{left:8,top:27},{left:27,top:27}]};
@@ -1109,9 +1123,10 @@ function move(id,n,indices){
   const previousCell=cellFor(players[id],piece);
   const oldToken=board.querySelector('[data-piece-key="'+id+'-'+n+'"]'),oldRect=oldToken?oldToken.getBoundingClientRect():null;
   const jumpDust=piece.pos>=0?createJumpDust(previousCell,players[id].c):null;
+  if(stepsTaken===0&&players[id].home[0]===previousCell)homeDepartureKey={cell:previousCell,key:id+"-"+n};
   advancePiecePosition(id,piece);
   stepsTaken++;pieceLayoutOverrides.set(id+'-'+n,{left:31,top:31,size:38});
-  const newCell=cellFor(players[id],piece);if(previousCell!==newCell){setCellPieceLayouts(previousCell);setCellPieceLayouts(newCell);}
+  const newCell=cellFor(players[id],piece);if(stepsTaken===1&&previousCell!==newCell)setCellPieceLayouts(previousCell);
   activeStepPiece={id,piece:n};renderBoard();
   const newToken=board.querySelector('[data-piece-key="'+id+'-'+n+'"]');
   if(newToken)sfx('step');
@@ -1183,7 +1198,7 @@ function newGame(){
  gameStarted=true;winnerId=null;gamePaused=false;document.getElementById('pause-overlay').classList.remove('show');document.getElementById('pause-button').setAttribute('aria-pressed','false');pausedAnimations=[];pauseWaiters.splice(0).forEach(resolve=>resolve());
  pieceLayoutOverrides=null;
  pieceTrails.forEach(list=>list.forEach(item=>{if(item.node.parentNode)item.node.remove()}));pieceTrails.clear();
- P.forEach(p=>{players[p.id].killCount=0;players[p.id].routeUnlocked=false;players[p.id].pieces.forEach(x=>{x.pos=-1;x.centerArrivalPlayed=false;x.homeArrivalSeq=0});});homeArrivalSequence=0;
+ P.forEach(p=>{players[p.id].killCount=0;players[p.id].routeUnlocked=false;players[p.id].pieces.forEach(x=>{x.pos=-1;x.centerArrivalPlayed=false;x.homeArrivalSeq=0});});homeArrivalSequence=0;homeDepartureKey=null;P.forEach(p=>players[p.id].homeExtended=false);
  order=['blue','green','orange','red'];let first=Math.floor(Math.random()*4);order=order.slice(first).concat(order.slice(0,first));
  movementGeneration++;tossGeneration++;turn=0;pending=[];selected=null;canTossAgain=false;highlightPlayer=null;animating=false;resetSpecialStreak();renderResults();
  stepResult.textContent='';stepResult.classList.remove('visible');coinResult.textContent='';coinResult.classList.remove('visible');coinFlipTimers.forEach(timer=>clearTimeout(timer));coinFlipTimers=[];coinWhiteState=coinEls.map(()=>true);coinEls.forEach(el=>{if(typeof el.getAnimations==='function')el.getAnimations().forEach(a=>a.cancel());paintCoin(el,true);el.style.animation='none';el.style.transition='none';el.style.transform='rotateY(0deg)'});

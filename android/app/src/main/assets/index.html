@@ -539,7 +539,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 .token.player-ready:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .token.player-ready .ready-ring{transform-origin:center}
 @media(prefers-reduced-motion:reduce){.token.player-ready:not(.token-stepping){animation:none!important;transform:none!important}.token.player-ready .ready-ring{animation:none!important;border-style:solid!important}}
-.token{transition:none!important}.token.token-stepping{will-change:transform!important;filter:none!important}.corner-cointray{perspective:700px!important}.coin{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;isolation:auto!important;transform-style:preserve-3d!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transform-origin:center center!important;will-change:transform!important}.coin::before,.coin::after{content:none!important;display:none!important}.coin-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;border:2px solid #c8d1dc!important;border-radius:50%!important;background:radial-gradient(circle at 30% 22%,#fff 0%,#f3f6f9 48%,#c8d2df 100%)!important;color:#152338!important;font-size:clamp(16px,4.2vw,20px)!important;font-weight:1000!important;line-height:1!important;box-shadow:inset 0 2px 3px #fff,inset 0 -4px 7px #8693a5,0 3px 5px #000a!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;pointer-events:none!important}.coin-face.front{transform:rotateY(0deg)!important}.coin-face.back{transform:rotateY(180deg)!important}.coin-face.is-black{background:radial-gradient(circle at 30% 22%,#687486 0%,#303b4c 48%,#101722 100%)!important;border-color:#697587!important;color:#fff!important;box-shadow:inset 0 2px 3px #aab5c5,inset 0 -4px 7px #05080d,0 3px 6px #000b!important}
+.token{transition:none!important;will-change:transform;transform:translateZ(0);backface-visibility:hidden}.token.token-stepping{will-change:transform!important;filter:none!important}.corner-cointray{perspective:700px!important}.coin{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;isolation:auto!important;transform-style:preserve-3d!important;backface-visibility:visible!important;-webkit-backface-visibility:visible!important;transform-origin:center center!important;will-change:transform!important}.coin::before,.coin::after{content:none!important;display:none!important}.coin-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;border:2px solid #c8d1dc!important;border-radius:50%!important;background:radial-gradient(circle at 30% 22%,#fff 0%,#f3f6f9 48%,#c8d2df 100%)!important;color:#152338!important;font-size:clamp(16px,4.2vw,20px)!important;font-weight:1000!important;line-height:1!important;box-shadow:inset 0 2px 3px #fff,inset 0 -4px 7px #8693a5,0 3px 5px #000a!important;backface-visibility:hidden!important;-webkit-backface-visibility:hidden!important;pointer-events:none!important}.coin-face.front{transform:rotateY(0deg)!important}.coin-face.back{transform:rotateY(180deg)!important}.coin-face.is-black{background:radial-gradient(circle at 30% 22%,#687486 0%,#303b4c 48%,#101722 100%)!important;border-color:#697587!important;color:#fff!important;box-shadow:inset 0 2px 3px #aab5c5,inset 0 -4px 7px #05080d,0 3px 6px #000b!important}
 
 /* Keep animated game layers isolated from the board's layout and paint. */
 .coin{contain:layout paint!important}
@@ -662,18 +662,41 @@ function preloadAudio(){
  });
 }
 function playClip(name,volume=.35,rate=1){
- if(!sound)return;
+ if(!sound||sfxVolume<=0)return;
+ const ctx=getCaptureAudioContext();if(!ctx)return;
  try{
-  const pool=audioPools[name];
-  if(!pool||!pool.length)return;
-  const index=audioCursors[name]++%pool.length;
-  const audio=pool[index];
-  audio.pause();
-  try{audio.currentTime=0}catch(e){}
-  audio.volume=Math.max(0,Math.min(1,volume*sfxVolume));
-  audio.playbackRate=Math.max(.5,Math.min(3,rate));
-  const promise=audio.play();
-  if(promise&&typeof promise.catch==="function")promise.catch(()=>{});
+  const now=ctx.currentTime,level=Math.max(.0001,Math.min(.8,volume*sfxVolume));
+  const master=ctx.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(level,now+.008);master.connect(ctx.destination);
+  const tone=(freq,endFreq,dur,wave='sine',delay=0,amp=1)=>{
+   const o=ctx.createOscillator(),g=ctx.createGain();o.type=wave;
+   o.frequency.setValueAtTime(freq*rate,now+delay);o.frequency.exponentialRampToValueAtTime(Math.max(30,endFreq*rate),now+delay+dur);
+   g.gain.setValueAtTime(.0001,now+delay);g.gain.linearRampToValueAtTime(amp,now+delay+.006);g.gain.exponentialRampToValueAtTime(.0001,now+delay+dur);
+   o.connect(g);g.connect(master);o.start(now+delay);o.stop(now+delay+dur+.01);
+   o.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}};
+  };
+  const notes={
+   click:[[740,520,.055,'sine',0,.28]],
+   diceRoll:[[210,110,.28,'triangle',0,.24],[430,170,.22,'sawtooth',.04,.10],[280,120,.20,'triangle',.13,.16],[390,160,.18,'sawtooth',.23,.08]],
+   step:[[560,330,.075,'sine',0,.42]],
+   pieceLand:[[390,210,.13,'triangle',0,.34],[620,470,.11,'sine',.035,.16]],
+   coinLand:[[330,190,.15,'triangle',0,.3],[660,510,.12,'sine',.025,.18]],
+   result:[[523,660,.13,'sine',0,.30],[659,784,.16,'sine',.10,.24],[784,988,.20,'sine',.21,.20]],
+   extra:[[587,740,.12,'sine',0,.28],[784,988,.18,'sine',.09,.22]],
+   success:[[523,659,.16,'sine',0,.25],[659,784,.18,'sine',.12,.25],[784,1047,.25,'sine',.25,.23]],
+   finish:[[440,660,.18,'sine',0,.25],[660,880,.22,'sine',.12,.22]],
+   start:[[392,523,.15,'sine',0,.24],[523,659,.18,'sine',.12,.22]],
+   portalOpen:[[440,660,.12,'sine',0,.20],[660,880,.17,'sine',.08,.20]],
+   portalClose:[[660,440,.12,'sine',0,.18],[440,330,.13,'sine',.08,.14]],
+   capture:[[180,90,.20,'triangle',0,.34],[520,360,.16,'sine',.04,.15]],
+   slide:[[620,300,.15,'sine',0,.16]],
+   turnWhoosh:[[300,620,.20,'triangle',0,.14]],
+   turnCue:[[523,659,.15,'sine',0,.20],[659,784,.18,'sine',.10,.20]],
+   invalid:[[240,150,.13,'triangle',0,.22]]
+  };
+  (notes[name]||notes.click).forEach(n=>tone(...n));
+  const total=Math.max(...(notes[name]||notes.click).map(n=>n[4]+n[2]))+.04;
+  master.gain.setValueAtTime(level,now);master.gain.setTargetAtTime(.0001,now+total-.04,.025);
+  setTimeout(()=>{try{master.disconnect()}catch(e){}},Math.ceil(total*1000)+120);
  }catch(e){}
 }
 function playStepTick(){
@@ -725,7 +748,7 @@ function playTurnHandoff(){
  if(!sound)return;
  playClip("turnCue",.28,1);
 }
-preloadAudio();
+// All sound effects are synthesized locally so they work fully offline.
 let captureAudioContext=null;
 function getCaptureAudioContext(){
  try{

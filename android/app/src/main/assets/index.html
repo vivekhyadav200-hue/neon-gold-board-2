@@ -574,8 +574,8 @@ let order=['blue','green','orange','red'],turn=0,pending=[],selected=null,sound=
 let specialStreakPlayer=null,specialStreakValue=0,specialStreakCount=0;
 let gameStarted=false,winnerId=null,reducedMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),sfxVolume=.75,musicVolume=.14;
 let musicMasterNode=null,musicPadNodes=[],musicTimer=null,musicNoteIndex=0;
-const STEP_ANIMATION_MS=252;
-const LONG_MOVE_ANIMATION_MS=188;
+const STEP_ANIMATION_MS=225;
+const LONG_MOVE_ANIMATION_MS=205;
 const STEP_GAP_MS=0;
 const TURN_HANDOFF_DELAY_MS=260;
 const board=document.getElementById('board'),status=document.getElementById('status'),coinEls=[...document.querySelectorAll('.coin')],stepResult=document.getElementById('step-result');
@@ -680,7 +680,7 @@ function playClip(name,volume=.35,rate=1){
    step:[[560,330,.075,'sine',0,.42]],
    pieceLand:[[390,210,.13,'triangle',0,.34],[620,470,.11,'sine',.035,.16]],
    coinLand:[[330,190,.15,'triangle',0,.3],[660,510,.12,'sine',.025,.18]],
-   result:[[523,660,.13,'sine',0,.30],[659,784,.16,'sine',.10,.24],[784,988,.20,'sine',.21,.20]],
+   result:[[520,620,.10,'sine',0,.18],[620,740,.12,'sine',.10,.16]],
    extra:[[587,740,.12,'sine',0,.28],[784,988,.18,'sine',.09,.22]],
    success:[[523,659,.16,'sine',0,.25],[659,784,.18,'sine',.12,.25],[784,1047,.25,'sine',.25,.23]],
    finish:[[440,660,.18,'sine',0,.25],[660,880,.22,'sine',.12,.22]],
@@ -869,7 +869,7 @@ function refresh(){
  status.textContent='';
 }
 function result(n){return n===0?8:n}
-async function toss(id){if(!gameStarted||winnerId||id!==current()||(pending.length>0&&!canTossAgain)||animating)return;canTossAgain=false;animating=true;selected=null;highlightPlayer=null;renderBoard();const tossId=++tossGeneration;diceRoll();coinFlipTimers.forEach(clearTimeout);coinFlipTimers=[];const start=coinEls.map(el=>!el.classList.contains('coin-black')),faces=coinEls.map(()=>Math.random()<.5),white=faces.filter(Boolean).length,duration=reducedMotion?420:1600;status.textContent=players[id].name+' is tossing…';P.forEach(p=>{document.getElementById('toss-'+p.id).disabled=true});const animations=[],fallbacks=[];coinEls.forEach((el,i)=>{if(el.getAnimations)el.getAnimations().forEach(a=>a.cancel());paintCoin(el,start[i]);el.style.animation='none';el.style.transition='none';el.style.transform='rotateY(0deg)';const flips=start[i]===faces[i]?8:9,angle=flips*180;if(el.animate)animations.push(el.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration,easing:'linear',fill:'forwards'}));else{void el.offsetWidth;el.style.transition='transform '+duration+'ms linear';el.style.transform='rotateY('+angle+'deg)';fallbacks.push(new Promise(resolve=>setTimeout(resolve,duration)));}});await Promise.all([...animations.map(a=>a.finished.catch(()=>null)),...fallbacks]);if(tossId!==tossGeneration){animations.forEach(a=>{try{a.cancel();}catch(e){}});return;}coinFlipTimers.forEach(clearTimeout);coinFlipTimers=[];coinEls.forEach((el,i)=>{paintCoin(el,faces[i]);el.style.transform='rotateY(0deg)';el.style.transition='none';});coinWhiteState=faces.slice();animations.forEach(a=>{try{a.cancel();}catch(e){}});const steps=result(white);pending.push({steps,white});let cancelForTriple=false;if(steps===4||steps===8){if(specialStreakPlayer===id&&specialStreakValue===steps)specialStreakCount++;else{specialStreakPlayer=id;specialStreakValue=steps;specialStreakCount=1;}cancelForTriple=specialStreakCount>=3;canTossAgain=true;}else{resetSpecialStreak();canTossAgain=false;}sfx('result');animating=false;if(cancelForTriple){pending=[];selected=null;canTossAgain=false;highlightPlayer=null;resetSpecialStreak();renderResults();renderBoard();turn=(turn+1)%4;refresh();playTurnHandoff();return;}highlightPlayer=id;renderResults();renderBoard();refresh();const faceText=faces.map(x=>x?'W':'B').join(' / ');status.textContent=players[id].name+': '+faceText+' - '+steps+' steps. '+(canTossAgain?'Tap a piece to move OR toss again.':'Tap a piece to open the move portal.');}
+async function toss(id){if(!gameStarted||winnerId||id!==current()||(pending.length>0&&!canTossAgain)||animating)return;canTossAgain=false;animating=true;selected=null;highlightPlayer=null;renderBoard();const tossId=++tossGeneration;diceRoll();coinFlipTimers.forEach(clearTimeout);coinFlipTimers=[];const start=coinEls.map(el=>!el.classList.contains('coin-black')),faces=coinEls.map(()=>Math.random()<.5),white=faces.filter(Boolean).length,duration=reducedMotion?420:1600;status.textContent=players[id].name+' is tossing…';P.forEach(p=>{document.getElementById('toss-'+p.id).disabled=true});coinEls.forEach((el,i)=>{if(el.getAnimations)el.getAnimations().forEach(a=>{try{a.cancel()}catch(e){}});paintCoin(el,start[i]);el.style.transition='none';el.style.transform='translateZ(0) rotateY(0deg)';el.style.willChange='transform';});void coinEls[0].offsetWidth;coinEls.forEach((el,i)=>{const flips=start[i]===faces[i]?8:9,angle=flips*180;el.style.transition='transform '+duration+'ms linear';el.style.transform='translateZ(0) rotateY('+angle+'deg)';});await new Promise(resolve=>setTimeout(resolve,duration+80));if(tossId!==tossGeneration){coinEls.forEach(el=>{el.style.transition='none';el.style.transform='translateZ(0) rotateY(0deg)';});return;}coinFlipTimers.forEach(clearTimeout);coinFlipTimers=[];coinEls.forEach((el,i)=>{paintCoin(el,faces[i]);el.style.transition='none';el.style.transform='translateZ(0) rotateY(0deg)';el.style.willChange='auto';});coinWhiteState=faces.slice();const steps=result(white);pending.push({steps,white});let cancelForTriple=false;if(steps===4||steps===8){if(specialStreakPlayer===id&&specialStreakValue===steps)specialStreakCount++;else{specialStreakPlayer=id;specialStreakValue=steps;specialStreakCount=1;}cancelForTriple=specialStreakCount>=3;canTossAgain=true;}else{resetSpecialStreak();canTossAgain=false;}sfx('result');animating=false;if(cancelForTriple){pending=[];selected=null;canTossAgain=false;highlightPlayer=null;resetSpecialStreak();renderResults();renderBoard();turn=(turn+1)%4;refresh();playTurnHandoff();return;}highlightPlayer=id;renderResults();renderBoard();refresh();const faceText=faces.map(x=>x?'W':'B').join(' / ');status.textContent=players[id].name+': '+faceText+' - '+steps+' steps. '+(canTossAgain?'Tap a piece to move OR toss again.':'Tap a piece to open the move portal.');}
 function canStartToss(id){return gameStarted&&!winnerId&&id===current()&&!(pending.length>0&&!canTossAgain)&&!animating;}
 function pressTossControl(id,source){
  const panel=document.getElementById('panel-'+id),button=document.getElementById('toss-'+id);
@@ -1078,66 +1078,38 @@ function move(id,n,indices){
   activeStepPiece={id,piece:n};renderBoard();
   const newToken=board.querySelector('[data-piece-key="'+id+'-'+n+'"]');
   if(newToken)sfx('step');
-  if(oldRect&&newToken&&typeof newToken.animate==='function'){
-   const newRect=newToken.getBoundingClientRect(),dx=oldRect.left+oldRect.width/2-(newRect.left+newRect.width/2),dy=oldRect.top+oldRect.height/2-(newRect.top+newRect.height/2);
-   let advanced=false,watchdog=null,fallbackStarted=false;
-   const advance=()=>{
-    if(advanced)return;
-    advanced=true;
-    if(watchdog!==null)clearTimeout(watchdog);
-    if(fallbackStarted){newToken.style.transition='';newToken.style.transform='';}
-    scheduleNextStep();
-   };
-   const startFallback=()=>{
-    if(advanced||fallbackStarted)return;
-    fallbackStarted=true;
-    if(watchdog!==null)clearTimeout(watchdog);
+  if(oldRect&&newToken){
+    const newRect=newToken.getBoundingClientRect();
+    const dx=oldRect.left+oldRect.width/2-(newRect.left+newRect.width/2);
+    const dy=oldRect.top+oldRect.height/2-(newRect.top+newRect.height/2);
+    let advanced=false,watchdog=null;
+    const onEnd=event=>{
+     if(event.target!==newToken||event.propertyName!=='transform'||advanced)return;
+     advanced=true;if(watchdog!==null)clearTimeout(watchdog);
+     newToken.removeEventListener('transitionend',onEnd);
+     newToken.style.transition='none';newToken.style.transform='translate3d(0,0,0) scale(1)';
+     scheduleNextStep();
+    };
     newToken.style.transition='none';
-    newToken.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale(.965)';
+    newToken.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale(.97)';
+    newToken.style.willChange='transform';
     void newToken.offsetWidth;
+    newToken.addEventListener('transitionend',onEnd);
     const begin=()=>{
      if(generation!==movementGeneration||advanced)return;
-     newToken.style.transition='transform '+stepDuration+'ms cubic-bezier(.2,.72,.25,1)';
-     newToken.style.transform='translate3d(0,-2px,0) scale(1.015)';
+     newToken.style.transition='transform '+stepDuration+'ms cubic-bezier(.22,.68,.28,1)';
+     newToken.style.transform='translate3d(0,0,0) scale(1)';
     };
-    const onFallbackEnd=event=>{
-     if(event.target!==newToken||event.propertyName!=='transform')return;
-     newToken.removeEventListener('transitionend',onFallbackEnd);
-     advance();
-    };
-    newToken.addEventListener('transitionend',onFallbackEnd);
-    if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>{if(generation===movementGeneration)begin()});
-    else setTimeout(begin,0);
-    watchdog=setTimeout(advance,stepDuration+110);
-   };
-   const animation=newToken.animate([
-    {transform:'translate3d('+dx+'px,'+dy+'px,0) scale(.965)',offset:0},
-    {transform:'translate3d(0,-3px,0) scale(1.018)',offset:.38},
-    {transform:'translate3d(0,-1px,0) scale(1.008)',offset:.78},
-    {transform:'translate3d(0,0,0) scale(1)',offset:1}
-   ],{duration:stepDuration,easing:'cubic-bezier(.2,.72,.25,1)',fill:'none'});
-   animation.onfinish=()=>{if(!fallbackStarted)advance();};
-   /* Replay a cancelled step with a CSS transition instead of skipping it. */
-   animation.oncancel=()=>{if(!advanced)startFallback();};
-   watchdog=setTimeout(()=>{
-    if(advanced||fallbackStarted)return;
-    try{animation.finish();}catch(e){startFallback();return;}
-    advance();
-   },stepDuration+110);
-   return;
-  }
-  if(oldRect&&newToken){
-   const newRect=newToken.getBoundingClientRect(),dx=oldRect.left+oldRect.width/2-(newRect.left+newRect.width/2),dy=oldRect.top+oldRect.height/2-(newRect.top+newRect.height/2);
-   newToken.style.transition='none';newToken.style.transform='translate3d('+dx+'px,'+dy+'px,0) scale(.94)';void newToken.offsetWidth;
-   let advanced=false,watchdog=null;
-   const advance=()=>{if(advanced)return;advanced=true;if(watchdog!==null)clearTimeout(watchdog);newToken.style.transition='';newToken.style.transform='';scheduleNextStep();};
-   const beginFallback=()=>{if(generation!==movementGeneration)return;newToken.style.transition='transform '+stepDuration+'ms cubic-bezier(.22,.68,.28,1)';newToken.style.transform='translate3d(0,-2px,0) scale(1.015)';};
-   newToken.addEventListener('transitionend',function onStepEnd(event){if(event.target!==newToken||event.propertyName!=='transform')return;newToken.removeEventListener('transitionend',onStepEnd);advance();},{once:false});
-   if(typeof requestAnimationFrame==='function')requestAnimationFrame(beginFallback);else beginFallback();
-   watchdog=setTimeout(advance,stepDuration+110);
-   return;
-  }
-  setTimeout(()=>{scheduleNextStep();},stepDuration);
+    if(typeof requestAnimationFrame==='function')requestAnimationFrame(begin);else setTimeout(begin,16);
+    watchdog=setTimeout(()=>{
+     if(advanced)return;
+     advanced=true;newToken.removeEventListener('transitionend',onEnd);
+     newToken.style.transition='none';newToken.style.transform='translate3d(0,0,0) scale(1)';
+     scheduleNextStep();
+    },stepDuration+420);
+    return;
+   }
+   setTimeout(()=>{scheduleNextStep();},stepDuration);
  }
  tick();
 }

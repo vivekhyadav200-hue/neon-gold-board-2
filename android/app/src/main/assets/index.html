@@ -1082,7 +1082,7 @@ function move(id,n,indices){
  const reachesCenter=innerUnlockedAtStart&&piece.pos<23&&targetPosition===23&&!piece.centerArrivalPlayed;
  function completeLanding(wasCapture,victimId){
   if(generation!==movementGeneration)return;
-  if(wasCapture){players[id].killCount=(players[id].killCount||0)+1;players[id].routeUnlocked=true;if(victimId)resetRouteIfAllHome(victimId);}
+  if(wasCapture){players[id].killCount=(players[id].killCount||0)+1;players[id].routeUnlocked=true;if(victimId)resetRouteIfAllHome(victimId);sfx('capture');}
   const destinationCell=cellFor(players[id],piece);setCellPieceLayouts(destinationCell);renderBoard();
   if(reachesCenter){piece.centerArrivalPlayed=true;canTossAgain=true;sfx('finish');}
   status.textContent=wasCapture?players[id].name+' captured one opponent piece!':players[id].name+(reachesCenter?' reached the center!':' piece landed.');
@@ -1123,7 +1123,7 @@ function move(id,n,indices){
     const finishStep=()=>{
      if(advanced||generation!==movementGeneration)return;
      advanced=true;newToken.style.transform='translateZ(0)';
-     try{if(animation&&animation.playState!=='finished')animation.cancel()}catch(e){}
+     try{if(animation)animation.cancel()}catch(e){}
      if(SAFE_POINT_CELLS.has(newCell))sfx('safe');
      scheduleNextStep();
     };

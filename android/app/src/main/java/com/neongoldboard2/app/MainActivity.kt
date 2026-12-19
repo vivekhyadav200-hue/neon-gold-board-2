@@ -4,6 +4,7 @@ import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
@@ -12,6 +13,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
+    private var gameWebView: WebView? = null
     private val gold = Color.rgb(232,199,122)
     private val bg = Color.rgb(7,17,27)
 
@@ -68,16 +70,42 @@ class MainActivity : Activity() {
         root.addView(back, LinearLayout.LayoutParams(-1, -2))
         val web = WebView(this).apply {
             setBackgroundColor(bg)
+            setLayerType(View.LAYER_TYPE_HARDWARE, null)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = true
             settings.allowContentAccess = false
             settings.loadsImagesAutomatically = true
+            settings.mediaPlaybackRequiresUserGesture = false
+            settings.offscreenPreRaster = true
+            settings.cacheMode = android.webkit.WebSettings.LOAD_CACHE_ELSE_NETWORK
             webViewClient = WebViewClient()
             loadUrl("file:///android_asset/index.html")
         }
+        gameWebView = web
         root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
         setContentView(root)
+    }
+
+    override fun onResume() {
+        super.onResume()
+        gameWebView?.onResume()
+    }
+
+    override fun onPause() {
+        gameWebView?.onPause()
+        super.onPause()
+    }
+
+    override fun onDestroy() {
+        gameWebView?.apply {
+            stopLoading()
+            loadUrl("about:blank")
+            removeAllViews()
+            destroy()
+        }
+        gameWebView = null
+        super.onDestroy()
     }
 
     @Deprecated("Deprecated in Android API")

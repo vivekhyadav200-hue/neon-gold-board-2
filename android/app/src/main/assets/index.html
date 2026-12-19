@@ -647,8 +647,9 @@ function homePieceLayout(items){
     const centre=items.find(item=>{const pos=pieceLayoutOverrides.get(item.p.id+'-'+item.piece.id);return pos&&Math.abs(pos.left-37)<3&&Math.abs(pos.top-37)<3;});
     if(centre&&departed&&(Math.abs(departed.left-37)>3||Math.abs(departed.top-37)>3))pieceLayoutOverrides.set(centre.p.id+'-'+centre.piece.id,{...departed});
    }
-   owner.homeExtended=false;homeDepartureKey=null;return;
+   owner.homeExtended=false;owner.homeCustom=true;homeDepartureKey=null;return;
   }
+  if(owner.homeCustom)return;
   items.forEach(item=>pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,slots[item.piece.id]));return;
  }
  owner.homeExtended=true;
@@ -1198,7 +1199,7 @@ function newGame(){
  gameStarted=true;winnerId=null;gamePaused=false;document.getElementById('pause-overlay').classList.remove('show');document.getElementById('pause-button').setAttribute('aria-pressed','false');pausedAnimations=[];pauseWaiters.splice(0).forEach(resolve=>resolve());
  pieceLayoutOverrides=null;
  pieceTrails.forEach(list=>list.forEach(item=>{if(item.node.parentNode)item.node.remove()}));pieceTrails.clear();
- P.forEach(p=>{players[p.id].killCount=0;players[p.id].routeUnlocked=false;players[p.id].pieces.forEach(x=>{x.pos=-1;x.centerArrivalPlayed=false;x.homeArrivalSeq=0});});homeArrivalSequence=0;homeDepartureKey=null;P.forEach(p=>players[p.id].homeExtended=false);
+ P.forEach(p=>{players[p.id].killCount=0;players[p.id].routeUnlocked=false;players[p.id].pieces.forEach(x=>{x.pos=-1;x.centerArrivalPlayed=false;x.homeArrivalSeq=0});});homeArrivalSequence=0;homeDepartureKey=null;P.forEach(p=>{players[p.id].homeExtended=false;players[p.id].homeCustom=false;});
  order=['blue','green','orange','red'];let first=Math.floor(Math.random()*4);order=order.slice(first).concat(order.slice(0,first));
  movementGeneration++;tossGeneration++;turn=0;pending=[];selected=null;canTossAgain=false;highlightPlayer=null;animating=false;resetSpecialStreak();renderResults();
  stepResult.textContent='';stepResult.classList.remove('visible');coinResult.textContent='';coinResult.classList.remove('visible');coinFlipTimers.forEach(timer=>clearTimeout(timer));coinFlipTimers=[];coinWhiteState=coinEls.map(()=>true);coinEls.forEach(el=>{if(typeof el.getAnimations==='function')el.getAnimations().forEach(a=>a.cancel());paintCoin(el,true);el.style.animation='none';el.style.transition='none';el.style.transform='rotateY(0deg)'});

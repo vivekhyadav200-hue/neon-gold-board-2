@@ -997,7 +997,7 @@ async function toss(id){
  if(!gameStarted||winnerId||id!==current()||(pending.length>0&&!canTossAgain)||animating)return;
  canTossAgain=false;animating=true;turnGlowConsumed=true;selected=null;highlightPlayer=null;
  const panel=document.getElementById('panel-'+id);if(panel)panel.classList.add('tossing');
- renderBoard();const tossId=++tossGeneration;diceRoll();
+ renderBoard();refresh();const tossId=++tossGeneration;diceRoll();
  coinFlipTimers.forEach(clearTimeout);coinFlipTimers=[];
  const start=coinEls.map(el=>!el.classList.contains('coin-black')),faces=coinEls.map(()=>Math.random()<.5),white=faces.filter(Boolean).length,duration=1600,animations=[];
  status.textContent=players[id].name+' is tossing…';

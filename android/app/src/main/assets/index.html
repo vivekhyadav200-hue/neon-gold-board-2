@@ -981,7 +981,7 @@ async function toss(id){
  P.forEach(p=>{document.getElementById('toss-'+p.id).disabled=true;});
  coinEls.forEach((el,i)=>{if(el.getAnimations)el.getAnimations().forEach(a=>{try{a.cancel()}catch(e){}});paintCoin(el,start[i]);el.style.transition='none';el.style.transform='rotateY(0deg)';el.style.willChange='transform';});
  void coinEls[0].offsetWidth;
- coinEls.forEach((el,i)=>{const flips=start[i]===faces[i]?24:27,angle=flips*180;if(typeof el.animate==='function')animations.push(el.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration,easing:'linear',fill:'forwards'}));else{el.style.transition='transform '+duration+'ms linear';el.style.transform='rotateY('+angle+'deg)';}});
+ coinEls.forEach((el,i)=>{const flips=27,angle=flips*180;if(typeof el.animate==='function')animations.push(el.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration,easing:'linear',fill:'forwards'}));else{el.style.transition='transform '+duration+'ms linear';el.style.transform='rotateY('+angle+'deg)';}});
  if(animations.length)await Promise.all(animations.map(a=>a.finished.catch(()=>null)));else await new Promise(resolve=>setTimeout(resolve,duration));await waitWhilePaused();
  if(tossId!==tossGeneration){animations.forEach(a=>{try{a.cancel()}catch(e){}});return;}
  animations.forEach(a=>{try{a.cancel()}catch(e){}});
@@ -1192,7 +1192,7 @@ function move(id,n,indices){
     }
     return;
    }
-   setTimeout(()=>{clearJumpDust(jumpDust);if(SAFE_POINT_CELLS.has(newCell))sfx('safe');scheduleNextStep()},stepDuration);
+   setTimeout(()=>{clearJumpDust(jumpDust);sfx('step');if(SAFE_POINT_CELLS.has(newCell))sfx('safe');scheduleNextStep()},stepDuration);
  }
  tick();
 }

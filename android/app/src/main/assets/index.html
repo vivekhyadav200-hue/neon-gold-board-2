@@ -630,6 +630,28 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  .token.player-ready .ready-ring{animation:none!important}
 }
 
+
+/* Premium player selection, pause portal, and piece indicator finishing */
+.player-select-ui{margin:16px 0 2px;padding:14px;border:1px solid #d8b96f88;border-radius:17px;background:linear-gradient(145deg,#10243aee,#071421ee);box-shadow:inset 0 1px 0 #fff2,0 8px 24px #0007}
+.player-count-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.player-count-options button,.pair-options button{min-height:46px;border:1px solid #8c713c;border-radius:12px;background:linear-gradient(145deg,#253b53,#0e1d2c);color:#f7e6b7;font-size:11px;font-weight:950;letter-spacing:.04em;box-shadow:inset 0 1px 0 #ffffff22,0 4px 10px #0006;transition:transform .16s,box-shadow .16s,border-color .16s}
+.player-count-options button.chosen,.pair-options button.chosen{border-color:#ffe08a;background:linear-gradient(145deg,#f4d47f,#9d6d25);color:#142033;box-shadow:0 0 0 2px #e8c77a33,0 0 18px #e8c77a88,inset 0 1px 0 #fff9}
+.pair-options{display:grid;gap:8px;margin-top:11px}.pair-options button{min-height:42px;font-size:12px}
+#player-select-note{margin:10px 0 0!important;color:#c9d8e8!important;font-size:11px!important}
+.pause-overlay{background:radial-gradient(ellipse at 50% 42%,#153452dd 0%,#030912f5 72%)!important;backdrop-filter:blur(15px) saturate(1.35)!important}
+.pause-card{position:relative;overflow:hidden;width:min(360px,100%)!important;padding:27px 21px 21px!important;border:1px solid #f0d38b!important;border-radius:25px!important;background:linear-gradient(150deg,#203b56 0%,#10243a 42%,#071321 100%)!important;box-shadow:0 0 0 1px #f7d88c22,0 0 34px #d8a94333,0 24px 70px #000e,inset 0 1px 0 #fff3!important}
+.pause-card:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,transparent,#fff0b0,#d29a39,transparent);box-shadow:0 0 16px #f4d58b}
+.pause-brand{font-size:12px!important;letter-spacing:.16em!important;color:#ffdf91!important;text-shadow:0 0 14px #dba84b88!important}
+.pause-mark{display:grid;place-items:center;width:58px;height:58px;margin:9px auto 8px;border:1px solid #e9c978aa;border-radius:19px;background:linear-gradient(145deg,#6a522a,#182d43);box-shadow:inset 0 1px 5px #fff4,0 0 22px #d6a74744;color:#ffe8ac!important}
+.pause-card h2{font-size:21px!important;letter-spacing:.14em!important;text-shadow:0 2px 12px #0009}
+.pause-controls{gap:11px!important}
+.pause-controls button{min-height:48px!important;border-radius:14px!important;border:1px solid #66829d!important;background:linear-gradient(145deg,#294761,#10253a)!important;color:#f3f8ff!important;box-shadow:inset 0 1px 0 #fff2,0 5px 14px #0006!important;font-size:13px!important;letter-spacing:.035em;transition:transform .14s,filter .14s}
+.pause-controls button:active,.overlay-actions button:active{transform:translateY(2px) scale(.985);filter:brightness(1.15)}
+.pause-controls #home-button,.pause-controls #newgame{border-color:#f0d18a!important;background:linear-gradient(145deg,#e7c16a,#96651f)!important;color:#182334!important;box-shadow:0 0 15px #d9a94744,inset 0 1px 0 #fff8,0 5px 14px #0007!important}
+.token.player-home-ready .ready-ring{inset:-7px!important;border:2px solid #fff!important;border-radius:50%!important;animation:none!important;box-shadow:0 0 5px #fff,0 0 11px #ffffff99!important}
+.token.player-home-ready .ready-ring:before,.token.player-home-ready .ready-ring:after{display:none!important;content:none!important}
+#player-select-ui[hidden]{display:none!important}
+@media(max-width:380px){.player-select-ui{padding:11px}.player-count-options{gap:6px}.player-count-options button{font-size:10px;min-height:43px}}
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -641,7 +663,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 <div class="status" id="status">Blue starts. Press Blue Toss.</div>
 
 </main>
-<div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy" aria-live="polite"><section class="game-card"><div class="game-emblem" aria-hidden="true">✦</div><div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div><h1 id="overlay-title">NEON GOLD BOARD 2</h1><p id="overlay-copy">Get ready for a new round.</p><div class="overlay-actions"><button id="overlay-secondary" type="button" hidden>Cancel</button><button id="overlay-primary" type="button">Start game</button></div></section></div>
+<div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy" aria-live="polite"><section class="game-card"><div class="game-emblem" aria-hidden="true">✦</div><div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div><h1 id="overlay-title">NEON GOLD BOARD 2</h1><p id="overlay-copy">Get ready for a new round.</p><div id="player-select-ui" class="player-select-ui" hidden><div class="player-count-options"><button type="button" data-player-count="2">2 PLAYERS</button><button type="button" data-player-count="3">3 PLAYERS</button><button type="button" data-player-count="4" class="chosen">4 PLAYERS</button></div><div id="pair-options" class="pair-options" hidden><button type="button" data-pair="blue,orange">Blue + Orange</button><button type="button" data-pair="green,red">Green + Red</button></div><p id="player-select-note">All four colours will play.</p></div><div class="overlay-actions"><button id="overlay-secondary" type="button" hidden>Cancel</button><button id="overlay-primary" type="button">Start game</button></div></section></div>
 <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title"><section class="pause-card"><div class="pause-brand">✦ NEON GOLD BOARD 2</div><div class="pause-mark">Ⅱ</div><h2 id="pause-title">GAME PAUSED</h2><div class="controls pause-controls" aria-label="Game settings"><button id="home-button" type="button">⌂ Home</button><button id="newgame" type="button">New Game</button><button id="sound" type="button" aria-pressed="true">Sound: On</button><button id="music" type="button" aria-pressed="false">Music: Off</button><label class="volume-control"><span>FX</span><input id="sfx-volume" type="range" min="0" max="100" value="75" aria-label="Sound effects volume"><output id="sfx-value">75%</output></label><label class="volume-control"><span>Music</span><input id="music-volume" type="range" min="0" max="100" value="14" aria-label="Music volume"><output id="music-value">14%</output></label><button id="motion" type="button" aria-pressed="false">Motion: Full</button></div><button id="resume-button" class="resume-button" type="button">▶ Resume</button></section></div>
 <div class="modal" id="modal"><div class="dialog"><h3>Choose saved toss</h3><p id="modaltext">Which result should this piece use first?</p><div class="choices" id="choices"></div><button class="small" id="cancel" style="margin-top:12px">Cancel</button></div></div>
 <script>
@@ -654,7 +676,7 @@ const routes={
 };
 const SAFE_POINT_CELLS=new Set([2,10,12,14,22]);
 const players={};P.forEach(p=>players[p.id]={...p,killCount:0,routeUnlocked:false,pieces:Array.from({length:4},(_,i)=>({id:i,pos:-1,centerArrivalPlayed:false}))});
-let order=['blue','green','orange','red'],turn=0,pending=[],selected=null,sound=true,music=false,animating=false,canTossAgain=false,highlightPlayer=null,movementGeneration=0,activeStepPiece=null,tossGeneration=0,returnAnimationCancel=null;
+let order=['blue','green','orange','red'],selectedPlayerIds=['blue','green','red','orange'],turn=0,turnGlowConsumed=false,pending=[],selected=null,sound=true,music=false,animating=false,canTossAgain=false,highlightPlayer=null,movementGeneration=0,activeStepPiece=null,tossGeneration=0,returnAnimationCancel=null;
 let specialStreakPlayer=null,specialStreakValue=0,specialStreakCount=0;
 let gameStarted=false,winnerId=null,reducedMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),sfxVolume=.75,musicVolume=.14,gamePaused=false,pausedAnimations=[],pauseWaiters=[],homeArrivalSequence=0,homeDepartureKey=null;
 let musicMasterNode=null,musicPadNodes=[],musicTimer=null,musicNoteIndex=0;
@@ -956,7 +978,7 @@ function stackLayout(index,count){
  return {left:index%2===0?9:59,top:3+Math.floor(index/2)*23,size:30};
 }
 function ensureBoardCells(){if(boardCellsInitialized&&board.children.length===25)return;board.innerHTML='';for(let i=0;i<25;i++){let c=document.createElement('div');c.className='cell';c.id='cell-'+i;if(i===12){c.classList.add('center');c.textContent='✦';}if(Object.values(routes).some(r=>r.includes(i)))c.classList.add('path');board.appendChild(c);}P.forEach(p=>{let home=document.getElementById('cell-'+p.home[0]);home.classList.add('home','safe-point');home.style.setProperty('--c',p.c);let start=document.getElementById('cell-'+pathStart(p));start.classList.add('start');start.style.setProperty('--c',p.c);const arrow=document.createElement('span');arrow.className='arrow-icon'+((p.id==='green'||p.id==='red')?' optical-up':'');arrow.textContent=({blue:'↓',green:'→',red:'←',orange:'↑'})[p.id];arrow.style.color=p.c;start.appendChild(arrow);const lock=document.createElement('span');lock.className='route-lock lock-'+({blue:'down',green:'right',red:'left',orange:'up'})[p.id];lock.id='route-lock-'+p.id;lock.style.setProperty('--c',p.c);lock.setAttribute('aria-label',p.name+' inner route locked');start.appendChild(lock);});boardCellsInitialized=true;}
-function renderBoard(){ensureBoardCells();if(!pieceLayoutOverrides)pieceLayoutOverrides=new Map();P.forEach(p=>{const lock=document.getElementById('route-lock-'+p.id);if(lock){lock.style.display=isInnerRouteUnlocked(p.id)?'none':'block';lock.setAttribute('aria-label',p.name+(isInnerRouteUnlocked(p.id)?' inner route unlocked':' inner route locked'));}});const stacks=new Map();P.forEach(p=>players[p.id].pieces.forEach(piece=>{const i=cellFor(p,piece);if(!stacks.has(i))stacks.set(i,[]);stacks.get(i).push({p,piece});}));stacks.forEach((items,i)=>{const cell=document.getElementById('cell-'+i);if(!cell)return;const owner=P.find(p=>p.home[0]===i),isHome=!!owner&&items.every(item=>item.p.id===owner.id),isCenter=i===12;if(isHome)homePieceLayout(items);if(isCenter&&!(activeStepPiece&&items.some(item=>item.p.id===activeStepPiece.id&&item.piece.id===activeStepPiece.piece)))centerPieceLayout(items);items.forEach((item,index)=>{const p=item.p,piece=item.piece,key=p.id+'-'+piece.id;let layout=(pieceLayoutOverrides&&pieceLayoutOverrides.get(key))||stackLayout(index,items.length);if(isCenter&&activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)layout={left:31,top:31,size:38};let token=tokenNodes.get(key);if(!token){token=document.createElement('button');token.type='button';token.dataset.pieceKey=key;token.addEventListener('click',event=>{event.stopPropagation();const v=token.dataset.pieceKey.split('-');choosePiece(v[0],Number(v[1]),token);});tokenNodes.set(key,token);}token.className='token';token.style.setProperty('--c',p.c);const size=layout.size*.90,inset=(layout.size-size)/2;token.style.left=(layout.left+inset)+'%';token.style.top=(layout.top+inset)+'%';token.style.width=size+'%';token.style.height=size+'%';token.style.zIndex=String(5+index);token.title=p.name+' piece '+(piece.id+1);token.setAttribute('aria-label',p.name+' piece '+(piece.id+1));token.disabled=piece.pos>=23;if(token.disabled){token.setAttribute('aria-disabled','true');token.style.cursor='default';token.style.pointerEvents='none';}else{token.removeAttribute('aria-disabled');token.style.cursor='pointer';token.style.pointerEvents='auto';}const pieceCell=cellFor(p,piece),ownHomeCell=p.home[0],otherHome=P.some(other=>other.id!==p.id&&other.home[0]===pieceCell);const ready=p.id===current()&&pending.length>0&&!animating&&piece.pos>=0&&piece.pos<23&&pieceCell!==ownHomeCell&&!otherHome&&hasLegalMove(p.id,piece.id);token.classList.toggle('player-ready',ready);let ring=token.querySelector('.ready-ring');if(ready){token.style.setProperty('--pop-delay',(-piece.id*.24)+'s');if(!ring){ring=document.createElement('span');ring.className='ready-ring';ring.setAttribute('aria-hidden','true');token.appendChild(ring);}}else if(ring)ring.remove();if(selected&&selected.id===p.id&&selected.piece===piece.id)token.classList.add('selected');if(activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)token.classList.add('token-stepping');if(token.parentElement!==cell)cell.appendChild(token);});});}
+function renderBoard(){ensureBoardCells();if(!pieceLayoutOverrides)pieceLayoutOverrides=new Map();P.forEach(p=>{const lock=document.getElementById('route-lock-'+p.id);if(lock){lock.style.display=isInnerRouteUnlocked(p.id)?'none':'block';lock.setAttribute('aria-label',p.name+(isInnerRouteUnlocked(p.id)?' inner route unlocked':' inner route locked'));}});const stacks=new Map();P.forEach(p=>players[p.id].pieces.forEach(piece=>{const i=cellFor(p,piece);if(!stacks.has(i))stacks.set(i,[]);stacks.get(i).push({p,piece});}));stacks.forEach((items,i)=>{const cell=document.getElementById('cell-'+i);if(!cell)return;const owner=P.find(p=>p.home[0]===i),isHome=!!owner&&items.every(item=>item.p.id===owner.id),isCenter=i===12;if(isHome)homePieceLayout(items);if(isCenter&&!(activeStepPiece&&items.some(item=>item.p.id===activeStepPiece.id&&item.piece.id===activeStepPiece.piece)))centerPieceLayout(items);items.forEach((item,index)=>{const p=item.p,piece=item.piece,key=p.id+'-'+piece.id;let layout=(pieceLayoutOverrides&&pieceLayoutOverrides.get(key))||stackLayout(index,items.length);if(isCenter&&activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)layout={left:31,top:31,size:38};let token=tokenNodes.get(key);if(!token){token=document.createElement('button');token.type='button';token.dataset.pieceKey=key;token.addEventListener('click',event=>{event.stopPropagation();const v=token.dataset.pieceKey.split('-');choosePiece(v[0],Number(v[1]),token);});tokenNodes.set(key,token);}token.className='token';token.style.setProperty('--c',p.c);const size=layout.size*.90,inset=(layout.size-size)/2;token.style.left=(layout.left+inset)+'%';token.style.top=(layout.top+inset)+'%';token.style.width=size+'%';token.style.height=size+'%';token.style.zIndex=String(5+index);token.title=p.name+' piece '+(piece.id+1);token.setAttribute('aria-label',p.name+' piece '+(piece.id+1));token.disabled=piece.pos>=23;if(token.disabled){token.setAttribute('aria-disabled','true');token.style.cursor='default';token.style.pointerEvents='none';}else{token.removeAttribute('aria-disabled');token.style.cursor='pointer';token.style.pointerEvents='auto';}const pieceCell=cellFor(p,piece),ownHomeCell=p.home[0],otherHome=P.some(other=>other.id!==p.id&&other.home[0]===pieceCell);const homeReady=p.id===current()&&pending.length>0&&!animating&&piece.pos<0&&canExitHome(p.id);const ready=p.id===current()&&pending.length>0&&!animating&&piece.pos>=0&&piece.pos<23&&pieceCell!==ownHomeCell&&!otherHome&&hasLegalMove(p.id,piece.id);token.classList.toggle('player-ready',ready);token.classList.toggle('player-home-ready',homeReady);let ring=token.querySelector('.ready-ring');if(ready||homeReady){token.style.setProperty('--pop-delay',(-piece.id*.24)+'s');if(!ring){ring=document.createElement('span');ring.className='ready-ring';ring.setAttribute('aria-hidden','true');token.appendChild(ring);}}else if(ring)ring.remove();if(selected&&selected.id===p.id&&selected.piece===piece.id)token.classList.add('selected');if(activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)token.classList.add('token-stepping');if(token.parentElement!==cell)cell.appendChild(token);});});}
 const pieceTrails=new Map();
 function createJumpDust(cellIndex,color){
  const cell=document.getElementById('cell-'+cellIndex);if(!cell)return null;
@@ -964,16 +986,16 @@ function createJumpDust(cellIndex,color){
 }
 function clearJumpDust(dust){if(dust&&dust.parentNode)dust.remove();}
 function clearPieceTrail(id,n){}
-function current(){return order[turn%4]}
+function current(){return order[turn%order.length]}
 function refresh(){
  placeCoinTray(current(),true);
- P.forEach(p=>{const active=p.id===current(),panel=document.getElementById('panel-'+p.id),button=document.getElementById('toss-'+p.id);panel.classList.toggle('active',active);button.disabled=!gameStarted||!!winnerId||!active||(pending.length>0&&!canTossAgain)||animating;panel.classList.toggle('turn-ready',active&&!button.disabled&&!panel.classList.contains('tossing'));const crossCell=document.getElementById('cell-'+p.home[0]);if(crossCell)crossCell.classList.toggle('active-cross',active&&!button.disabled&&!panel.classList.contains('tossing'));document.getElementById('turn-'+p.id).textContent=active?'TURN':'';document.getElementById('count-'+p.id).textContent='Pieces: '+players[p.id].pieces.filter(x=>x.pos>=0).length+'/4'});
+ P.forEach(p=>{const active=p.id===current(),panel=document.getElementById('panel-'+p.id),button=document.getElementById('toss-'+p.id);panel.classList.toggle('active',active);button.disabled=!gameStarted||!!winnerId||!active||(pending.length>0&&!canTossAgain)||animating;panel.classList.toggle('turn-ready',active&&!button.disabled&&!panel.classList.contains('tossing'));const crossCell=document.getElementById('cell-'+p.home[0]);if(crossCell)crossCell.classList.toggle('active-cross',active&&gameStarted&&!turnGlowConsumed&&!winnerId&&!panel.classList.contains('tossing'));panel.style.display=selectedPlayerIds.includes(p.id)?'':'none';document.getElementById('turn-'+p.id).textContent=active?'TURN':'';document.getElementById('count-'+p.id).textContent='Pieces: '+players[p.id].pieces.filter(x=>x.pos>=0).length+'/4'});
  status.textContent='';
 }
 function result(n){return n===0?8:n}
 async function toss(id){
  if(!gameStarted||winnerId||id!==current()||(pending.length>0&&!canTossAgain)||animating)return;
- canTossAgain=false;animating=true;selected=null;highlightPlayer=null;
+ canTossAgain=false;animating=true;turnGlowConsumed=true;selected=null;highlightPlayer=null;
  const panel=document.getElementById('panel-'+id);if(panel)panel.classList.add('tossing');
  renderBoard();const tossId=++tossGeneration;diceRoll();
  coinFlipTimers.forEach(clearTimeout);coinFlipTimers=[];
@@ -991,7 +1013,7 @@ async function toss(id){
  let cancelForTriple=false;
  if(steps===4||steps===8){if(specialStreakPlayer===id&&specialStreakValue===steps)specialStreakCount++;else{specialStreakPlayer=id;specialStreakValue=steps;specialStreakCount=1;}cancelForTriple=specialStreakCount>=3;canTossAgain=true;}else{resetSpecialStreak();canTossAgain=false;}
  sfx('result');animating=false;if(panel)panel.classList.remove('tossing');
- if(cancelForTriple){pending=[];selected=null;canTossAgain=false;highlightPlayer=null;resetSpecialStreak();renderResults();renderBoard();turn=(turn+1)%4;refresh();playTurnHandoff();return;}
+ if(cancelForTriple){pending=[];selected=null;canTossAgain=false;highlightPlayer=null;resetSpecialStreak();renderResults();renderBoard();turn=(turn+1)%order.length;refresh();playTurnHandoff();return;}
  highlightPlayer=id;renderResults();renderBoard();refresh();
  const faceText=faces.map(x=>x?'W':'B').join(' / ');
  status.textContent=players[id].name+': '+faceText+' - '+steps+' steps. '+(canTossAgain?'Tap a piece to move OR toss again.':'Tap a piece to open the move portal.');
@@ -1143,7 +1165,7 @@ function move(id,n,indices){
    if(players[id].pieces.every(piece=>piece.pos>=23)){winnerId=id;gameStarted=false;pending=[];selected=null;canTossAgain=false;highlightPlayer=null;resetSpecialStreak();renderResults();renderBoard();refresh();sfx('success');showGameOverlay('winner',id);return;}
    if(pending.length){highlightPlayer=id;renderBoard();refresh();status.textContent=players[id].name+' — choose a piece for the remaining result(s), or toss again if available.';return;}
    if(canTossAgain){highlightPlayer=id;renderBoard();refresh();status.textContent=players[id].name+' keeps the turn — tap a piece OR toss again.';return;}
-   highlightPlayer=null;resetSpecialStreak();turn=(turn+1)%4;renderResults();renderBoard();refresh();playTurnHandoff();
+   highlightPlayer=null;turnGlowConsumed=false;resetSpecialStreak();turn=(turn+1)%order.length;renderResults();renderBoard();refresh();playTurnHandoff();
   },TURN_HANDOFF_DELAY_MS);
  }
  function finishMove(){
@@ -1207,17 +1229,18 @@ function showGameOverlay(mode,playerId){
  secondary.hidden=true;
  if(mode==='start'){
   title.textContent='NEON GOLD BOARD 2';
-  copy.textContent=players[current()].name+' goes first. Four players, four coins and one board.';
-  primary.textContent='Start game';
-  primary.onclick=()=>{gameStarted=true;overlay.classList.remove('show');refresh();sfx('start');};
- }else if(mode==='reset'){
+  copy.textContent='Choose how many players will join this round.';
+  const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=false;
+  primary.textContent='Start Game';primary.disabled=false;
+  primary.onclick=()=>{order=selectedPlayerIds.slice();turn=0;turnGlowConsumed=false;gameStarted=true;overlay.classList.remove('show');newGame();sfx('start');};
+ }else if(mode==='reset'){const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=true;
   title.textContent='START A NEW GAME?';
   copy.textContent='The current round will be cleared and a new first player will be chosen.';
   primary.textContent='Reset game';
   secondary.hidden=false;secondary.textContent='Cancel';
   secondary.onclick=()=>overlay.classList.remove('show');
   primary.onclick=()=>{sfx('start');newGame();};
- }else if(mode==='winner'){
+ }else if(mode==='winner'){const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=true;
   title.textContent=players[playerId].name.toUpperCase()+' WINS!';
   copy.textContent='All four pieces have reached the centre. A new round is ready when you are.';
   primary.textContent='Play again';
@@ -1238,8 +1261,8 @@ function newGame(){
  pieceLayoutOverrides=null;
  pieceTrails.forEach(list=>list.forEach(item=>{if(item.node.parentNode)item.node.remove()}));pieceTrails.clear();
  P.forEach(p=>{players[p.id].killCount=0;players[p.id].routeUnlocked=false;players[p.id].pieces.forEach(x=>{x.pos=-1;x.centerArrivalPlayed=false;x.homeArrivalSeq=0});});homeArrivalSequence=0;homeDepartureKey=null;P.forEach(p=>{players[p.id].homeExtended=false;players[p.id].homeCustom=false;});
- order=['blue','green','orange','red'];let first=Math.floor(Math.random()*4);order=order.slice(first).concat(order.slice(0,first));
- movementGeneration++;tossGeneration++;turn=0;pending=[];selected=null;canTossAgain=false;highlightPlayer=null;animating=false;resetSpecialStreak();renderResults();
+ order=selectedPlayerIds.slice();let first=Math.floor(Math.random()*order.length);order=order.slice(first).concat(order.slice(0,first));
+ movementGeneration++;tossGeneration++;turn=0;turnGlowConsumed=false;pending=[];selected=null;canTossAgain=false;highlightPlayer=null;animating=false;resetSpecialStreak();renderResults();
  stepResult.textContent='';stepResult.classList.remove('visible');coinResult.textContent='';coinResult.classList.remove('visible');coinFlipTimers.forEach(timer=>clearTimeout(timer));coinFlipTimers=[];coinWhiteState=coinEls.map(()=>true);coinEls.forEach(el=>{if(typeof el.getAnimations==='function')el.getAnimations().forEach(a=>a.cancel());paintCoin(el,true);el.style.animation='none';el.style.transition='none';el.style.transform='rotateY(0deg)'});
  document.getElementById('modal').classList.remove('show');document.getElementById('game-overlay').classList.remove('show');renderBoard();refresh();
 }
@@ -1251,4 +1274,21 @@ document.getElementById('music-volume').addEventListener('input',e=>{musicVolume
 document.getElementById('motion').onclick=()=>{reducedMotion=!reducedMotion;updateMotionControl();sfx('toggle');};
 updateMotionControl();
 newGame();
+gameStarted=false;showGameOverlay('start');
+const playerSelectUI=document.getElementById('player-select-ui');
+if(playerSelectUI){
+ const countButtons=[...playerSelectUI.querySelectorAll('[data-player-count]')],pairOptions=document.getElementById('pair-options'),note=document.getElementById('player-select-note');
+ countButtons.forEach(button=>button.addEventListener('click',()=>{
+  countButtons.forEach(item=>item.classList.toggle('chosen',item===button));
+  const count=Number(button.dataset.playerCount);
+  if(count===2){pairOptions.hidden=false;selectedPlayerIds=['blue','orange'];[...pairOptions.querySelectorAll('[data-pair]')].forEach(item=>item.classList.toggle('chosen',item.dataset.pair==='blue,orange'));note.textContent='Choose one of the two available colour pairs.';}
+  else if(count===3){pairOptions.hidden=true;const pool=['blue','green','red','orange'];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}selectedPlayerIds=pool.slice(0,3);note.textContent='Three players selected automatically: '+selectedPlayerIds.map(id=>players[id].name).join(', ')+'.';}
+  else{pairOptions.hidden=true;selectedPlayerIds=['blue','green','red','orange'];note.textContent='All four colours will play.';}
+ }));
+ pairOptions.querySelectorAll('[data-pair]').forEach(button=>button.addEventListener('click',()=>{
+  pairOptions.querySelectorAll('[data-pair]').forEach(item=>item.classList.toggle('chosen',item===button));
+  selectedPlayerIds=button.dataset.pair.split(',');note.textContent='Selected: '+selectedPlayerIds.map(id=>players[id].name).join(' and ')+'.';
+ }));
+}
+
 </script></body></html>

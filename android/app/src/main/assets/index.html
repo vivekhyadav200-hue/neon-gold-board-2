@@ -591,6 +591,44 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 .jump-dust:before{width:8px;height:7px;left:2px;top:2px;box-shadow:13px 4px 0 -1px color-mix(in srgb,var(--c) 92%,white)}
 .jump-dust:after{width:6px;height:5px;left:9px;top:-2px;box-shadow:-5px 13px 0 -1px color-mix(in srgb,var(--c) 82%,white)}
 
+
+/* Active player's matching cross/home tile pulses in sync with the toss panel. */
+.cell.home.active-cross{
+ outline:2px solid color-mix(in srgb,var(--c) 88%,white)!important;
+ outline-offset:1px;
+ box-shadow:inset 0 0 12px color-mix(in srgb,var(--c) 58%,transparent),0 0 7px color-mix(in srgb,var(--c) 68%,transparent),0 0 16px color-mix(in srgb,var(--c) 58%,transparent)!important;
+ animation:activeCrossPulse 1.55s ease-in-out infinite!important;
+}
+@keyframes activeCrossPulse{
+ 0%,100%{filter:brightness(1);box-shadow:inset 0 0 7px color-mix(in srgb,var(--c) 34%,transparent),0 0 5px color-mix(in srgb,var(--c) 42%,transparent)!important}
+ 50%{filter:brightness(1.16);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 62%,transparent),0 0 17px color-mix(in srgb,var(--c) 72%,transparent)!important}
+}
+/* Eight evenly spaced sun rays; no arrow marker. The ring and rays rotate together. */
+.token.player-ready .ready-ring{
+ inset:-8px!important;
+ border:2px solid color-mix(in srgb,var(--c) 88%,white)!important;
+ border-radius:50%!important;
+ border-top-color:color-mix(in srgb,var(--c) 88%,white)!important;
+ border-right-color:color-mix(in srgb,var(--c) 88%,white)!important;
+ animation:readyRingSpin 1.35s linear infinite!important;
+}
+.token.player-ready .ready-ring::before{
+ content:""!important;
+ position:absolute!important;
+ inset:-5px!important;
+ border-radius:50%!important;
+ background:repeating-conic-gradient(from 0deg,var(--c) 0deg 1.5deg,transparent 1.5deg 45deg)!important;
+ -webkit-mask:radial-gradient(circle,transparent 0 76%,#000 78% 100%)!important;
+ mask:radial-gradient(circle,transparent 0 76%,#000 78% 100%)!important;
+ filter:drop-shadow(0 0 3px var(--c))!important;
+ pointer-events:none!important;
+}
+.token.player-ready .ready-ring::after{content:none!important;display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .cell.home.active-cross{animation:none!important}
+ .token.player-ready .ready-ring{animation:none!important}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="brand">✦ NEON GOLD BOARD 2</div><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button><button id="newgame" type="button">New game</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -1214,40 +1252,3 @@ document.getElementById('motion').onclick=()=>{reducedMotion=!reducedMotion;upda
 updateMotionControl();
 newGame();
 </script></body></html>
-
-/* Active player's matching cross/home tile pulses in sync with the toss panel. */
-.cell.home.active-cross{
- outline:2px solid color-mix(in srgb,var(--c) 88%,white)!important;
- outline-offset:1px;
- box-shadow:inset 0 0 12px color-mix(in srgb,var(--c) 58%,transparent),0 0 7px color-mix(in srgb,var(--c) 68%,transparent),0 0 16px color-mix(in srgb,var(--c) 58%,transparent)!important;
- animation:activeCrossPulse 1.55s ease-in-out infinite!important;
-}
-@keyframes activeCrossPulse{
- 0%,100%{filter:brightness(1);box-shadow:inset 0 0 7px color-mix(in srgb,var(--c) 34%,transparent),0 0 5px color-mix(in srgb,var(--c) 42%,transparent)!important}
- 50%{filter:brightness(1.16);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 62%,transparent),0 0 17px color-mix(in srgb,var(--c) 72%,transparent)!important}
-}
-/* Eight evenly spaced sun rays; no arrow marker. The ring and rays rotate together. */
-.token.player-ready .ready-ring{
- inset:-8px!important;
- border:2px solid color-mix(in srgb,var(--c) 88%,white)!important;
- border-radius:50%!important;
- border-top-color:color-mix(in srgb,var(--c) 88%,white)!important;
- border-right-color:color-mix(in srgb,var(--c) 88%,white)!important;
- animation:readyRingSpin 1.35s linear infinite!important;
-}
-.token.player-ready .ready-ring::before{
- content:""!important;
- position:absolute!important;
- inset:-5px!important;
- border-radius:50%!important;
- background:repeating-conic-gradient(from 0deg,var(--c) 0deg 1.5deg,transparent 1.5deg 45deg)!important;
- -webkit-mask:radial-gradient(circle,transparent 0 76%,#000 78% 100%)!important;
- mask:radial-gradient(circle,transparent 0 76%,#000 78% 100%)!important;
- filter:drop-shadow(0 0 3px var(--c))!important;
- pointer-events:none!important;
-}
-.token.player-ready .ready-ring::after{content:none!important;display:none!important}
-@media(prefers-reduced-motion:reduce){
- .cell.home.active-cross{animation:none!important}
- .token.player-ready .ready-ring{animation:none!important}
-}

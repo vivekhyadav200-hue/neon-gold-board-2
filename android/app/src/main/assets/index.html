@@ -928,7 +928,7 @@ function clearPieceTrail(id,n){}
 function current(){return order[turn%4]}
 function refresh(){
  placeCoinTray(current(),true);
- P.forEach(p=>{const active=p.id===current(),panel=document.getElementById('panel-'+p.id),button=document.getElementById('toss-'+p.id);panel.classList.toggle('active',active);button.disabled=!gameStarted||!!winnerId||!active||(pending.length>0&&!canTossAgain)||animating;panel.classList.toggle('turn-ready',active&&!button.disabled&&!panel.classList.contains('tossing'));document.getElementById('turn-'+p.id).textContent=active?'TURN':'';document.getElementById('count-'+p.id).textContent='Pieces: '+players[p.id].pieces.filter(x=>x.pos>=0).length+'/4'});
+ P.forEach(p=>{const active=p.id===current(),panel=document.getElementById('panel-'+p.id),button=document.getElementById('toss-'+p.id);panel.classList.toggle('active',active);button.disabled=!gameStarted||!!winnerId||!active||(pending.length>0&&!canTossAgain)||animating;panel.classList.toggle('turn-ready',active&&!button.disabled&&!panel.classList.contains('tossing'));const crossCell=document.getElementById('cell-'+p.home[0]);if(crossCell)crossCell.classList.toggle('active-cross',active&&!button.disabled&&!panel.classList.contains('tossing'));document.getElementById('turn-'+p.id).textContent=active?'TURN':'';document.getElementById('count-'+p.id).textContent='Pieces: '+players[p.id].pieces.filter(x=>x.pos>=0).length+'/4'});
  status.textContent='';
 }
 function result(n){return n===0?8:n}
@@ -943,7 +943,7 @@ async function toss(id){
  P.forEach(p=>{document.getElementById('toss-'+p.id).disabled=true;});
  coinEls.forEach((el,i)=>{if(el.getAnimations)el.getAnimations().forEach(a=>{try{a.cancel()}catch(e){}});paintCoin(el,start[i]);el.style.transition='none';el.style.transform='rotateY(0deg)';el.style.willChange='transform';});
  void coinEls[0].offsetWidth;
- coinEls.forEach((el,i)=>{const flips=start[i]===faces[i]?8:9,angle=flips*180;if(typeof el.animate==='function')animations.push(el.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration,easing:'linear',fill:'forwards'}));else{el.style.transition='transform '+duration+'ms linear';el.style.transform='rotateY('+angle+'deg)';}});
+ coinEls.forEach((el,i)=>{const flips=start[i]===faces[i]?24:27,angle=flips*180;if(typeof el.animate==='function')animations.push(el.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+angle+'deg)'}],{duration,easing:'linear',fill:'forwards'}));else{el.style.transition='transform '+duration+'ms linear';el.style.transform='rotateY('+angle+'deg)';}});
  if(animations.length)await Promise.all(animations.map(a=>a.finished.catch(()=>null)));else await new Promise(resolve=>setTimeout(resolve,duration));await waitWhilePaused();
  if(tossId!==tossGeneration){animations.forEach(a=>{try{a.cancel()}catch(e){}});return;}
  animations.forEach(a=>{try{a.cancel()}catch(e){}});
@@ -1130,7 +1130,7 @@ function move(id,n,indices){
   const newCell=cellFor(players[id],piece);if(stepsTaken===1&&previousCell!==newCell)setCellPieceLayouts(previousCell);
   activeStepPiece={id,piece:n};renderBoard();
   const newToken=board.querySelector('[data-piece-key="'+id+'-'+n+'"]');
-  if(newToken)sfx('step');
+
   if(oldRect&&newToken){
     const newRect=newToken.getBoundingClientRect();
     const dx=oldRect.left+oldRect.width/2-(newRect.left+newRect.width/2);
@@ -1138,7 +1138,7 @@ function move(id,n,indices){
     let advanced=false,animation=null;
     const finishStep=()=>{
      if(advanced||generation!==movementGeneration)return;if(gamePaused){pauseWaiters.push(finishStep);return;}
-     advanced=true;newToken.style.transform='translateZ(0)';clearJumpDust(jumpDust);
+     advanced=true;newToken.style.transform='translateZ(0)';clearJumpDust(jumpDust);sfx('step');
      try{if(animation)animation.cancel()}catch(e){}
      if(SAFE_POINT_CELLS.has(newCell))sfx('safe');
      scheduleNextStep();
@@ -1214,3 +1214,40 @@ document.getElementById('motion').onclick=()=>{reducedMotion=!reducedMotion;upda
 updateMotionControl();
 newGame();
 </script></body></html>
+
+/* Active player's matching cross/home tile pulses in sync with the toss panel. */
+.cell.home.active-cross{
+ outline:2px solid color-mix(in srgb,var(--c) 88%,white)!important;
+ outline-offset:1px;
+ box-shadow:inset 0 0 12px color-mix(in srgb,var(--c) 58%,transparent),0 0 7px color-mix(in srgb,var(--c) 68%,transparent),0 0 16px color-mix(in srgb,var(--c) 58%,transparent)!important;
+ animation:activeCrossPulse 1.55s ease-in-out infinite!important;
+}
+@keyframes activeCrossPulse{
+ 0%,100%{filter:brightness(1);box-shadow:inset 0 0 7px color-mix(in srgb,var(--c) 34%,transparent),0 0 5px color-mix(in srgb,var(--c) 42%,transparent)!important}
+ 50%{filter:brightness(1.16);box-shadow:inset 0 0 14px color-mix(in srgb,var(--c) 62%,transparent),0 0 17px color-mix(in srgb,var(--c) 72%,transparent)!important}
+}
+/* Eight evenly spaced sun rays; no arrow marker. The ring and rays rotate together. */
+.token.player-ready .ready-ring{
+ inset:-8px!important;
+ border:2px solid color-mix(in srgb,var(--c) 88%,white)!important;
+ border-radius:50%!important;
+ border-top-color:color-mix(in srgb,var(--c) 88%,white)!important;
+ border-right-color:color-mix(in srgb,var(--c) 88%,white)!important;
+ animation:readyRingSpin 1.35s linear infinite!important;
+}
+.token.player-ready .ready-ring::before{
+ content:""!important;
+ position:absolute!important;
+ inset:-5px!important;
+ border-radius:50%!important;
+ background:repeating-conic-gradient(from 0deg,var(--c) 0deg 1.5deg,transparent 1.5deg 45deg)!important;
+ -webkit-mask:radial-gradient(circle,transparent 0 76%,#000 78% 100%)!important;
+ mask:radial-gradient(circle,transparent 0 76%,#000 78% 100%)!important;
+ filter:drop-shadow(0 0 3px var(--c))!important;
+ pointer-events:none!important;
+}
+.token.player-ready .ready-ring::after{content:none!important;display:none!important}
+@media(prefers-reduced-motion:reduce){
+ .cell.home.active-cross{animation:none!important}
+ .token.player-ready .ready-ring{animation:none!important}
+}

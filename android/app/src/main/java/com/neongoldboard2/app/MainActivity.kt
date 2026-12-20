@@ -65,9 +65,6 @@ class MainActivity : Activity() {
     }
 
     private fun showGame() {
-        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setBackgroundColor(bg) }
-        val back = Button(this).apply { text = "HOME"; setOnClickListener { showHome() } }
-        root.addView(back, LinearLayout.LayoutParams(-1, -2))
         val web = WebView(this).apply {
             setBackgroundColor(bg)
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
@@ -83,8 +80,7 @@ class MainActivity : Activity() {
             loadUrl("file:///android_asset/index.html")
         }
         gameWebView = web
-        root.addView(web, LinearLayout.LayoutParams(-1, 0, 1f))
-        setContentView(root)
+        setContentView(web)
     }
 
     override fun onResume() {

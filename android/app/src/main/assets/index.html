@@ -792,7 +792,7 @@ const board=document.getElementById('board'),status=document.getElementById('sta
 const tokenNodes=new Map();let boardCellsInitialized=false;
 coinEls.forEach(el=>{const f=document.createElement('span'),b=document.createElement('span');f.className='coin-face front';b.className='coin-face back';el.append(f,b);});
 let coinWhiteState=coinEls.map(()=>true),coinFlipTimers=[];
-let pieceLayoutOverrides=null;
+let pieceLayoutOverrides=null,homeLandingKey=null;
 function capturePieceLayouts(){
  if(pieceLayoutOverrides)return;
  pieceLayoutOverrides=new Map();
@@ -804,24 +804,30 @@ function capturePieceLayouts(){
 function homePieceLayout(items){
  const slots=[{left:9,top:9,size:36},{left:57,top:9,size:36},{left:9,top:57,size:36},{left:57,top:57,size:36}];
  if(!items.length)return;
- const owner=items[0].p;
+ const owner=items[0].p,keyOf=item=>item.p.id+'-'+item.piece.id;
  if(items.length<=4){
-  if(owner.homeExtended){
-   if(homeDepartureKey&&homeDepartureKey.cell===owner.home[0]){
-    const departed=pieceLayoutOverrides.get(homeDepartureKey.key);
-    const centre=items.find(item=>{const pos=pieceLayoutOverrides.get(item.p.id+'-'+item.piece.id);return pos&&Math.abs(pos.left-37)<3&&Math.abs(pos.top-37)<3;});
-    if(centre&&departed&&(Math.abs(departed.left-37)>3||Math.abs(departed.top-37)>3))pieceLayoutOverrides.set(centre.p.id+'-'+centre.piece.id,{...departed});
-   }
-   owner.homeExtended=false;owner.homeCustom=true;homeDepartureKey=null;return;
-  }
-  if(owner.homeCustom)return;
-  items.forEach(item=>pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,slots[item.piece.id]));return;
+  const landing=homeLandingKey?items.find(item=>keyOf(item)===homeLandingKey):null,occupied=new Set();
+  items.forEach(item=>{
+   if(landing&&item===landing)return;
+   const saved=pieceLayoutOverrides.get(keyOf(item));
+   const index=slots.findIndex(slot=>saved&&Math.abs(saved.left-slot.left)<1&&Math.abs(saved.top-slot.top)<1);
+   if(index>=0)occupied.add(index);
+  });
+  items.forEach(item=>{
+   if(landing&&item===landing){pieceLayoutOverrides.set(keyOf(item),{left:37,top:37,size:26});return;}
+   const saved=pieceLayoutOverrides.get(keyOf(item));
+   if(saved&&slots.some(slot=>Math.abs(saved.left-slot.left)<1&&Math.abs(saved.top-slot.top)<1))return;
+   let index=slots.findIndex((slot,i)=>!occupied.has(i));
+   if(index<0)index=item.piece.id%4;
+   occupied.add(index);pieceLayoutOverrides.set(keyOf(item),slots[index]);
+  });
+  owner.homeExtended=false;owner.homeCustom=true;return;
  }
  owner.homeExtended=true;
  const odd=items.length%2===1,latest=odd?items.reduce((best,item)=>((item.piece.homeArrivalSeq||0)>(best?.piece.homeArrivalSeq||0)?item:best),null):null;
  const side=odd?items.filter(item=>item!==latest):items,cols=Math.ceil(side.length/2),size=Math.max(8,Math.min(26,88/cols-2));
- side.forEach((item,index)=>{const row=index<cols?0:1,col=index%cols,left=6+col*(88/Math.max(1,cols));pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,{left,top:row===0?13:61,size});});
- if(odd&&latest)pieceLayoutOverrides.set(latest.p.id+'-'+latest.piece.id,{left:37,top:37,size:25});
+ side.forEach((item,index)=>{const row=index<cols?0:1,col=index%cols,left=6+col*(88/Math.max(1,cols));pieceLayoutOverrides.set(keyOf(item),{left,top:row===0?13:61,size});});
+ if(odd&&latest)pieceLayoutOverrides.set(keyOf(latest),{left:37,top:37,size:25});
 }
 function centerPieceLayout(items){
  const q={blue:[{left:58,top:8},{left:77,top:8},{left:58,top:27},{left:77,top:27}],red:[{left:58,top:58},{left:77,top:58},{left:58,top:77},{left:77,top:77}],orange:[{left:8,top:58},{left:27,top:58},{left:8,top:77},{left:27,top:77}],green:[{left:8,top:8},{left:27,top:8},{left:8,top:27},{left:27,top:27}]};
@@ -1223,7 +1229,7 @@ function animateCapturedPiece(victim,moverId,moverPieceId){
   const originalToken=board.querySelector('[data-piece-key="'+key+'"]'),sourceRect=originalToken?originalToken.getBoundingClientRect():null,sourceCell=cellFor(p,piece);
   if(!originalToken||!sourceRect||currentPos<0){piece.pos=-1;clearPieceTrail(p.id,piece.id);setCellPieceLayouts(sourceCell);setCellPieceLayouts(p.home[piece.id]);renderBoard();sfx('homeLand');resolve();return;}
   const reverseCells=[];for(let i=currentPos-1;i>=0;i--)reverseCells.push(route(p)[i]);
-  piece.pos=-1;piece.homeArrivalSeq=++homeArrivalSequence;clearPieceTrail(p.id,piece.id);setCellPieceLayouts(sourceCell);setCellPieceLayouts(p.home[piece.id]);renderBoard();
+  piece.pos=-1;piece.homeArrivalSeq=++homeArrivalSequence;homeLandingKey=key;clearPieceTrail(p.id,piece.id);setCellPieceLayouts(sourceCell);setCellPieceLayouts(p.home[piece.id]);renderBoard();
   const homeToken=board.querySelector('[data-piece-key="'+key+'"]');if(!homeToken){sfx('homeLand');resolve();return;}
   const homeRect=homeToken.getBoundingClientRect(),originalOpacity=homeToken.style.opacity;homeToken.style.opacity='0';
   const ghost=originalToken.cloneNode(true);ghost.classList.remove('selected','player-ready','token-stepping','invalid-tap');ghost.classList.add('token-return-ghost');ghost.disabled=true;ghost.querySelectorAll('.ready-ring').forEach(el=>el.remove());
@@ -1234,7 +1240,7 @@ function animateCapturedPiece(victim,moverId,moverPieceId){
   points.push({x:homeRect.left+homeRect.width/2,y:homeRect.top+homeRect.height/2});
   const segments=Math.max(1,points.length-1),duration=segments*190,frames=points.map((point,index)=>({transform:'translate3d('+(point.x-points[0].x)+'px,'+(point.y-points[0].y)+'px,0)',offset:index/segments}));
   let done=false,animation=null,stopSii=()=>{},cancelTicks=()=>{};
-  const finish=land=>{if(done)return;done=true;cancelTicks();stopSii();try{if(animation&&animation.playState!=='finished')animation.cancel();}catch(e){}ghost.remove();if(homeToken&&homeToken.isConnected)homeToken.style.opacity=originalOpacity;if(returnAnimationCancel===cancelReturn)returnAnimationCancel=null;if(land)sfx('homeLand');resolve();};
+  const finish=land=>{if(done)return;done=true;cancelTicks();stopSii();try{if(animation&&animation.playState!=='finished')animation.cancel();}catch(e){}ghost.remove();if(homeToken&&homeToken.isConnected)homeToken.style.opacity=originalOpacity;if(land){homeLandingKey=null;if(pieceLayoutOverrides)pieceLayoutOverrides.delete(key);setCellPieceLayouts(p.home[piece.id]);renderBoard();sfx('homeLand');}if(returnAnimationCancel===cancelReturn)returnAnimationCancel=null;resolve();};
   function cancelReturn(){finish(false);}returnAnimationCancel=cancelReturn;
   cancelTicks=scheduleStepTicks(segments,duration);stopSii=startReturnSii(duration);
   if(typeof ghost.animate==='function'){
@@ -1262,7 +1268,7 @@ function move(id,n,indices){
  function completeLanding(wasCapture,victimId){
   if(generation!==movementGeneration)return;if(gamePaused){pauseWaiters.push(()=>completeLanding(wasCapture,victimId));return;}
   if(wasCapture){players[id].killCount=(players[id].killCount||0)+1;players[id].routeUnlocked=true;if(victimId)resetRouteIfAllHome(victimId);sfx('capture');}
-  const destinationCell=cellFor(players[id],piece);setCellPieceLayouts(destinationCell);renderBoard();
+  const destinationCell=cellFor(players[id],piece);activeStepPiece=null;setCellPieceLayouts(destinationCell);renderBoard();
   if(reachesCenter){piece.centerArrivalPlayed=true;canTossAgain=true;sfx('finish');}
   status.textContent=wasCapture?players[id].name+' captured one opponent piece!':players[id].name+(reachesCenter?' reached the center!':' piece landed.');
   setTimeout(()=>{if(generation!==movementGeneration)return;animating=false;
@@ -1275,7 +1281,7 @@ function move(id,n,indices){
  function finishMove(){
   if(generation!==movementGeneration)return;if(gamePaused){pauseWaiters.push(finishMove);return;}
   if(stepsTaken!==steps){if(stepsTaken<steps)scheduleNextStep();else{animating=false;refresh();}return;}
-  activeStepPiece=null;selected=null;renderBoard();
+  selected=null;renderBoard();
   const destinationCell=cellFor(players[id],piece),victim=captureVictimForLanding(id,n,destinationCell);
   if(victim){canTossAgain=true;animateCapturedPiece(victim,id,n).then(()=>completeLanding(true,victim.p.id));return;}
   completeLanding(false);
@@ -1333,15 +1339,11 @@ function showGameOverlay(mode,playerId){
  secondary.hidden=true;
  if(mode==='start'){
   title.textContent='NEON GOLD BOARD 2';
-  copy.textContent='Tap Play Game to choose the players for this round.';
-  const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=true;
-  primary.textContent='Play Game';primary.disabled=false;
+  copy.textContent='Choose how many players will join this round.';
+  const selector=document.getElementById('player-select-ui');
+  if(selector){selector.hidden=false;selector.classList.remove('portal-open');}
+  primary.textContent='Start Game';primary.disabled=false;
   primary.onclick=()=>{
-   if(selector&&selector.hidden){
-    selector.hidden=false;selector.classList.remove('portal-open');void selector.offsetWidth;selector.classList.add('portal-open');
-    copy.textContent='Choose how many players will join this round.';primary.textContent='Start Game';primary.disabled=false;
-    sfx('portalOpen');return;
-   }
    order=selectedPlayerIds.slice();turn=0;turnGlowConsumed=false;gameStarted=true;overlay.classList.remove('show');newGame();sfx('start');
   };
  }else if(mode==='reset'){const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=true;
@@ -1369,7 +1371,7 @@ function updateMotionControl(){
 function newGame(){
  if(returnAnimationCancel)returnAnimationCancel();
  gameStarted=true;winnerId=null;gamePaused=false;document.getElementById('pause-overlay').classList.remove('show');document.getElementById('pause-button').setAttribute('aria-pressed','false');pausedAnimations=[];pauseWaiters.splice(0).forEach(resolve=>resolve());
- pieceLayoutOverrides=null;
+ pieceLayoutOverrides=null;homeLandingKey=null;
  pieceTrails.forEach(list=>list.forEach(item=>{if(item.node.parentNode)item.node.remove()}));pieceTrails.clear();
  P.forEach(p=>{players[p.id].killCount=0;players[p.id].routeUnlocked=false;players[p.id].pieces.forEach(x=>{x.pos=-1;x.centerArrivalPlayed=false;x.homeArrivalSeq=0});});homeArrivalSequence=0;homeDepartureKey=null;P.forEach(p=>{players[p.id].homeExtended=false;players[p.id].homeCustom=false;});
  order=selectedPlayerIds.slice();let first=Math.floor(Math.random()*order.length);order=order.slice(first).concat(order.slice(0,first));

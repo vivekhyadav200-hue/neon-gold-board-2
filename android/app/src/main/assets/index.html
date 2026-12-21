@@ -745,6 +745,17 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 }
 .token.move-target{box-shadow:0 3px 5px #0009,0 0 8px var(--c)!important}
 @media(prefers-reduced-motion:reduce){.token.turn-piece-glow{animation:none!important}}
+
+/* Clear, high-contrast legal-move circles: visible on every board colour. */
+.token.move-target::before{
+ content:""!important;position:absolute!important;inset:-8px!important;
+ border:3px solid #fff!important;border-radius:50%!important;
+ background:transparent!important;pointer-events:none!important;z-index:12!important;
+ box-shadow:0 0 0 2px rgba(4,12,22,.92),0 0 8px #fff,0 0 15px rgba(255,255,255,.78)!important;
+}
+.token.move-target{box-shadow:0 3px 5px #0009,0 0 9px var(--c)!important;}
+.token.selected::before{content:""!important;position:absolute!important;inset:-8px!important;border:3px solid #fff!important;border-radius:50%!important;background:transparent!important;pointer-events:none!important;z-index:13!important;box-shadow:0 0 0 2px rgba(4,12,22,.92),0 0 9px #fff,0 0 17px rgba(255,255,255,.9)!important;}
+.player-select-ui.portal-open{animation:playerPortalOpen 160ms cubic-bezier(.2,.78,.22,1) both!important;}
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -1385,8 +1396,15 @@ if(playerSelectUI){
   selectedCount=Number(button.dataset.playerCount);
   pairOptions.hidden=selectedCount!==2;threeOptions.hidden=selectedCount!==3;note.hidden=selectedCount===4;
   pairButtons.forEach(item=>item.classList.remove('chosen'));choiceButtons.forEach(item=>item.classList.remove('chosen'));
-  if(selectedCount===2){selectedPlayerIds=[];note.textContent='Choose one player pair.';primary.disabled=true;}
-  else if(selectedCount===3){selectedPlayerIds=[];note.textContent='Choose exactly 3 players.';primary.disabled=true;}
+  if(selectedCount===2){
+   pairButtons.forEach((item,index)=>item.classList.toggle('chosen',index===0));
+   selectedPlayerIds=['blue','orange'];note.textContent='Selected: Blue + Orange';primary.disabled=false;
+  }
+  else if(selectedCount===3){
+   selectedPlayerIds=['blue','green','orange'];
+   choiceButtons.forEach(item=>item.classList.toggle('chosen',selectedPlayerIds.includes(item.dataset.playerChoice)));
+   note.textContent='Selected: Blue + Green + Orange';primary.disabled=false;
+  }
   else{selectedPlayerIds=['blue','green','orange','red'];primary.disabled=false;}
  }));
  pairButtons.forEach(button=>button.addEventListener('click',()=>{

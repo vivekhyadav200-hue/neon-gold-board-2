@@ -1595,7 +1595,7 @@ function buildDiceRollBuffer(ctx){
   if(i%3!==1&&impact.time<1.34){
    addImpact(impact.time+.006+Math.random()*.009,impact.strength*(.17+Math.random()*.12),Math.min(.96,Math.max(.04,impact.pan+(Math.random()-.5)*.24)));
   }
- }
+ });
  let peak=1e-5;
  for(let i=0;i<length;i++)peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
  const scale=.79/peak;

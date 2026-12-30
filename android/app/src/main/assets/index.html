@@ -1513,6 +1513,94 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  text-shadow:0 1px 2px #071525!important;
  box-shadow:inset 0 2px 0 #ffffff88,inset 0 -5px 10px #07152577,0 0 0 2px #aebbc8,0 7px 15px #182c4355!important;
 }
+
+/* Dark navy pause portal with the reference's chrome controls and blue/red accents. */
+.pause-overlay{
+ background:rgba(2,8,18,.88)!important;
+ backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important;
+}
+.pause-card{
+ width:min(100%,430px)!important;max-height:calc(100svh - 18px)!important;
+ padding:clamp(12px,2vh,20px) clamp(13px,3.8vw,23px) clamp(13px,2.2vh,22px)!important;
+ border:1px solid #7890aa!important;border-radius:27px!important;
+ background:radial-gradient(ellipse at 50% 0%,#233b58 0%,#12263e 42%,#081626 100%)!important;
+ box-shadow:0 0 0 1px #d5e1ed33,inset 0 1px 0 #ffffff24,0 20px 55px #000d!important;
+ color:#f4f7fb!important;
+}
+.pause-brand{color:#f2f5fb!important;text-shadow:0 2px 8px #0009!important}
+.pause-brand span{color:#e2c477!important}
+.pause-card h2{color:#f4f7fb!important;text-shadow:0 2px 0 #071321,0 4px 10px #0008!important}
+.pause-controls{grid-template-columns:1fr 1fr!important;gap:clamp(7px,1.3vh,12px)!important}
+.pause-controls button{
+ min-width:0!important;min-height:43px!important;padding:8px 9px!important;
+ border:1px solid #aebbc9!important;border-radius:13px!important;
+ background:linear-gradient(180deg,#f9fcff 0%,#dce5ed 48%,#aebdca 100%)!important;
+ color:#172a40!important;font-weight:850!important;
+ box-shadow:inset 0 1px 0 #fff, inset 0 -2px 3px #62758955,0 4px 9px #0006!important;
+}
+.pause-controls #home-button,.pause-controls #newgame{
+ min-height:51px!important;border:2px solid #aebbc9!important;border-radius:14px!important;
+ background:linear-gradient(180deg,#fff 0%,#e5edf4 52%,#b9c8d5 100%)!important;
+}
+.pause-controls #home-button{box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #6cbcf2,0 4px 11px #0007!important}
+.pause-controls #newgame{box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #ef7c87,0 4px 11px #0007!important}
+.pause-controls #home-button::before{content:"⌂";margin-right:7px;color:#24415f;font-size:1.2em}
+.pause-controls #newgame::before{content:"+";margin-right:7px;color:#25364f;font-size:1.3em}
+.pause-controls #sound,.pause-controls #music{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;
+ min-height:44px!important;padding:7px 9px!important;border:1px solid #dce5ed!important;
+ border-radius:28px!important;background:linear-gradient(180deg,#fff,#dfe8ef)!important;
+ color:#1b2b40!important;white-space:nowrap!important;overflow:hidden!important;
+}
+.pause-controls #sound::before{content:"◖";font-size:1.25em;color:#52677d}
+.pause-controls #music::before{content:"♫";font-size:1.2em;color:#52677d}
+.pause-controls #sound::after,.pause-controls #music::after{
+ content:"";flex:0 0 48px;height:25px;margin-left:auto;border-radius:18px;
+ background:radial-gradient(circle at 75% 50%,#fff 0 8px,transparent 9px),linear-gradient(90deg,#299fe9,#a7dfff);
+ box-shadow:inset 0 1px 4px #31536a66,0 1px 2px #fff;
+}
+.pause-controls #sound[aria-pressed="false"]::after,.pause-controls #music[aria-pressed="false"]::after{
+ background:radial-gradient(circle at 25% 50%,#fff 0 8px,transparent 9px),linear-gradient(90deg,#dce4eb,#aebbc7);
+}
+.pause-controls .volume-control{
+ display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;
+ align-items:center!important;gap:5px 8px!important;padding:9px 12px 8px!important;
+ border:1px solid #d6e0e9!important;border-radius:16px!important;
+ background:linear-gradient(180deg,#f9fcff,#dce6ee)!important;color:#172a40!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 9px #0005!important;
+}
+.pause-controls .volume-control span{font-size:13px!important;font-weight:800!important;text-align:left!important}
+.pause-controls .volume-control output{font-size:13px!important;color:#172a40!important;font-weight:850!important}
+.pause-controls input[type="range"]{
+ grid-column:1/-1!important;width:100%!important;height:8px!important;margin:4px 0 2px!important;
+ appearance:none!important;-webkit-appearance:none!important;border-radius:8px!important;
+ background:linear-gradient(90deg,#e9c76e 0%,#e9c76e var(--range-fill,75%),#aab7c2 var(--range-fill,75%),#aab7c2 100%)!important;
+ box-shadow:inset 0 1px 3px #34475a66!important;outline:none!important;
+}
+.pause-controls input[type="range"]::-webkit-slider-thumb{
+ appearance:none!important;-webkit-appearance:none!important;width:19px!important;height:19px!important;
+ border-radius:50%!important;border:2px solid #fff!important;
+ background:radial-gradient(circle at 35% 30%,#fff9dc,#edc96e 65%,#b88a32)!important;
+ box-shadow:0 0 8px #ffd879,0 1px 3px #25364a!important;
+}
+.pause-controls #motion{grid-column:1/-1!important;justify-self:center!important;min-width:155px!important}
+.resume-button{
+ margin-top:clamp(12px,2vh,18px)!important;width:100%!important;min-height:58px!important;
+ border:3px solid #aebdca!important;border-radius:16px!important;
+ background:linear-gradient(105deg,#0878d7 0%,#1e9be8 40%,#ef514b 60%,#b71d39 100%)!important;
+ color:#fff!important;font-size:clamp(17px,4.8vw,22px)!important;font-weight:950!important;
+ text-shadow:0 2px 3px #14243b!important;
+ box-shadow:inset 0 0 0 2px #ffffffa8,0 7px 15px #0008!important;
+}
+@media(max-height:720px){
+ .pause-emblem{height:clamp(105px,18vh,145px)!important}
+ .pause-card{padding-top:10px!important;padding-bottom:12px!important}
+ .pause-card h2{margin-bottom:8px!important}
+ .pause-controls{gap:6px!important}
+ .pause-controls button{min-height:38px!important}
+ .pause-controls #home-button,.pause-controls #newgame{min-height:44px!important}
+ .resume-button{min-height:49px!important;margin-top:9px!important}
+}
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -1770,22 +1858,39 @@ function sfx(name){
  if(cue)playClip(cue[0],cue[1],cue[2]);
 }
 function stopCoinRotationSound(){
- if(!coinSpinVoice)return;
- try{coinSpinVoice.pause();coinSpinVoice.currentTime=0;}catch(e){}
+ if(typeof coinSpinVoice==="function"){try{coinSpinVoice();}catch(e){}}
  coinSpinVoice=null;
 }
 function coinRotationSound(){
  if(!sound||sfxVolume<=0)return;
  stopCoinRotationSound();
+ const ctx=getCaptureAudioContext();if(!ctx)return;
  try{
-  const audio=new Audio('data:audio/mpeg;base64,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');
-  audio.preload='auto';
-  audio.volume=Math.max(0,Math.min(.82,sfxVolume*.72));
-  coinSpinVoice=audio;
-  coinSpinUntil=performance.now()+720;
-  audio.play().catch(()=>{});
-  audio.onended=()=>{if(coinSpinVoice===audio)coinSpinVoice=null;};
- }catch(e){}
+  if(ctx.state==="suspended")ctx.resume().catch(()=>{});
+  const now=ctx.currentTime,duration=1.62,master=ctx.createGain(),filter=ctx.createBiquadFilter();
+  master.gain.setValueAtTime(.0001,now);
+  master.gain.linearRampToValueAtTime(Math.min(.92,.72*sfxVolume),now+.035);
+  master.gain.setValueAtTime(Math.min(.92,.72*sfxVolume),now+1.34);
+  master.gain.exponentialRampToValueAtTime(.0001,now+duration);
+  filter.type="lowpass";filter.frequency.setValueAtTime(3600,now);filter.frequency.exponentialRampToValueAtTime(1450,now+duration);filter.Q.value=.62;
+  filter.connect(master);master.connect(ctx.destination);
+  const length=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+  let seed=91731;for(let i=0;i<length;i++){seed=(seed*16807)%2147483647;const noise=(seed/2147483647)*2-1;data[i]=noise*(.55+.45*Math.sin(i/ctx.sampleRate*2*Math.PI*19));}
+  const source=ctx.createBufferSource(),body=ctx.createBiquadFilter(),bodyGain=ctx.createGain();
+  source.buffer=buffer;body.type="bandpass";body.frequency.setValueAtTime(1050,now);body.Q.value=.72;
+  bodyGain.gain.value=.42;source.connect(body);body.connect(bodyGain);bodyGain.connect(filter);source.start(now);source.stop(now+duration);
+  const taps=[];
+  for(let i=0;i<23;i++){
+   const at=now+.025+i*.068+(i%3)*.009,osc=ctx.createOscillator(),gain=ctx.createGain();
+   osc.type="triangle";osc.frequency.setValueAtTime(185+(i%5)*23,at);osc.frequency.exponentialRampToValueAtTime(82+(i%4)*9,at+.042);
+   gain.gain.setValueAtTime(.0001,at);gain.gain.linearRampToValueAtTime((.055+(i%4)*.012)*sfxVolume,at+.004);gain.gain.exponentialRampToValueAtTime(.0001,at+.052);
+   osc.connect(gain);gain.connect(master);osc.start(at);osc.stop(at+.058);taps.push(osc);
+  }
+  let stopped=false;
+  coinSpinVoice=()=>{if(stopped)return;stopped=true;try{const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(.0001,t,.025);source.stop(t+.10);taps.forEach(o=>{try{o.stop(t+.10)}catch(e){}});setTimeout(()=>{try{filter.disconnect();master.disconnect()}catch(e){}},180);}catch(e){}};
+  coinSpinUntil=performance.now()+duration*1000;
+  source.onended=()=>{if(typeof coinSpinVoice==="function")coinSpinVoice();};
+ }catch(e){stopCoinRotationSound();}
 }
 function playTurnHandoff(){ /* Passing the turn is intentionally silent. */ }
 // All sound effects are synthesized locally so they work fully offline.

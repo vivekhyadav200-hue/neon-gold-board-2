@@ -2336,10 +2336,12 @@ function newGame(){
  document.getElementById('modal').classList.remove('show');document.getElementById('game-overlay').classList.remove('show');renderBoard();refresh();
 }
 document.getElementById('newgame').onclick=()=>{sfx('tap');resumeGame();showGameOverlay('reset')};
-document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent='Sound: '+(sound?'On':'Off');e.target.setAttribute('aria-pressed',String(sound));if(sound)sfx('toggle');};
+document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent='Sound: '+(sound?'On':'Off');e.target.setAttribute('aria-pressed',String(sound));if(sound)sfx('toggle');else stopCoinRotationSound();};
 document.getElementById('music').onclick=e=>{music=!music;e.target.textContent='Music: '+(music?'On':'Off');e.target.setAttribute('aria-pressed',String(music));if(music)startMusic();else stopMusic();};
-document.getElementById('sfx-volume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;document.getElementById('sfx-value').textContent=Math.round(sfxVolume*100)+'%';});
-document.getElementById('music-volume').addEventListener('input',e=>{musicVolume=Number(e.target.value)/100;document.getElementById('music-value').textContent=Math.round(musicVolume*100)+'%';applyMusicVolume();});
+document.getElementById('sfx-volume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;document.getElementById('sfx-value').textContent=Math.round(sfxVolume*100)+'%';e.target.style.setProperty('--range-fill',(sfxVolume*100)+'%');});
+document.getElementById('music-volume').style.setProperty('--range-fill',musicVolume*100+'%');
+document.getElementById('sfx-volume').style.setProperty('--range-fill',sfxVolume*100+'%');
+document.getElementById('music-volume').addEventListener('input',e=>{musicVolume=Number(e.target.value)/100;document.getElementById('music-value').textContent=Math.round(musicVolume*100)+'%';e.target.style.setProperty('--range-fill',(musicVolume*100)+'%');applyMusicVolume();});
 document.getElementById('motion').onclick=()=>{reducedMotion=!reducedMotion;updateMotionControl();sfx('toggle');};
 updateMotionControl();
 newGame();

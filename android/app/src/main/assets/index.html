@@ -1570,6 +1570,7 @@ function buildDiceRollBuffer(ctx){
   const start=Math.max(0,Math.floor(seconds*sampleRate));
   const decay=.0085+Math.random()*.0095,span=Math.min(length-start,Math.floor(sampleRate*decay*7.1));
   const f1=355+Math.random()*245,f2=790+Math.random()*610,f3=1640+Math.random()*1060,f4=2750+Math.random()*850;
+  const thumpFrequency=205+Math.random()*35;
   const phases=[Math.random()*6.283,Math.random()*6.283,Math.random()*6.283,Math.random()*6.283];
   const leftGain=.72+.28*(1-pan),rightGain=.72+.28*pan;
   for(let j=0;j<span;j++){
@@ -1581,7 +1582,7 @@ function buildDiceRollBuffer(ctx){
     Math.sin(6.283*f2*time+phases[1])*.25+
     Math.sin(6.283*f3*time+phases[2])*.16+
     Math.sin(6.283*f4*time+phases[3])*.075;
-   const thump=Math.sin(6.283*(205+Math.random()*35)*time)*.12;
+   const thump=Math.sin(6.283*thumpFrequency*time)*.12;
    const value=strength*envelope*(noise+shell+thump);
    left[start+j]+=value*leftGain;
    right[start+j]+=value*rightGain;
@@ -1595,7 +1596,8 @@ function buildDiceRollBuffer(ctx){
    addImpact(impact.time+.006+Math.random()*.009,impact.strength*(.17+Math.random()*.12),Math.min(.96,Math.max(.04,impact.pan+(Math.random()-.5)*.24)));
   }
  }
- const peak=Math.max(1e-5,...left.map((v,i)=>Math.max(Math.abs(v),Math.abs(right[i]))));
+ let peak=1e-5;
+ for(let i=0;i<length;i++)peak=Math.max(peak,Math.abs(left[i]),Math.abs(right[i]));
  const scale=.79/peak;
  for(let i=0;i<length;i++){
   left[i]=Math.tanh(left[i]*scale*1.12)*.93;

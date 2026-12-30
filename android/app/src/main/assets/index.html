@@ -780,6 +780,154 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 @keyframes legalRingOrbit{to{transform:rotate(360deg)}}
 .token.selected .legal-move-ring,.token.token-stepping .legal-move-ring{display:none!important}
 @media(prefers-reduced-motion:reduce){.token .legal-move-ring{animation:none!important}}
+
+/* Premium light pause screen inspired by the supplied reference */
+.pause-overlay{
+ background:radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.98),rgba(237,244,249,.97) 68%,rgba(220,231,240,.98));
+ backdrop-filter:blur(10px);
+ padding:clamp(10px,3vh,24px);
+ overflow-y:auto;
+}
+.pause-card{
+ width:min(460px,100%);
+ max-height:100%;
+ overflow-y:auto;
+ padding:clamp(17px,3.2vh,28px) clamp(16px,4vw,30px) clamp(18px,3vh,26px);
+ border:1px solid #d5e0e9;
+ border-radius:28px;
+ background:linear-gradient(155deg,#ffffff 0%,#f4f8fb 55%,#eaf1f6 100%);
+ box-shadow:0 18px 48px rgba(31,55,78,.17),inset 0 1px 0 #fff;
+ color:#14243a;
+ text-align:center;
+}
+.pause-brand{
+ color:#14243a;
+ font-size:clamp(14px,3.8vw,20px);
+ font-weight:950;
+ letter-spacing:.035em;
+ margin:0 0 clamp(13px,2.5vh,22px);
+ text-shadow:none;
+}
+.pause-mark{
+ position:relative;
+ display:grid;
+ place-items:center;
+ width:clamp(112px,31vw,174px);
+ height:clamp(112px,31vw,174px);
+ margin:0 auto clamp(15px,2.5vh,22px);
+ color:#fff;
+ font-size:clamp(43px,12vw,66px);
+ font-weight:1000;
+ line-height:1;
+ background:linear-gradient(145deg,#fdfefe 0%,#aab8c5 17%,#34465c 31%,#111e31 52%,#8c9bab 72%,#f7fbff 100%);
+ clip-path:polygon(50% 0%,67% 18%,91% 12%,84% 37%,100% 50%,83% 65%,90% 90%,65% 83%,50% 100%,35% 83%,10% 90%,17% 65%,0 50%,17% 35%,10% 10%,35% 17%);
+ filter:drop-shadow(0 9px 10px rgba(31,49,69,.24));
+ text-shadow:0 2px 5px #0008;
+}
+.pause-mark:before{
+ content:"";
+ position:absolute;
+ inset:13%;
+ clip-path:polygon(50% 0%,67% 18%,91% 12%,84% 37%,100% 50%,83% 65%,90% 90%,65% 83%,50% 100%,35% 83%,10% 90%,17% 65%,0 50%,17% 35%,10% 10%,35% 17%);
+ background:linear-gradient(145deg,#18283d,#0c1728 65%,#34465a);
+ z-index:-1;
+}
+.pause-card h2{
+ margin:0 0 clamp(18px,3vh,27px);
+ color:#14243a;
+ font-size:clamp(25px,7vw,38px);
+ line-height:1.05;
+ letter-spacing:.015em;
+ font-weight:1000;
+}
+.pause-controls{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ align-items:stretch;
+ gap:clamp(9px,2vw,13px);
+}
+.pause-controls button{
+ min-height:48px;
+ border:1px solid #c5d2df;
+ border-radius:15px;
+ background:linear-gradient(180deg,#fff,#eaf1f6);
+ color:#14243a;
+ font-size:clamp(13px,3.5vw,17px);
+ font-weight:850;
+ box-shadow:0 4px 9px rgba(35,56,77,.12),inset 0 1px 0 #fff;
+}
+.pause-controls #home-button,
+.pause-controls #newgame{
+ border:2px solid #aebdca;
+ color:#14243a;
+ background:linear-gradient(135deg,#fff 0%,#eaf2f8 55%,#d8e3ed 100%);
+ box-shadow:inset 0 0 0 2px #fff,0 5px 11px rgba(34,54,75,.14);
+}
+.pause-controls #home-button:before{content:"⌂  ";font-size:1.2em}
+.pause-controls #newgame:before{content:"＋  ";font-size:1.2em}
+.pause-controls #sound:before{content:"◖  ";font-size:1.2em}
+.pause-controls #music:before{content:"♫  ";font-size:1.2em}
+.pause-controls #sound,.pause-controls #music{
+ border-radius:999px;
+ background:linear-gradient(180deg,#fff,#edf3f7);
+}
+.pause-controls .volume-control{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ gap:8px;
+ padding:4px 5px 2px;
+ border:0;
+ border-radius:0;
+ background:transparent;
+ color:#1c2b40;
+ font-size:clamp(13px,3.5vw,16px);
+ font-weight:800;
+ text-align:left;
+}
+.pause-controls .volume-control input{
+ width:100%;
+ accent-color:#d6ad55;
+}
+.pause-controls .volume-control output{
+ color:#26374d;
+ font-size:12px;
+}
+.pause-controls #motion{
+ grid-column:1 / -1;
+ justify-self:center;
+ width:min(250px,85%);
+ min-height:44px;
+ border-radius:13px;
+ background:linear-gradient(180deg,#fff,#edf3f7);
+}
+.resume-button{
+ width:min(340px,100%);
+ min-height:62px;
+ margin:clamp(18px,3.5vh,30px) auto 0;
+ padding:13px 20px;
+ border:3px solid #9eafbd;
+ border-radius:17px;
+ background:linear-gradient(105deg,#0876d8 0%,#1c9ce9 44%,#f45b50 56%,#d62d43 100%);
+ color:#fff;
+ font-size:clamp(20px,5.5vw,28px);
+ font-weight:1000;
+ letter-spacing:.025em;
+ text-shadow:0 2px 3px #17314b88;
+ box-shadow:inset 0 2px 5px #ffffff88,0 7px 15px rgba(34,55,77,.23);
+}
+@media(max-height:700px){
+ .pause-card{padding-top:12px;padding-bottom:14px}
+ .pause-brand{margin-bottom:9px}
+ .pause-mark{width:88px;height:88px;margin-bottom:10px;font-size:36px}
+ .pause-card h2{font-size:25px;margin-bottom:12px}
+ .pause-controls{gap:7px}
+ .pause-controls button{min-height:40px}
+ .resume-button{min-height:50px;margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.pause-card,.pause-controls button,.resume-button{scroll-behavior:auto}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>

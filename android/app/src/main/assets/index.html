@@ -1238,6 +1238,78 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 @keyframes legalRingAccentReverse{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.token .legal-move-ring,.token .legal-move-ring::before,.token .legal-move-ring::after{animation:none!important}}
 
+
+/* Fine finishing only — retain the existing pause portal design and controls. */
+.pause-overlay{
+ background:linear-gradient(155deg,#fff 0%,#fbfcfd 52%,#f1f4f6 100%)!important;
+}
+.pause-card{
+ transform:translateY(-1px)!important;
+ border-color:#d4dde5!important;
+ box-shadow:0 20px 48px rgba(25,42,58,.15),0 3px 9px rgba(25,42,58,.055),inset 0 1px 0 #fff!important;
+}
+.pause-brand{margin-bottom:clamp(4px,1vh,8px)!important;letter-spacing:.028em!important}
+.pause-emblem{
+ margin-top:-1px!important;
+ margin-bottom:clamp(3px,1vh,8px)!important;
+ filter:drop-shadow(0 2px 2px rgba(25,41,57,.10))!important;
+}
+.pause-flame{filter:blur(8px)!important;opacity:.66!important}
+.pause-wing{
+ border-color:rgba(104,122,141,.86)!important;
+ filter:drop-shadow(0 2px 1px rgba(20,36,52,.22)) drop-shadow(0 5px 3px rgba(20,36,52,.12))!important;
+ backface-visibility:hidden!important;
+}
+.pause-emblem-core{filter:drop-shadow(0 3px 2px rgba(18,31,46,.30))!important}
+.pause-core-face{box-shadow:inset 0 0 14px rgba(2,9,20,.65),inset 0 1px 0 rgba(255,255,255,.12)!important}
+.pause-card h2{
+ margin-top:0!important;margin-bottom:clamp(8px,1.45vh,14px)!important;
+ text-shadow:0 1px 0 #fff,0 2px 5px rgba(18,34,51,.11)!important;
+}
+.pause-controls{column-gap:clamp(9px,2.5vw,14px)!important;row-gap:clamp(6px,1.2vh,10px)!important}
+.pause-controls button{box-shadow:inset 0 1px 0 rgba(255,255,255,.96),0 3px 7px rgba(23,42,59,.09)!important}
+.pause-controls #home-button,.pause-controls #newgame{
+ box-shadow:inset 0 0 0 2px #fff,0 0 0 1px currentColor,0 4px 8px rgba(25,43,61,.12)!important;
+}
+.pause-controls .volume-control{padding-top:5px!important;padding-bottom:5px!important}
+.resume-button{
+ margin-top:clamp(10px,1.8vh,17px)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(10,24,40,.13),0 6px 13px rgba(24,44,62,.17)!important;
+}
+@media(max-height:700px){
+ .pause-emblem{margin-top:0!important;margin-bottom:2px!important}
+ .pause-card h2{margin-bottom:6px!important}
+ .resume-button{margin-top:7px!important}
+}
+
+/* Small, separated legal-move circle; the accents never extend far from the piece. */
+.token{overflow:visible!important}
+.token .legal-move-ring{
+ position:absolute!important;inset:calc(0px - var(--ring-gap,2.6px))!important;
+ display:block!important;border:1.65px solid rgba(255,255,255,.98)!important;
+ border-radius:50%!important;pointer-events:none!important;z-index:22!important;
+ background:transparent!important;
+ box-shadow:0 0 0 1px rgba(13,27,43,.86),0 0 3px rgba(255,255,255,.40)!important;
+ transform-origin:center!important;animation:legalRingMainTurn 1.32s linear infinite!important;
+}
+.token .legal-move-ring::before{
+ content:"";position:absolute;inset:-1.5px;border-radius:50%;
+ background:conic-gradient(from 0deg,transparent 0deg 35deg,#fff 35deg 48deg,transparent 48deg 124deg,#e7c57f 124deg 135deg,transparent 135deg 218deg,#fff 218deg 231deg,transparent 231deg 306deg,#dfbf7d 306deg 317deg,transparent 317deg 360deg);
+ -webkit-mask:radial-gradient(circle,transparent 0 87%,#000 89% 100%);
+ mask:radial-gradient(circle,transparent 0 87%,#000 89% 100%);
+ animation:legalRingAccentTurn 1.78s linear infinite;
+}
+.token .legal-move-ring::after{
+ content:"";position:absolute;inset:-2.5px;border:1px dashed rgba(226,194,128,.94);
+ border-radius:50%;pointer-events:none;
+ animation:legalRingAccentReverse 2.35s linear infinite;
+}
+.token.selected .legal-move-ring,.token.token-stepping .legal-move-ring{display:none!important}
+@keyframes legalRingMainTurn{to{transform:rotate(360deg)}}
+@keyframes legalRingAccentTurn{to{transform:rotate(360deg)}}
+@keyframes legalRingAccentReverse{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.token .legal-move-ring,.token .legal-move-ring::before,.token .legal-move-ring::after{animation:none!important}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -1480,6 +1552,57 @@ function stopCoinRotationSound(){
  try{const now=captureAudioContext.currentTime;voice.master.gain.cancelScheduledValues(now);voice.master.gain.setTargetAtTime(.0001,now,.014);}catch(e){}
  setTimeout(()=>{voice.sources.forEach(node=>{try{node.stop()}catch(e){}try{node.disconnect()}catch(e){}});try{voice.master.disconnect()}catch(e){}},85);
 }
+function buildDiceRollBuffer(ctx){
+ const sampleRate=ctx.sampleRate||44100,duration=1.58,length=Math.ceil(sampleRate*duration);
+ const buffer=ctx.createBuffer(2,length,sampleRate),left=buffer.getChannelData(0),right=buffer.getChannelData(1);
+ const impacts=[];
+ let t=.018,index=0;
+ while(t<1.405){
+  const progress=t/duration;
+  const interval=.029+.097*Math.pow(progress,1.72)+(Math.random()-.5)*.018;
+  const strength=(.78*Math.exp(-progress*1.48))*(.74+Math.random()*.40);
+  impacts.push({time:t,strength,pan:.18+Math.random()*.64});
+  t+=Math.max(.021,interval);index++;
+ }
+ impacts.push({time:1.455,strength:.19,pan:.34+Math.random()*.32});
+ impacts.push({time:1.525,strength:.105,pan:.36+Math.random()*.28});
+ function addImpact(seconds,strength,pan){
+  const start=Math.max(0,Math.floor(seconds*sampleRate));
+  const decay=.0085+Math.random()*.0095,span=Math.min(length-start,Math.floor(sampleRate*decay*7.1));
+  const f1=355+Math.random()*245,f2=790+Math.random()*610,f3=1640+Math.random()*1060,f4=2750+Math.random()*850;
+  const phases=[Math.random()*6.283,Math.random()*6.283,Math.random()*6.283,Math.random()*6.283];
+  const leftGain=.72+.28*(1-pan),rightGain=.72+.28*pan;
+  for(let j=0;j<span;j++){
+   const time=j/sampleRate;
+   const envelope=Math.exp(-time/decay)*(1-Math.exp(-time/.00032));
+   const noise=(Math.random()*2-1)*.19;
+   const shell=
+    Math.sin(6.283*f1*time+phases[0])*.37+
+    Math.sin(6.283*f2*time+phases[1])*.25+
+    Math.sin(6.283*f3*time+phases[2])*.16+
+    Math.sin(6.283*f4*time+phases[3])*.075;
+   const thump=Math.sin(6.283*(205+Math.random()*35)*time)*.12;
+   const value=strength*envelope*(noise+shell+thump);
+   left[start+j]+=value*leftGain;
+   right[start+j]+=value*rightGain;
+  }
+ }
+ impacts.forEach((impact,i)=>{
+  addImpact(impact.time,impact.strength,impact.pan);
+  // Small, softer follow-up contacts make the roll feel like a die tumbling,
+  // rather than a single repeated electronic click.
+  if(i%3!==1&&impact.time<1.34){
+   addImpact(impact.time+.006+Math.random()*.009,impact.strength*(.17+Math.random()*.12),Math.min(.96,Math.max(.04,impact.pan+(Math.random()-.5)*.24)));
+  }
+ }
+ const peak=Math.max(1e-5,...left.map((v,i)=>Math.max(Math.abs(v),Math.abs(right[i]))));
+ const scale=.79/peak;
+ for(let i=0;i<length;i++){
+  left[i]=Math.tanh(left[i]*scale*1.12)*.93;
+  right[i]=Math.tanh(right[i]*scale*1.12)*.93;
+ }
+ return buffer;
+}
 function coinRotationSound(){
  if(!sound||sfxVolume<=0)return;
  const ctx=getCaptureAudioContext();if(!ctx)return;
@@ -1487,35 +1610,22 @@ function coinRotationSound(){
  const now=ctx.currentTime,duration=1.58;
  coinSpinUntil=performance.now()+1605;
  try{
-  // A locally synthesized solid-plastic rattle: short hollow taps become
-  // gradually farther apart as the rolling object loses momentum.
-  const length=Math.floor(ctx.sampleRate*duration);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
-  const taps=[.018,.061,.111,.169,.234,.307,.389,.480,.581,.692,.812,.941,1.071,1.198,1.315,1.410,1.486,1.535];
-  for(let k=0;k<taps.length;k++){
-   const at=Math.floor(taps[k]*ctx.sampleRate),strength=(.72+.28*Math.sin(k*1.71))*(1-k/(taps.length+5)*.48);
-   const decay=.010+(k/taps.length)*.009,span=Math.floor(ctx.sampleRate*(decay*5.2));
-   const f1=560+(k%4)*92,f2=1180+(k%5)*105;
-   for(let j=0;j<span&&at+j<length;j++){
-    const t=j/ctx.sampleRate,env=Math.exp(-t/decay)*(1-Math.exp(-t/.00055));
-    const noise=(Math.random()*2-1)*.24;
-    const body=Math.sin(2*Math.PI*f1*t)*.49+Math.sin(2*Math.PI*f2*t)*.22+Math.sin(2*Math.PI*245*t)*.17;
-    data[at+j]+=strength*env*(noise+body)*.32;
-   }
-  }
-  const source=ctx.createBufferSource(),high=ctx.createBiquadFilter(),low=ctx.createBiquadFilter(),master=ctx.createGain();
-  source.buffer=buffer;high.type='highpass';high.frequency.value=150;low.type='lowpass';low.frequency.value=4800;
-  master.gain.setValueAtTime(.0001,now);master.gain.linearRampToValueAtTime(.58*sfxVolume,now+.018);
-  master.gain.setValueAtTime(.52*sfxVolume,now+1.18);master.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  source.connect(high);high.connect(low);low.connect(master);master.connect(ctx.destination);
-  source.start(now);source.stop(now+duration);
+  if(!cachedDiceRollBuffer||cachedDiceRollBuffer.sampleRate!==ctx.sampleRate)cachedDiceRollBuffer=buildDiceRollBuffer(ctx);
+  const source=ctx.createBufferSource(),master=ctx.createGain(),compressor=ctx.createDynamicsCompressor();
+  source.buffer=cachedDiceRollBuffer;
+  compressor.threshold.value=-18;compressor.knee.value=12;compressor.ratio.value=2.1;compressor.attack.value=.003;compressor.release.value=.12;
+  master.gain.setValueAtTime(.0001,now);
+  master.gain.linearRampToValueAtTime(.62*sfxVolume,now+.022);
+  master.gain.setTargetAtTime(.0001,now+1.49,.035);
+  source.connect(compressor);compressor.connect(master);master.connect(ctx.destination);
   coinSpinVoice={master,sources:[source]};
-  source.onended=()=>{try{source.disconnect();high.disconnect();low.disconnect();master.disconnect()}catch(e){}if(coinSpinVoice&&coinSpinVoice.master===master)coinSpinVoice=null;};
+  source.onended=()=>{try{source.disconnect();compressor.disconnect();master.disconnect();}catch(e){}if(coinSpinVoice&&coinSpinVoice.master===master)coinSpinVoice=null;};
+  source.start(now);source.stop(now+duration);
  }catch(e){}
 }
 function playTurnHandoff(){ /* Passing the turn is intentionally silent. */ }
 // All sound effects are synthesized locally so they work fully offline.
-let captureAudioContext=null;const activeSfxMasters=new Set();let coinSpinVoice=null,coinSpinUntil=0;
+let captureAudioContext=null;const activeSfxMasters=new Set();let coinSpinVoice=null,coinSpinUntil=0,cachedDiceRollBuffer=null;
 function getCaptureAudioContext(){
  try{
   const C=window.AudioContext||window.webkitAudioContext;
@@ -1635,14 +1745,15 @@ function fitLegalMoveRings(){
   return {ring,cx:rect.left+rect.width/2,cy:rect.top+rect.height/2,r:Math.min(rect.width,rect.height)/2};
  });
  items.forEach((item,index)=>{
-  let gap=11;
+  let gap=2.6,minGap=1-item.r;
   for(let j=0;j<items.length;j++){
    if(j===index)continue;
    const other=items[j],distance=Math.hypot(item.cx-other.cx,item.cy-other.cy);
-   const available=(distance-item.r-other.r-5)/2;
+   // Includes the small accent rim and a 1px safety clearance.
+   const available=(distance-item.r-other.r-7)/2;
    gap=Math.min(gap,available);
   }
-  item.ring.style.setProperty('--ring-gap',Math.max(6,Math.min(11,gap))+'px');
+  item.ring.style.setProperty('--ring-gap',Math.max(minGap,Math.min(2.6,gap))+'px');
  });
 }
 function renderBoard(){ensureBoardCells();const activePlayers=new Set(selectedPlayerIds);tokenNodes.forEach((node,key)=>{const ownerId=node.dataset.ownerId||key.slice(0,key.indexOf('-'));if(!activePlayers.has(ownerId)){node.remove();node.style.display='none';node.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready','selected','token-stepping');node.querySelectorAll('.ready-ring').forEach(r=>r.remove());}});board.querySelectorAll('.token').forEach(node=>{const ownerId=node.dataset.ownerId||(node.dataset.pieceKey||'').split('-')[0];if(!activePlayers.has(ownerId)){node.remove();node.style.display='none';node.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready','selected','token-stepping');node.querySelectorAll('.ready-ring').forEach(r=>r.remove());}});if(!pieceLayoutOverrides)pieceLayoutOverrides=new Map();P.forEach(p=>{const lock=document.getElementById('route-lock-'+p.id);if(lock){const participating=activePlayers.has(p.id);lock.style.display=participating&&!isInnerRouteUnlocked(p.id)?'block':'none';lock.setAttribute('aria-hidden',participating?'false':'true');lock.setAttribute('aria-label',p.name+(isInnerRouteUnlocked(p.id)?' inner route unlocked':' inner route locked'));}});const stacks=new Map();P.filter(p=>selectedPlayerIds.includes(p.id)).forEach(p=>players[p.id].pieces.forEach(piece=>{const i=cellFor(p,piece);if(!stacks.has(i))stacks.set(i,[]);stacks.get(i).push({p,piece});}));stacks.forEach((items,i)=>{const cell=document.getElementById('cell-'+i);if(!cell)return;const owner=P.find(p=>p.home[0]===i),isHome=!!owner&&items.every(item=>item.p.id===owner.id),isCenter=i===12;if(isHome)homePieceLayout(items);else items.forEach((item,index)=>pieceLayoutOverrides.set(item.p.id+'-'+item.piece.id,stackLayout(index,items.length)));items.forEach((item,index)=>{const p=item.p,piece=item.piece,key=p.id+'-'+piece.id;let layout=isHome?(pieceLayoutOverrides.get(key)||stackLayout(index,items.length)):stackLayout(index,items.length);if(isCenter&&activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)layout={left:31,top:31,size:38};let token=tokenNodes.get(key);if(!token){token=document.createElement('button');token.type='button';token.dataset.pieceKey=key;token.dataset.ownerId=p.id;token.addEventListener('click',event=>{event.stopPropagation();const v=token.dataset.pieceKey.split('-');choosePiece(v[0],Number(v[1]),token);});tokenNodes.set(key,token);}token.dataset.ownerId=p.id;token.className='token';token.style.setProperty('--c',p.c);token.style.display='';const size=layout.size*.90,inset=(layout.size-size)/2;token.style.left=(layout.left+inset)+'%';token.style.top=(layout.top+inset)+'%';token.style.width=size+'%';token.style.height=size+'%';token.style.zIndex=String(5+index);token.title=p.name+' piece '+(piece.id+1);token.setAttribute('aria-label',p.name+' piece '+(piece.id+1));token.disabled=piece.pos>=23;if(token.disabled){token.setAttribute('aria-disabled','true');token.style.cursor='default';token.style.pointerEvents='none';}else{token.removeAttribute('aria-disabled');token.style.cursor='pointer';token.style.pointerEvents='auto';}const isSelected=!!(selected&&selected.id===p.id&&selected.piece===piece.id);const isTurnPiece=p.id===current()&&gameStarted&&!winnerId&&piece.pos<23;const moveReady=isTurnPiece&&!animating&&pending.length>0&&!selected&&!isSelected&&hasLegalMove(p.id,piece.id);const keepSelectedRing=false;token.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready');token.classList.toggle('turn-piece-glow',isTurnPiece);token.classList.toggle('move-target',moveReady&&!isSelected);token.querySelectorAll('.ready-ring,.legal-move-ring').forEach(r=>r.remove());if(moveReady&&!isSelected){const ring=document.createElement('span');ring.className='legal-move-ring';ring.setAttribute('aria-hidden','true');token.appendChild(ring);}if(isSelected)token.classList.add('selected');if(activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)token.classList.add('token-stepping');if(token.parentElement!==cell)cell.appendChild(token);});});fitLegalMoveRings();}

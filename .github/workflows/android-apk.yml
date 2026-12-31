@@ -33,13 +33,25 @@ jobs:
           if start < 0 or end <= start:
               raise SystemExit("No inline game script found")
           Path("/tmp/chawa-game.js").write_text(source[start + len("<script>"):end], encoding="utf-8")
-          required = ["Chawa Astha", "menu-howto", "#cell-12.cell.center", "player-select-ui"]
+          required = [
+              "Chawa Astha", "menu-howto", "#cell-12.cell.center", "player-select-ui",
+              'data-player-count="2"', 'data-player-count="3"', 'data-player-count="4"',
+              'data-pair-choice="blue,orange"', 'data-pair-choice="green,red"',
+              "function renderBoard", "function toss", "function pauseGame", "function resumeGame",
+              "function isInnerRouteUnlocked", "route-lock-", "menu-privacy", "menu-about",
+              "window.handleAndroidBack=function", "--blue:", "--green:", "--red:", "--orange:"
+          ]
           missing = [value for value in required if value not in source]
           if missing:
               raise SystemExit("Missing required app features: " + ", ".join(missing))
           if re.search(r"Neon Gold Board 2", source, flags=re.I):
               raise SystemExit("Old visible game branding remains in the HTML")
-          print("HTML feature and branding checks passed")
+          # Ensure the four player colours remain explicitly present and vivid.
+          colour_values = ["#176bff", "#00c98b", "#f02e55", "#ff8a00"]
+          for colour in colour_values:
+              if colour not in source.lower():
+                  raise SystemExit("Missing required player colour: " + colour)
+          print("HTML feature, board-colour and branding checks passed")
           PY
           node --check /tmp/chawa-game.js
 

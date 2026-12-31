@@ -2330,7 +2330,7 @@ function coinRotationSound(){
   const length=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
   let seed=81421,smoothed=0;
   for(let i=0;i<length;i++){seed=(seed*16807)%2147483647;const white=seed/2147483647*2-1;smoothed=smoothed*.78+white*.22;const t=i/ctx.sampleRate;data[i]=smoothed*(.10+.08*Math.sin(t*19))*((1-.28*t/duration));}
-  const bed=ctx.createBufferSource(),bedGain=ctx.createGain();bed.buffer=buffer;bedGain.gain.value=.7*sfxVolume;bed.connect(filter);filter.connect(master);bed.start(now);bed.stop(now+duration);
+  const bed=ctx.createBufferSource(),bedGain=ctx.createGain();bed.buffer=buffer;bedGain.gain.value=.7*sfxVolume;bed.connect(filter);bed.start(now);bed.stop(now+duration);
   const voices=[];
   /* Soft hollow plastic clacks: fast at first, then naturally settling. */
   for(let i=0;i<31;i++){

@@ -2854,6 +2854,332 @@ body::after{
  body::before,body::after{animation:none!important}
 }
 
+
+/* =========================================================
+   CHAWA ASTHA — FINAL GAMEPLAY REFERENCE MATCH
+   Full-screen home, compact player portal, responsive centred board.
+   Original routes, board matrix, safe-point rules and piece logic preserved.
+   ========================================================= */
+:root{
+ --blue:#176bff!important;--green:#00c98b!important;
+ --red:#f02e55!important;--orange:#ff8a00!important;
+ --bg:#071321!important;
+}
+html,body{width:100%;min-height:100%;background:#071321!important}
+body{
+ background:radial-gradient(ellipse at 50% 48%,#14263a 0%,#0a1726 56%,#050b13 100%)!important;
+ color:#f5f8fc!important;
+}
+body::before{
+ background:
+  radial-gradient(ellipse at 4% 26%,rgba(23,107,255,.22),transparent 34%),
+  radial-gradient(ellipse at 96% 74%,rgba(240,46,85,.16),transparent 35%),
+  radial-gradient(ellipse at 50% 96%,rgba(235,245,255,.08),transparent 28%)!important;
+ filter:blur(26px)!important;opacity:.72!important;animation:chawaSmokeDrift 24s ease-in-out infinite alternate!important;
+}
+body::after{
+ background:
+  radial-gradient(ellipse at 5% 75%,rgba(23,107,255,.12),transparent 28%),
+  radial-gradient(ellipse at 95% 20%,rgba(240,46,85,.12),transparent 30%),
+  radial-gradient(ellipse at 52% 4%,rgba(245,250,255,.06),transparent 26%)!important;
+ filter:blur(42px)!important;opacity:.55!important;animation:chawaSmokeDriftAlt 29s ease-in-out infinite alternate!important;
+}
+.app{position:relative!important;z-index:1!important;background:transparent!important}
+.top{flex:0 0 auto!important;min-height:46px!important;align-items:center!important;padding:2px 5px!important}
+.top #pause-button{
+ min-height:43px!important;padding:9px 17px!important;border:1.5px solid #e7c86f!important;
+ border-radius:14px!important;background:linear-gradient(145deg,#213b5a,#102238)!important;
+ color:#ffe6a3!important;font-size:14px!important;font-weight:950!important;
+ box-shadow:inset 0 1px 0 #ffffff30,0 4px 13px #0008,0 0 10px #e7c86f26!important;
+}
+.player{
+ background:linear-gradient(145deg,#142943 0%,#0b1a2b 100%)!important;
+ border:1.5px solid #425a70!important;border-radius:17px!important;
+ color:#f4f8fc!important;
+ box-shadow:inset 0 1px 0 #ffffff16,0 5px 15px #0008!important;
+}
+.playerhead{color:#f4f8fc!important}
+.turn{color:#c8d5e2!important}
+.player.active{
+ border-color:var(--c)!important;
+ box-shadow:0 0 0 1.5px var(--c),0 0 18px color-mix(in srgb,var(--c) 60%,transparent),inset 0 1px 0 #ffffff24!important;
+}
+.player.not-selected{background:linear-gradient(145deg,#111e2b,#0b1520)!important;border-color:#26394b!important}
+.toss{
+ min-height:42px!important;border-radius:11px!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--c) 88%,white),var(--c) 58%,color-mix(in srgb,var(--c) 70%,#071321))!important;
+ border:1px solid color-mix(in srgb,var(--c) 65%,white)!important;
+ color:#fff!important;font-size:14px!important;font-weight:950!important;
+ box-shadow:inset 0 1px 0 #ffffffa0,0 4px 11px color-mix(in srgb,var(--c) 32%,transparent)!important;
+}
+.player.not-selected .toss{filter:grayscale(.68)!important;opacity:.36!important}
+.boardwrap{
+ padding:9px!important;border-radius:27px!important;
+ background:linear-gradient(135deg,#fff0b5 0%,#b27b32 12%,#f0d17c 27%,#8a5c26 49%,#eac66e 72%,#9c6e30 90%,#fff0b7 100%)!important;
+ box-shadow:0 0 0 1px #f4d98d99,0 6px 20px #000b,0 0 17px #e7c46a22!important;
+}
+.board{
+ width:100%!important;aspect-ratio:1!important;
+ padding:7px!important;gap:5px!important;
+ border:4px solid #247fff!important;border-radius:21px!important;
+ background:linear-gradient(145deg,#102641,#081626)!important;
+ box-shadow:inset 0 0 0 1px #ffffff30,inset 0 0 18px #247fff35,0 0 0 2px #8bc5ff35,0 0 15px #176bff36!important;
+}
+.cell{
+ border-radius:12px!important;
+ background:linear-gradient(145deg,#fffef5 0%,#f4f0e2 50%,#e6dfca 100%)!important;
+ border:1px solid #ffffffb5!important;
+ box-shadow:inset 0 2px 3px #ffffffd8,inset 0 -2px 5px #a69b813d,0 2px 4px #0005!important;
+}
+.cell.path{
+ background:linear-gradient(145deg,#fffef7 0%,#f6f1e3 53%,#eae3d2 100%)!important;
+}
+.cell.home{
+ position:relative!important;overflow:visible!important;
+ border:1.5px solid color-mix(in srgb,var(--c) 74%,white)!important;
+}
+.cell.home.active-home{
+ background:linear-gradient(145deg,
+  color-mix(in srgb,var(--c) 88%,white) 0%,
+  var(--c) 48%,
+  color-mix(in srgb,var(--c) 74%,#06111e) 100%)!important;
+ box-shadow:inset 0 2px 5px #ffffff9c,inset 0 -4px 8px #0008,
+  0 0 13px color-mix(in srgb,var(--c) 78%,transparent),
+  0 0 22px color-mix(in srgb,var(--c) 28%,transparent)!important;
+}
+.cell.home.inactive-home-safe{
+ background:linear-gradient(145deg,
+  color-mix(in srgb,var(--c) 48%,white) 0%,
+  color-mix(in srgb,var(--c) 65%,#f2f2eb) 56%,
+  color-mix(in srgb,var(--c) 37%,#d4d9dc) 100%)!important;
+ border:1.5px solid color-mix(in srgb,var(--c) 80%,white)!important;
+ box-shadow:inset 0 2px 5px #ffffffd0,inset 0 -3px 5px #27384a25,
+  0 0 10px color-mix(in srgb,var(--c) 43%,transparent)!important;
+}
+.cell.home.safe-point::before,.cell.home.safe-point::after{
+ height:4px!important;width:69%!important;left:15.5%!important;
+ background:linear-gradient(90deg,#ffffffcf,#ffffff,#ffffffcf)!important;
+ box-shadow:0 1px 3px #071321a8,0 0 5px #ffffffa0!important;
+}
+.cell.home.active-home::before,.cell.home.active-home::after{opacity:.50!important}
+.cell.home.inactive-home-safe::before,.cell.home.inactive-home-safe::after{opacity:1!important}
+#cell-12.cell.center{
+ background:conic-gradient(
+  #f02e55 0deg 90deg,
+  #ff8a00 90deg 180deg,
+  #00c98b 180deg 270deg,
+  #176bff 270deg 360deg
+ )!important;
+ border:2px solid #ecf5fb!important;
+ color:#ffffff!important;
+ box-shadow:inset 0 0 0 1px #ffffff85,inset 0 0 12px #07132170,0 2px 6px #0008!important;
+}
+#cell-12.cell.center::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,#ffffff35,transparent 46%,#0713211f);
+}
+.cell.start .arrow-icon{filter:drop-shadow(0 2px 3px #172a405c)!important}
+.coin{
+ border:2px solid #e8f2f8!important;
+ background:radial-gradient(circle at 30% 20%,#fff 0%,#f7fbff 42%,#c9d5e1 72%,#8e9eaf 100%)!important;
+ box-shadow:inset 0 2px 4px #fff,inset 0 -4px 8px #7a899b66,0 4px 8px #000b,0 0 10px #dcecff33!important;
+}
+.coin.coin-black{
+ border-color:#b9c8d8!important;
+ background:radial-gradient(circle at 30% 20%,#9aa9ba 0%,#4e5d70 40%,#1c2939 76%,#0a111c 100%)!important;
+ color:#fff!important;
+}
+.result-slot .result-pill,.corner-result{
+ color:#f3dfab!important;border:1px solid #b4c5d2!important;
+ background:linear-gradient(145deg,#213a55,#0e1d2d)!important;
+ box-shadow:0 3px 9px #0008,inset 0 1px 0 #ffffff22!important;
+}
+.status{display:none!important}
+
+/* Full-screen main home; the player selector remains a separate compact portal. */
+.game-overlay.home-screen{
+ padding:0!important;place-items:stretch!important;
+ background:radial-gradient(ellipse at 50% 45%,rgba(12,30,49,.96),rgba(4,10,18,.99))!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.game-overlay.home-screen .game-card{
+ width:100vw!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
+ min-height:100dvh!important;margin:0!important;padding:clamp(22px,5vh,52px) clamp(20px,6vw,46px)!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important;
+ background:
+  radial-gradient(ellipse at 50% 18%,#f9fdff 0%,#edf5fa 45%,#d2e1eb 100%)!important;
+}
+.game-overlay.home-screen .game-card::before{
+ inset:13px!important;border:2px solid #a9c2d2!important;border-radius:25px!important;
+ box-shadow:inset 0 0 0 5px #ffffff7a,0 0 0 2px #ffffff9c!important;
+}
+.game-overlay.home-screen .game-card::after{
+ opacity:.8!important;
+ background:
+  radial-gradient(circle at 8% 12%,#ffffff 0 1.5px,transparent 3px),
+  radial-gradient(circle at 92% 16%,#ffffff 0 1.5px,transparent 3px),
+  radial-gradient(circle at 10% 90%,#ffffff 0 1.5px,transparent 3px),
+  radial-gradient(circle at 91% 88%,#ffffff 0 1.5px,transparent 3px)!important;
+}
+.game-overlay.home-screen .game-emblem{width:86px!important;height:86px!important;flex:0 0 auto!important}
+.game-overlay.home-screen .main-menu-ui,.game-overlay.home-screen .menu-info-ui{
+ width:min(420px,100%)!important;max-height:100%!important;overflow-y:auto!important;
+ margin:auto!important;padding:10px 2px!important;
+}
+.game-overlay.home-screen .menu-heading{font-size:clamp(31px,8vw,43px)!important}
+.game-overlay.home-screen .main-menu-actions{gap:12px!important}
+.game-overlay.home-screen .main-menu-actions button{min-height:54px!important}
+.game-overlay.home-screen .main-menu-actions .menu-play{min-height:64px!important}
+.game-overlay.home-screen .menu-footer{margin-top:22px!important}
+
+/* The selection card has a clearly defined blue-to-red chrome edge and hexagonal choices. */
+.game-overlay:not(.home-screen) .game-card{
+ width:min(440px,calc(100vw - 28px))!important;
+ max-height:calc(100dvh - 28px)!important;
+ padding:clamp(18px,3.5vh,30px) clamp(15px,4vw,25px)!important;
+ border:2px solid transparent!important;border-radius:27px!important;
+ background:
+  linear-gradient(145deg,#ffffff 0%,#edf5fa 54%,#cbdce7 100%) padding-box,
+  linear-gradient(120deg,#1b83ff 0%,#eaf5fb 34%,#e9405d 68%,#1b83ff 100%) border-box!important;
+ box-shadow:0 0 0 2px #b8cfde8a,0 14px 42px #000b,0 0 22px #2e83e744!important;
+}
+.game-overlay:not(.home-screen) .game-emblem{width:64px!important;height:64px!important;flex:0 0 auto!important}
+.game-overlay:not(.home-screen) .player-select-ui{
+ margin:14px 0 4px!important;padding:15px!important;
+ border:2px solid transparent!important;border-radius:19px!important;
+ background:
+  linear-gradient(145deg,#eaf3f8,#c7d9e5) padding-box,
+  linear-gradient(110deg,#2388ff,#edf6fc 43%,#e74760) border-box!important;
+ box-shadow:inset 0 2px 0 #fff,0 5px 14px #45657b36!important;
+}
+.player-count-options,.pair-options{gap:8px!important}
+.player-count-options button,.pair-options button{
+ position:relative!important;min-height:54px!important;padding:8px 5px!important;
+ border:2px solid transparent!important;border-radius:0!important;
+ clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)!important;
+ background:
+  linear-gradient(155deg,#ffffff 0%,#e8f1f6 50%,#b8cbd9 100%) padding-box,
+  linear-gradient(110deg,#137dff 0%,#f7fbff 48%,#ea3f5c 100%) border-box!important;
+ color:#263f54!important;font-size:clamp(10px,2.8vw,14px)!important;font-weight:1000!important;
+ filter:drop-shadow(0 4px 4px #3d5c7444)!important;
+ box-shadow:inset 0 2px 0 #fff,0 4px 10px #35536a35!important;
+}
+.player-count-options button::after,.pair-options button::after{
+ content:"";position:absolute;inset:4px;pointer-events:none;
+ border:1px solid #ffffffc9;clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%);
+}
+.player-count-options button.chosen,.pair-options button.chosen{
+ background:
+  linear-gradient(110deg,#167cf1 0%,#2f82dc 43%,#dd425c 100%) padding-box,
+  linear-gradient(110deg,#ffffff,#e9f4fb,#ffffff) border-box!important;
+ color:#ffffff!important;
+ filter:drop-shadow(0 0 7px #3d8be8aa)!important;
+}
+#player-select-note{color:#334d62!important}
+.overlay-actions{margin-top:14px!important}
+.overlay-actions button{min-height:53px!important}
+.overlay-actions #overlay-primary{
+ border:2px solid transparent!important;border-radius:0!important;
+ clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)!important;
+ background:
+  linear-gradient(110deg,#147cf1 0%,#2f82dc 43%,#df425e 100%) padding-box,
+  linear-gradient(110deg,#ffffff,#dbeaf3,#ffffff) border-box!important;
+ color:#fff!important;
+}
+.overlay-actions #overlay-secondary{
+ border:2px solid transparent!important;border-radius:0!important;
+ clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)!important;
+ background:
+  linear-gradient(145deg,#f8fcff,#c7d9e5) padding-box,
+  linear-gradient(110deg,#1c83ff,#f9fcff 45%,#e94861) border-box!important;
+ color:#29445a!important;
+}
+.pause-card{
+ border:2px solid transparent!important;
+ background:
+  linear-gradient(145deg,#f9fcff,#d5e4ed) padding-box,
+  linear-gradient(115deg,#187fff,#f6fbff 45%,#e84862) border-box!important;
+}
+.pause-controls button{
+ border:1px solid transparent!important;
+ background:
+  linear-gradient(145deg,#fff,#c7d9e5) padding-box,
+  linear-gradient(110deg,#2489ff,#f5faff 50%,#e74a64) border-box!important;
+}
+.pause-controls .resume-button{
+ background:linear-gradient(105deg,#147cf1,#2e7fdb 42%,#df425e)!important;color:#fff!important;
+}
+@media(max-width:600px) and (orientation:portrait){
+ html,body{height:100%;min-height:100dvh;overflow:hidden!important}
+ .app{
+  width:100%!important;max-width:620px!important;
+  height:100dvh!important;min-height:100dvh!important;
+  padding:max(5px,env(safe-area-inset-top)) 7px max(5px,env(safe-area-inset-bottom))!important;
+  gap:clamp(3px,.55dvh,7px)!important;
+  justify-content:space-between!important;overflow:hidden!important;
+ }
+ .top{min-height:43px!important;padding:0 5px!important}
+ #topplayers,#bottomplayers{
+  flex:0 0 100px!important;min-height:100px!important;height:100px!important;
+  grid-template-columns:82px minmax(82px,1fr) 82px!important;
+  align-items:center!important;gap:4px!important;
+ }
+ #topplayers>.player,#bottomplayers>.player{
+  width:82px!important;height:82px!important;min-width:82px!important;max-width:82px!important;
+  min-height:82px!important;max-height:82px!important;justify-self:center!important;
+ }
+ #activecointray.corner-cointray{
+  width:100%!important;height:100px!important;min-height:100px!important;
+  grid-template-columns:repeat(2,42px)!important;grid-template-rows:repeat(2,42px)!important;
+  gap:6px!important;padding:3px 0!important;
+ }
+ #activecointray>.coin{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important}
+ .result-slot{min-height:28px!important;height:28px!important;max-height:32px!important;padding:1px 4px!important;overflow:hidden!important}
+ .boardwrap{
+  width:min(calc(100vw - 16px),calc(100dvh - 368px))!important;
+  max-width:100%!important;aspect-ratio:1!important;height:auto!important;
+  padding:8px!important;margin:0 auto!important;flex:0 1 auto!important;align-self:center!important;
+ }
+ .board{width:100%!important;height:auto!important;padding:6px!important;gap:4px!important}
+ .cell{border-radius:10px!important}
+ .game-overlay.home-screen .game-card{padding:20px 20px!important}
+ .game-overlay.home-screen .game-emblem{width:78px!important;height:78px!important}
+ .game-overlay.home-screen .main-menu-actions{gap:9px!important}
+ .game-overlay.home-screen .main-menu-actions button{min-height:48px!important}
+ .game-overlay.home-screen .main-menu-actions .menu-play{min-height:58px!important}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .app{padding-left:5px!important;padding-right:5px!important}
+ #topplayers,#bottomplayers{grid-template-columns:78px minmax(72px,1fr) 78px!important}
+ #topplayers>.player,#bottomplayers>.player{width:78px!important;min-width:78px!important;max-width:78px!important}
+ #activecointray>.coin{width:38px!important;height:38px!important;min-width:38px!important;max-width:38px!important}
+ #activecointray.corner-cointray{grid-template-columns:repeat(2,38px)!important;grid-template-rows:repeat(2,38px)!important}
+ .boardwrap{width:min(calc(100vw - 12px),calc(100dvh - 352px))!important}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:900px){
+ .app{
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+  padding:3px 7px!important;gap:2px!important;justify-content:space-between!important;overflow:hidden!important;
+ }
+ .top{min-height:32px!important}
+ .top #pause-button{min-height:29px!important;padding:4px 10px!important;font-size:11px!important}
+ #topplayers,#bottomplayers{flex:0 0 62px!important;min-height:62px!important;height:62px!important;grid-template-columns:66px 66px 66px!important}
+ #topplayers>.player,#bottomplayers>.player{width:62px!important;height:62px!important;min-width:62px!important;max-width:62px!important;min-height:62px!important;max-height:62px!important;padding:4px!important}
+ #topplayers>.player .toss,#bottomplayers>.player .toss{min-height:26px!important;padding:4px 2px!important;font-size:11px!important}
+ #activecointray.corner-cointray{width:62px!important;height:62px!important;min-height:62px!important;grid-template-columns:repeat(2,27px)!important;grid-template-rows:repeat(2,27px)!important;gap:3px!important}
+ #activecointray>.coin{width:27px!important;height:27px!important;min-width:27px!important;max-width:27px!important}
+ .result-slot{min-height:20px!important;height:20px!important}
+ .boardwrap{width:min(42vw,calc(100dvh - 170px))!important;padding:5px!important}
+ .board{padding:4px!important;gap:3px!important}
+ .cell{border-radius:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none!important}
+ .game-overlay.home-screen .game-card{animation:none!important}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -3345,7 +3671,7 @@ function fitLegalMoveRings(){
   item.ring.style.setProperty('--ring-gap',Math.max(minGap,Math.min(4.2,gap))+'px');
  });
 }
-function renderBoard(){ensureBoardCells();const activePlayers=new Set(selectedPlayerIds);tokenNodes.forEach((node,key)=>{const ownerId=node.dataset.ownerId||key.slice(0,key.indexOf('-'));if(!activePlayers.has(ownerId)){node.remove();node.style.display='none';node.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready','selected','token-stepping');node.querySelectorAll('.ready-ring').forEach(r=>r.remove());}});board.querySelectorAll('.token').forEach(node=>{const ownerId=node.dataset.ownerId||(node.dataset.pieceKey||'').split('-')[0];if(!activePlayers.has(ownerId)){node.remove();node.style.display='none';node.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready','selected','token-stepping');node.querySelectorAll('.ready-ring').forEach(r=>r.remove());}});if(!pieceLayoutOverrides)pieceLayoutOverrides=new Map();P.forEach(p=>{const lock=document.getElementById('route-lock-'+p.id);if(lock){const participating=activePlayers.has(p.id);lock.style.display=participating&&!isInnerRouteUnlocked(p.id)?'block':'none';lock.setAttribute('aria-hidden',participating?'false':'true');lock.setAttribute('aria-label',p.name+(isInnerRouteUnlocked(p.id)?' inner route unlocked':' inner route locked'));}});const stacks=new Map();P.filter(p=>selectedPlayerIds.includes(p.id)).forEach(p=>players[p.id].pieces.forEach(piece=>{const i=cellFor(p,piece);if(!stacks.has(i))stacks.set(i,[]);stacks.get(i).push({p,piece});}));stacks.forEach((items,i)=>{const cell=document.getElementById('cell-'+i);if(!cell)return;const owner=homeBoxOwner(i),isHome=!!owner&&selectedPlayerIds.includes(owner.id),isCenter=i===12;if(isHome&&!(activeStepPiece&&items.some(item=>item.p.id===activeStepPiece.id&&item.piece.id===activeStepPiece.piece)))homePieceLayout(items,owner);items.forEach((item,index)=>{const p=item.p,piece=item.piece,key=p.id+'-'+piece.id;let layout=pieceLayoutOverrides.get(key)||stackLayout(index,items.length);if(isCenter&&activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)layout={left:31,top:31,size:38};let token=tokenNodes.get(key);if(!token){token=document.createElement('button');token.type='button';token.dataset.pieceKey=key;token.dataset.ownerId=p.id;token.addEventListener('click',event=>{event.stopPropagation();const v=token.dataset.pieceKey.split('-');choosePiece(v[0],Number(v[1]),token);});tokenNodes.set(key,token);}token.dataset.ownerId=p.id;token.className='token';token.style.setProperty('--c',p.c);token.style.display='';const size=layout.size*.90,inset=(layout.size-size)/2;token.style.left=(layout.left+inset)+'%';token.style.top=(layout.top+inset)+'%';token.style.width=size+'%';token.style.height=size+'%';token.style.zIndex=String(5+index);token.title=p.name+' piece '+(piece.id+1);token.setAttribute('aria-label',p.name+' piece '+(piece.id+1));token.disabled=piece.pos>=23;if(token.disabled){token.setAttribute('aria-disabled','true');token.style.cursor='default';token.style.pointerEvents='none';}else{token.removeAttribute('aria-disabled');token.style.cursor='pointer';token.style.pointerEvents='auto';}const isSelected=!!(selected&&selected.id===p.id&&selected.piece===piece.id);const isTurnPiece=p.id===current()&&gameStarted&&!winnerId&&piece.pos<23;const moveReady=isTurnPiece&&!animating&&pending.length>0&&!selected&&!isSelected&&hasLegalMove(p.id,piece.id);const keepSelectedRing=false;token.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready');token.classList.toggle('turn-piece-glow',isTurnPiece);token.classList.toggle('move-target',moveReady&&!isSelected);token.querySelectorAll('.ready-ring,.legal-move-ring').forEach(r=>r.remove());if(moveReady&&!isSelected){const ring=document.createElement('span');ring.className='legal-move-ring';ring.setAttribute('aria-hidden','true');token.appendChild(ring);}if(isSelected)token.classList.add('selected');if(activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)token.classList.add('token-stepping');if(token.parentElement!==cell)cell.appendChild(token);});});fitLegalMoveRings();}
+function renderBoard(){ensureBoardCells();const activePlayers=new Set(selectedPlayerIds);P.forEach(p=>{const homeCell=document.getElementById('cell-'+p.home[0]);if(homeCell){const activeHome=activePlayers.has(p.id);homeCell.classList.toggle('active-home',activeHome);homeCell.classList.toggle('inactive-home-safe',!activeHome);homeCell.dataset.homeMode=activeHome?'home':'safe';homeCell.setAttribute('aria-label',p.name+(activeHome?' home box':' inactive-player safe box'));}});tokenNodes.forEach((node,key)=>{const ownerId=node.dataset.ownerId||key.slice(0,key.indexOf('-'));if(!activePlayers.has(ownerId)){node.remove();node.style.display='none';node.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready','selected','token-stepping');node.querySelectorAll('.ready-ring').forEach(r=>r.remove());}});board.querySelectorAll('.token').forEach(node=>{const ownerId=node.dataset.ownerId||(node.dataset.pieceKey||'').split('-')[0];if(!activePlayers.has(ownerId)){node.remove();node.style.display='none';node.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready','selected','token-stepping');node.querySelectorAll('.ready-ring').forEach(r=>r.remove());}});if(!pieceLayoutOverrides)pieceLayoutOverrides=new Map();P.forEach(p=>{const lock=document.getElementById('route-lock-'+p.id);if(lock){const participating=activePlayers.has(p.id);lock.style.display=participating&&!isInnerRouteUnlocked(p.id)?'block':'none';lock.setAttribute('aria-hidden',participating?'false':'true');lock.setAttribute('aria-label',p.name+(isInnerRouteUnlocked(p.id)?' inner route unlocked':' inner route locked'));}});const stacks=new Map();P.filter(p=>selectedPlayerIds.includes(p.id)).forEach(p=>players[p.id].pieces.forEach(piece=>{const i=cellFor(p,piece);if(!stacks.has(i))stacks.set(i,[]);stacks.get(i).push({p,piece});}));stacks.forEach((items,i)=>{const cell=document.getElementById('cell-'+i);if(!cell)return;const owner=homeBoxOwner(i),isHome=!!owner&&selectedPlayerIds.includes(owner.id),isCenter=i===12;if(isHome&&!(activeStepPiece&&items.some(item=>item.p.id===activeStepPiece.id&&item.piece.id===activeStepPiece.piece)))homePieceLayout(items,owner);items.forEach((item,index)=>{const p=item.p,piece=item.piece,key=p.id+'-'+piece.id;let layout=pieceLayoutOverrides.get(key)||stackLayout(index,items.length);if(isCenter&&activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)layout={left:31,top:31,size:38};let token=tokenNodes.get(key);if(!token){token=document.createElement('button');token.type='button';token.dataset.pieceKey=key;token.dataset.ownerId=p.id;token.addEventListener('click',event=>{event.stopPropagation();const v=token.dataset.pieceKey.split('-');choosePiece(v[0],Number(v[1]),token);});tokenNodes.set(key,token);}token.dataset.ownerId=p.id;token.className='token';token.style.setProperty('--c',p.c);token.style.display='';const size=layout.size*.90,inset=(layout.size-size)/2;token.style.left=(layout.left+inset)+'%';token.style.top=(layout.top+inset)+'%';token.style.width=size+'%';token.style.height=size+'%';token.style.zIndex=String(5+index);token.title=p.name+' piece '+(piece.id+1);token.setAttribute('aria-label',p.name+' piece '+(piece.id+1));token.disabled=piece.pos>=23;if(token.disabled){token.setAttribute('aria-disabled','true');token.style.cursor='default';token.style.pointerEvents='none';}else{token.removeAttribute('aria-disabled');token.style.cursor='pointer';token.style.pointerEvents='auto';}const isSelected=!!(selected&&selected.id===p.id&&selected.piece===piece.id);const isTurnPiece=p.id===current()&&gameStarted&&!winnerId&&piece.pos<23;const moveReady=isTurnPiece&&!animating&&pending.length>0&&!selected&&!isSelected&&hasLegalMove(p.id,piece.id);const keepSelectedRing=false;token.classList.remove('turn-indicator','home-indicator','move-indicator','player-ready');token.classList.toggle('turn-piece-glow',isTurnPiece);token.classList.toggle('move-target',moveReady&&!isSelected);token.querySelectorAll('.ready-ring,.legal-move-ring').forEach(r=>r.remove());if(moveReady&&!isSelected){const ring=document.createElement('span');ring.className='legal-move-ring';ring.setAttribute('aria-hidden','true');token.appendChild(ring);}if(isSelected)token.classList.add('selected');if(activeStepPiece&&activeStepPiece.id===p.id&&activeStepPiece.piece===piece.id)token.classList.add('token-stepping');if(token.parentElement!==cell)cell.appendChild(token);});});fitLegalMoveRings();}
 const pieceTrails=new Map();
 function createJumpDust(cellIndex,color){
  const cell=document.getElementById('cell-'+cellIndex);if(!cell)return null;
@@ -3643,6 +3969,7 @@ function showGameOverlay(mode,playerId){
  if(!overlay||!primary||!secondary)return;
  if(mode!=='start'){if(menu)menu.hidden=true;if(info)info.hidden=true;}
  overlay.dataset.mode=mode;
+ overlay.classList.toggle('home-screen',mode==='start');
  secondary.hidden=true;
  if(mode==='start'){
   if(title){title.textContent='CHAWA ASTHA';title.hidden=true;}
@@ -3680,11 +4007,17 @@ const mainMenu=document.getElementById('main-menu-ui'),menuInfo=document.getElem
 function restoreMenuSettings(){if(pauseControls&&pauseCard&&!pauseCard.contains(pauseControls))pauseCard.insertBefore(pauseControls,document.getElementById('resume-button'));}
 document.getElementById('menu-play').addEventListener('click',()=>{
  sfx('tap');if(music)startMusic();mainMenu.hidden=true;menuInfo.hidden=true;
- const selector=document.getElementById('player-select-ui'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary');
+ const overlay=document.getElementById('game-overlay'),selector=document.getElementById('player-select-ui'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary'),secondary=document.getElementById('overlay-secondary');
+ overlay.classList.remove('home-screen');
  if(selector)selector.hidden=false;
- if(title){title.textContent='CHAWA ASTHA';title.hidden=false;}
+ if(title){title.textContent='CHOOSE PLAYERS';title.hidden=false;}
  if(copy){copy.textContent='Choose how many players will join this round.';copy.hidden=false;}
  if(primary){primary.hidden=false;primary.textContent='START GAME';primary.disabled=false;}
+ if(secondary){secondary.hidden=false;secondary.textContent='BACK';secondary.onclick=()=>{
+  sfx('tap');selector.hidden=true;title.hidden=true;copy.hidden=true;primary.hidden=true;secondary.hidden=true;
+  mainMenu.hidden=false;overlay.classList.add('home-screen');
+ };}
+ sfx('portal');
 });
 document.getElementById('menu-howto').addEventListener('click',()=>{
  sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;menuSettingsHost.hidden=true;
@@ -3722,7 +4055,7 @@ document.getElementById('menu-about').addEventListener('click',()=>{
  document.getElementById('menu-info-copy').textContent='Chawa Astha is an original four-colour coin strategy board game. Play locally with 2, 3 or 4 players, learn the rules, plan your moves and race to the centre. Designed for offline play on one device.';
 });
 document.getElementById('menu-info-back').addEventListener('click',()=>{
- sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;
+ sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;document.getElementById('overlay-secondary').hidden=true;document.getElementById('game-overlay').classList.add('home-screen');
 });
 document.getElementById('overlay-primary').addEventListener('click',()=>{restoreMenuSettings();if(music)startMusic();});
 function persistChawaSettings(){
@@ -3832,7 +4165,9 @@ if(playerSelectUI){
      selector.hidden=true;document.getElementById('overlay-title').hidden=true;
      document.getElementById('overlay-copy').hidden=true;
      document.getElementById('overlay-primary').hidden=true;
+     document.getElementById('overlay-secondary').hidden=true;
      document.getElementById('main-menu-ui').hidden=false;
+     overlay.classList.add('home-screen');
      return true;
     }
     return false;

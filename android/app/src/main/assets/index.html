@@ -2552,9 +2552,16 @@ function isProtectedLandingCell(cellIndex){
  return SAFE_POINT_CELLS.has(cellIndex)||HOME_BOX_CELLS.has(cellIndex)||cellIndex===12;
 }
 const players={};P.forEach(p=>players[p.id]={...p,killCount:0,routeUnlocked:false,pieces:Array.from({length:4},(_,i)=>({id:i,pos:-1,centerArrivalPlayed:false,homeArrivalSeq:0,stackArrivalSeq:0}))});
-let order=['blue','green','orange','red'],selectedPlayerIds=['blue','green','red','orange'],turn=0,turnGlowConsumed=false,pending=[],selected=null,sound=true,music=false,animating=false,canTossAgain=false,highlightPlayer=null,movementGeneration=0,activeStepPiece=null,tossGeneration=0,returnAnimationCancel=null;
+const chawaSavedSettings=(()=>{
+ try{
+  const value=JSON.parse(localStorage.getItem('chawa-astha-settings')||'{}');
+  return value&&typeof value==='object'?value:{};
+ }catch(e){return {};}
+})();
+
+let order=['blue','green','orange','red'],selectedPlayerIds=['blue','green','red','orange'],turn=0,turnGlowConsumed=false,pending=[],selected=null,sound=chawaSavedSettings.sound!==false,music=chawaSavedSettings.music===true,animating=false,canTossAgain=false,highlightPlayer=null,movementGeneration=0,activeStepPiece=null,tossGeneration=0,returnAnimationCancel=null;
 let specialStreakPlayer=null,specialStreakValue=0,specialStreakCount=0;
-let gameStarted=false,winnerId=null,reducedMotion=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),sfxVolume=.75,musicVolume=.60,gamePaused=false,pausedAnimations=[],pauseWaiters=[],pauseAnimationFrame=0,homeArrivalSequence=0,homeDepartureKey=null;
+let gameStarted=false,winnerId=null,reducedMotion=typeof chawaSavedSettings.motion==='boolean'?chawaSavedSettings.motion:!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),sfxVolume=Number.isFinite(Number(chawaSavedSettings.sfxVolume))?Math.max(0,Math.min(1,Number(chawaSavedSettings.sfxVolume))):.75,musicVolume=Number.isFinite(Number(chawaSavedSettings.musicVolume))?Math.max(0,Math.min(1,Number(chawaSavedSettings.musicVolume))):.60,gamePaused=false,pausedAnimations=[],pauseWaiters=[],pauseAnimationFrame=0,homeArrivalSequence=0,homeDepartureKey=null;
 let musicMasterNode=null,musicPadNodes=[],musicTimer=null,musicNoteIndex=0;
 const STEP_ANIMATION_MS=220;
 const LONG_MOVE_ANIMATION_MS=220;
@@ -3263,16 +3270,21 @@ function showGameOverlay(mode,playerId){
  }else if(mode==='winner'){
   if(selector)selector.hidden=true;
   if(title){title.textContent=players[playerId].name.toUpperCase()+' WINS!';title.hidden=false;}
-  if(copy){copy.textContent='All four pieces have reached the centre. A new round is ready when you are.';copy.hidden=false;}
-  primary.hidden=false;primary.textContent='Play again';
+  if(copy){
+   copy.textContent='All four pieces reached the centre. '+players[playerId].name+' captured '+players[playerId].killCount+' opponent piece(s).';
+   copy.hidden=false;
+  }
+  primary.hidden=false;primary.textContent='PLAY AGAIN';
   primary.onclick=()=>{sfx('start');newGame();};
+  secondary.hidden=false;secondary.textContent='MAIN MENU';
+  secondary.onclick=()=>{sfx('tap');overlay.classList.remove('show');gameStarted=false;showGameOverlay('start');};
  }
  overlay.classList.add('show');
 }
 const mainMenu=document.getElementById('main-menu-ui'),menuInfo=document.getElementById('menu-info-ui'),menuSettingsHost=document.getElementById('menu-settings-host'),pauseControls=document.querySelector('.pause-controls'),pauseCard=document.querySelector('.pause-card');
 function restoreMenuSettings(){if(pauseControls&&pauseCard&&!pauseCard.contains(pauseControls))pauseCard.insertBefore(pauseControls,document.getElementById('resume-button'));}
 document.getElementById('menu-play').addEventListener('click',()=>{
- sfx('tap');mainMenu.hidden=true;menuInfo.hidden=true;
+ sfx('tap');if(music)startMusic();mainMenu.hidden=true;menuInfo.hidden=true;
  const selector=document.getElementById('player-select-ui'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary');
  if(selector)selector.hidden=false;
  if(title){title.textContent='PLAYER SELECT';title.hidden=false;}
@@ -3306,7 +3318,20 @@ document.getElementById('menu-about').addEventListener('click',()=>{
 document.getElementById('menu-info-back').addEventListener('click',()=>{
  sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;
 });
-document.getElementById('overlay-primary').addEventListener('click',()=>restoreMenuSettings());
+document.getElementById('overlay-primary').addEventListener('click',()=>{restoreMenuSettings();if(music)startMusic();});
+function persistChawaSettings(){
+ try{localStorage.setItem('chawa-astha-settings',JSON.stringify({sound,music,motion:reducedMotion,sfxVolume,musicVolume}));}catch(e){}
+}
+function syncChawaSettingsControls(){
+ const soundButton=document.getElementById('sound'),musicButton=document.getElementById('music');
+ const sfxSlider=document.getElementById('sfx-volume'),musicSlider=document.getElementById('music-volume');
+ soundButton.textContent='Sound: '+(sound?'On':'Off');soundButton.setAttribute('aria-pressed',String(sound));
+ musicButton.textContent='Music: '+(music?'On':'Off');musicButton.setAttribute('aria-pressed',String(music));
+ sfxSlider.value=String(Math.round(sfxVolume*100));document.getElementById('sfx-value').textContent=Math.round(sfxVolume*100)+'%';
+ musicSlider.value=String(Math.round(musicVolume*100));document.getElementById('music-value').textContent=Math.round(musicVolume*100)+'%';
+ sfxSlider.style.setProperty('--range-fill',(sfxVolume*100)+'%');
+ musicSlider.style.setProperty('--range-fill',(musicVolume*100)+'%');
+}
 function updateMotionControl(){
  const button=document.getElementById('motion');
  document.documentElement.classList.toggle('reduce-motion',reducedMotion);
@@ -3326,13 +3351,14 @@ function newGame(){
  document.getElementById('modal').classList.remove('show');document.getElementById('game-overlay').classList.remove('show');renderBoard();refresh();
 }
 document.getElementById('newgame').onclick=()=>{sfx('tap');resumeGame();showGameOverlay('reset')};
-document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent='Sound: '+(sound?'On':'Off');e.target.setAttribute('aria-pressed',String(sound));if(sound)sfx('toggle');else stopCoinRotationSound();};
-document.getElementById('music').onclick=e=>{music=!music;e.target.textContent='Music: '+(music?'On':'Off');e.target.setAttribute('aria-pressed',String(music));if(music)startMusic();else stopMusic();};
-document.getElementById('sfx-volume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;document.getElementById('sfx-value').textContent=Math.round(sfxVolume*100)+'%';e.target.style.setProperty('--range-fill',(sfxVolume*100)+'%');});
+document.getElementById('sound').onclick=e=>{sound=!sound;e.target.textContent='Sound: '+(sound?'On':'Off');e.target.setAttribute('aria-pressed',String(sound));persistChawaSettings();if(sound)sfx('toggle');else stopCoinRotationSound();};
+document.getElementById('music').onclick=e=>{music=!music;e.target.textContent='Music: '+(music?'On':'Off');e.target.setAttribute('aria-pressed',String(music));persistChawaSettings();if(music)startMusic();else stopMusic();};
+document.getElementById('sfx-volume').addEventListener('input',e=>{sfxVolume=Number(e.target.value)/100;document.getElementById('sfx-value').textContent=Math.round(sfxVolume*100)+'%';e.target.style.setProperty('--range-fill',(sfxVolume*100)+'%');persistChawaSettings();});
 document.getElementById('music-volume').style.setProperty('--range-fill',musicVolume*100+'%');
 document.getElementById('sfx-volume').style.setProperty('--range-fill',sfxVolume*100+'%');
-document.getElementById('music-volume').addEventListener('input',e=>{musicVolume=Number(e.target.value)/100;document.getElementById('music-value').textContent=Math.round(musicVolume*100)+'%';e.target.style.setProperty('--range-fill',(musicVolume*100)+'%');applyMusicVolume();});
-document.getElementById('motion').onclick=()=>{reducedMotion=!reducedMotion;updateMotionControl();sfx('toggle');};
+document.getElementById('music-volume').addEventListener('input',e=>{musicVolume=Number(e.target.value)/100;document.getElementById('music-value').textContent=Math.round(musicVolume*100)+'%';e.target.style.setProperty('--range-fill',(musicVolume*100)+'%');applyMusicVolume();persistChawaSettings();});
+document.getElementById('motion').onclick=()=>{reducedMotion=!reducedMotion;updateMotionControl();persistChawaSettings();sfx('toggle');};
+syncChawaSettingsControls();
 updateMotionControl();
 newGame();
 gameStarted=false;showGameOverlay('start');

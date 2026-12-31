@@ -9,7 +9,7 @@ import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
     private var gameWebView: WebView? = null
-    private val background = Color.rgb(13, 23, 40)
+    private val background = Color.rgb(7, 15, 27)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -19,18 +19,27 @@ class MainActivity : Activity() {
         openGame()
     }
 
+    @Suppress("SetJavaScriptEnabled")
     private fun openGame() {
         val web = WebView(this).apply {
             setBackgroundColor(this@MainActivity.background)
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
+            isVerticalScrollBarEnabled = false
+            overScrollMode = View.OVER_SCROLL_NEVER
+
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.allowFileAccess = true
             settings.allowContentAccess = false
+            settings.allowFileAccessFromFileURLs = false
+            settings.allowUniversalAccessFromFileURLs = false
             settings.loadsImagesAutomatically = true
             settings.mediaPlaybackRequiresUserGesture = false
+            settings.javaScriptCanOpenWindowsAutomatically = false
+            settings.setSupportMultipleWindows(false)
             settings.offscreenPreRaster = true
             settings.cacheMode = android.webkit.WebSettings.LOAD_CACHE_ELSE_NETWORK
+
             webViewClient = WebViewClient()
             loadUrl("file:///android_asset/index.html")
         }
@@ -69,11 +78,15 @@ class MainActivity : Activity() {
         web.evaluateJavascript(
             "String(typeof gameStarted!=='undefined'&&gameStarted)",
             android.webkit.ValueCallback<String> { value ->
-            if (value == "\"true\"") {
-                web.evaluateJavascript("if(typeof pauseGame==='function')pauseGame()", null)
-            } else {
-                finish()
+                if (value == "\"true\"") {
+                    web.evaluateJavascript(
+                        "if(typeof pauseGame==='function')pauseGame()",
+                        null
+                    )
+                } else {
+                    finish()
+                }
             }
-        })
+        )
     }
 }

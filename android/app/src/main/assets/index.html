@@ -3577,4 +3577,44 @@ if(playerSelectUI){
  }));
 }
 
+
+ // Android back navigation: close the current in-app layer before offering to exit.
+ window.handleAndroidBack=function(){
+  const modal=document.getElementById('modal');
+  if(modal&&modal.classList.contains('show')){
+   modal.classList.remove('show');selected=null;renderBoard();return true;
+  }
+  const pause=document.getElementById('pause-overlay');
+  if(pause&&pause.classList.contains('show')){resumeGame();return true;}
+  const overlay=document.getElementById('game-overlay');
+  if(overlay&&overlay.classList.contains('show')){
+   const mode=overlay.dataset.mode||'start';
+   if(mode==='start'){
+    const info=document.getElementById('menu-info-ui');
+    const selector=document.getElementById('player-select-ui');
+    if(info&&!info.hidden){
+     restoreMenuSettings();document.getElementById('menu-settings-host').hidden=true;
+     info.hidden=true;document.getElementById('main-menu-ui').hidden=false;
+     document.getElementById('overlay-title').hidden=true;
+     document.getElementById('overlay-copy').hidden=true;
+     document.getElementById('overlay-primary').hidden=true;
+     return true;
+    }
+    if(selector&&!selector.hidden){
+     selector.hidden=true;document.getElementById('overlay-title').hidden=true;
+     document.getElementById('overlay-copy').hidden=true;
+     document.getElementById('overlay-primary').hidden=true;
+     document.getElementById('main-menu-ui').hidden=false;
+     return true;
+    }
+    return false;
+   }
+   if(mode==='reset'){overlay.classList.remove('show');return true;}
+   if(mode==='winner'){showGameOverlay('start');return true;}
+   overlay.classList.remove('show');return true;
+  }
+  if(gameStarted){pauseGame();return true;}
+  return false;
+ };
+
 </script></body></html>

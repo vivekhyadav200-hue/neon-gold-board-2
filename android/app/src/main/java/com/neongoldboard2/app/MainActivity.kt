@@ -3,70 +3,26 @@ package com.neongoldboard2.app
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
-import android.view.Gravity
 import android.view.View
-import android.view.ViewGroup
-import android.widget.Button
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.webkit.WebView
 import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
     private var gameWebView: WebView? = null
-    private val gold = Color.rgb(232,199,122)
-    private val bg = Color.rgb(7,17,27)
+    private val background = Color.rgb(13, 23, 40)
+    private val gold = Color.rgb(214, 173, 91)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        showHome()
+        window.statusBarColor = background
+        window.navigationBarColor = background
+        window.decorView.systemUiVisibility = 0
+        openGame()
     }
 
-    private fun base(): LinearLayout = LinearLayout(this).apply {
-        orientation = LinearLayout.VERTICAL
-        gravity = Gravity.CENTER
-        setPadding(28, 36, 28, 36)
-        setBackgroundColor(bg)
-    }
-
-    private fun showHome() {
-        val root = base()
-        val title = TextView(this).apply {
-            text = "NEON GOLD\nBOARD 2"
-            textSize = 30f
-            setTextColor(gold)
-            gravity = Gravity.CENTER
-            setPadding(0,0,0,28)
-        }
-        root.addView(title, LinearLayout.LayoutParams(-1, -2))
-        root.addView(menuButton("PLAY GAME") { showGame() })
-        root.addView(menuButton("SETTINGS") { showInfo("Settings", "Game settings are available inside the game.") })
-        root.addView(menuButton("ABOUT") { showInfo("About", "Neon Gold Board 2\nOffline local multiplayer for four players.") })
-        setContentView(root)
-    }
-
-    private fun menuButton(label: String, action: () -> Unit): Button = Button(this).apply {
-        text = label
-        textSize = 16f
-        setTextColor(Color.WHITE)
-        setBackgroundColor(Color.rgb(24,48,76))
-        setOnClickListener { action() }
-        val lp = LinearLayout.LayoutParams(-1, -2)
-        lp.setMargins(0, 10, 0, 10)
-        layoutParams = lp
-    }
-
-    private fun showInfo(titleText: String, message: String) {
-        val root = base()
-        root.addView(TextView(this).apply { text = titleText; textSize = 24f; setTextColor(gold) })
-        root.addView(TextView(this).apply { text = message; textSize = 16f; setTextColor(Color.WHITE); gravity = Gravity.CENTER; setPadding(0,20,0,20) })
-        root.addView(menuButton("BACK") { showHome() })
-        setContentView(root)
-    }
-
-    private fun showGame() {
+    private fun openGame() {
         val web = WebView(this).apply {
-            setBackgroundColor(bg)
+            setBackgroundColor(background)
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -105,5 +61,15 @@ class MainActivity : Activity() {
     }
 
     @Deprecated("Deprecated in Android API")
-    override fun onBackPressed() { showHome() }
+    override fun onBackPressed() {
+        val web = gameWebView
+        if (web == null) {
+            super.onBackPressed()
+            return
+        }
+        web.evaluateJavascript(
+            "if(typeof gameStarted!=='undefined'&&gameStarted&&typeof pauseGame==='function'){pauseGame()}else{AndroidBackExit?.exit?.()}",
+            null
+        )
+    }
 }

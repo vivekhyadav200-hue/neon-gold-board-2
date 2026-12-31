@@ -1,6 +1,6 @@
 <resources>
-    <color name="splash_background">#070F1B</color>
-    <color name="chawa_blue">#247DF4</color>
-    <color name="chawa_red">#E7465B</color>
+    <color name="splash_background">#090E18</color>
+    <color name="chawa_blue">#287FF3</color>
+    <color name="chawa_red">#E94A61</color>
     <color name="chawa_silver">#DCE8F0</color>
 </resources>

@@ -2,8 +2,11 @@ package com.neongoldboard2.app
 
 import android.app.Activity
 import android.os.Bundle
+import android.os.Build
 import android.graphics.Color
 import android.view.View
+import android.view.WindowInsets
+import android.view.WindowInsetsController
 import android.webkit.WebView
 import android.webkit.WebViewClient
 
@@ -13,10 +16,26 @@ class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = background
-        window.navigationBarColor = background
-        window.decorView.systemUiVisibility = 0
+        configureSystemBars()
         openGame()
+    }
+
+    private fun configureSystemBars() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            window.setDecorFitsSystemWindows(false)
+            window.statusBarColor = Color.TRANSPARENT
+            window.navigationBarColor = Color.TRANSPARENT
+            window.decorView.windowInsetsController?.setSystemBarsAppearance(
+                0,
+                WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
+                    WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+            )
+        } else {
+            window.statusBarColor = background
+            window.navigationBarColor = background
+            @Suppress("DEPRECATION")
+            run { window.decorView.systemUiVisibility = 0 }
+        }
     }
 
     @Suppress("SetJavaScriptEnabled")
@@ -26,6 +45,14 @@ class MainActivity : Activity() {
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             isVerticalScrollBarEnabled = false
             overScrollMode = View.OVER_SCROLL_NEVER
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                setOnApplyWindowInsetsListener { view, insets ->
+                    val bars = insets.getInsets(WindowInsets.Type.systemBars())
+                    view.setPadding(0, bars.top, 0, bars.bottom)
+                    insets
+                }
+            }
 
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -45,6 +72,9 @@ class MainActivity : Activity() {
         }
         gameWebView = web
         setContentView(web)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            web.requestApplyInsets()
+        }
     }
 
     override fun onResume() {

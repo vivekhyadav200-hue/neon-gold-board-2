@@ -39,7 +39,10 @@ jobs:
               'data-pair-choice="blue,orange"', 'data-pair-choice="green,red"',
               "function renderBoard", "function toss", "function pauseGame", "function resumeGame",
               "function isInnerRouteUnlocked", "route-lock-", "menu-privacy", "menu-about",
-              "window.handleAndroidBack=function", "--blue:", "--green:", "--red:", "--orange:"
+              "window.handleAndroidBack=function", "--blue:", "--green:", "--red:", "--orange:",
+              "active-home", "inactive-home-safe", "home-screen",
+              "overlay.classList.toggle('home-screen',mode==='start')",
+              "CHAWA ASTHA — FINAL GAMEPLAY REFERENCE MATCH"
           ]
           missing = [value for value in required if value not in source]
           if missing:

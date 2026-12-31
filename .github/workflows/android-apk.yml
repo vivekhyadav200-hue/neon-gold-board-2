@@ -28,10 +28,11 @@ jobs:
           from pathlib import Path
           import re
           source = Path("android/app/src/main/assets/index.html").read_text(encoding="utf-8")
-          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", source, flags=re.I | re.S)
-          if not scripts:
+          start = source.rfind("<script>")
+          end = source.rfind("</script>")
+          if start < 0 or end <= start:
               raise SystemExit("No inline game script found")
-          Path("/tmp/chawa-game.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/chawa-game.js").write_text(source[start + len("<script>"):end], encoding="utf-8")
           required = ["Chawa Astha", "menu-howto", "#cell-12.cell.center", "player-select-ui"]
           missing = [value for value in required if value not in source]
           if missing:

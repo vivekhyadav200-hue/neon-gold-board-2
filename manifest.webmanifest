@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "Neon Gold Board 2",
-  "short_name": "Neon Gold",
-  "description": "Launch Neon Gold Board 2.",
+  "name": "Chawa Astha",
+  "short_name": "Chawa Astha",
+  "description": "A colourful offline coin strategy board game for 2–4 local players.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#10131d",
-  "theme_color": "#10131d",
+  "background_color": "#090e18",
+  "theme_color": "#090e18",
   "icons": [
     {
       "src": "./icons/icon.svg",

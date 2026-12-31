@@ -2484,6 +2484,148 @@ body::after{
  .game-card{animation:none!important}
 }
 
+
+/* Final visual refinement: reference-matched chrome portal + original board protected */
+/* CHAWA ASTHA — FINAL PRODUCTION UI */
+:root{
+ --chawa-ink:#172b40!important;
+ --chawa-muted:#536a7d!important;
+ --chawa-ice:#f7fbff!important;
+ --chawa-silver:#c6d7e4!important;
+ --chawa-blue:#287ff3!important;
+ --chawa-red:#e94a61!important;
+ --chawa-gold:#e7bd67!important;
+}
+html,body{background:#080b12!important}
+body{
+ background:
+  radial-gradient(ellipse at 49% 45%,#1c202b 0%,#111722 42%,#070a10 100%)!important;
+ color:#f5f9fc!important;
+}
+body::before{
+ background:
+  radial-gradient(ellipse at 7% 24%,rgba(32,125,255,.40) 0%,rgba(32,125,255,.16) 17%,transparent 37%),
+  radial-gradient(ellipse at 94% 67%,rgba(231,58,83,.37) 0%,rgba(231,58,83,.14) 16%,transparent 38%),
+  radial-gradient(ellipse at 48% 4%,rgba(246,251,255,.18) 0%,transparent 28%),
+  radial-gradient(ellipse at 43% 94%,rgba(245,249,255,.12) 0%,transparent 26%)!important;
+ filter:blur(33px)!important;opacity:.88!important;
+}
+body::after{
+ background:
+  radial-gradient(ellipse at 19% 76%,rgba(241,247,252,.16) 0%,transparent 24%),
+  radial-gradient(ellipse at 83% 18%,rgba(245,249,255,.13) 0%,transparent 25%),
+  radial-gradient(ellipse at 5% 51%,rgba(34,116,244,.2) 0%,transparent 23%),
+  radial-gradient(ellipse at 96% 46%,rgba(230,58,79,.19) 0%,transparent 24%)!important;
+ filter:blur(47px)!important;opacity:.72!important;
+}
+.top #pause-button{
+ color:#23394d!important;border:1px solid #e8f2f8!important;
+ background:linear-gradient(145deg,#ffffff 0%,#e4edf3 48%,#b5c8d7 100%)!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 12px #0007,0 0 10px #dceeff28!important;
+}
+.player{
+ background:linear-gradient(145deg,rgba(43,51,63,.96),rgba(20,25,34,.97))!important;
+ border:1px solid rgba(194,211,225,.45)!important;
+ box-shadow:inset 0 1px 0 #ffffff1d,0 7px 18px #0008!important;
+}
+.player.active{
+ border-color:var(--c)!important;
+ box-shadow:0 0 0 1px var(--c),0 0 18px color-mix(in srgb,var(--c) 52%,transparent),inset 0 1px 0 #ffffff30!important;
+}
+.playerhead{color:#f7fbff!important}
+.turn{color:#d3e0eb!important}
+.toss{
+ border:1px solid color-mix(in srgb,var(--c) 75%,white)!important;
+ filter:saturate(1.16)!important;
+ box-shadow:inset 0 1px 0 #ffffff9c,0 4px 12px color-mix(in srgb,var(--c) 40%,transparent)!important;
+}
+.game-emblem svg{
+ position:relative!important;z-index:3!important;
+ width:100%!important;height:100%!important;overflow:visible!important;
+ filter:drop-shadow(0 2px 5px #1b304650)!important;
+}
+.game-emblem::before{
+ background:
+  radial-gradient(ellipse at 19% 52%,#258cffd0 0%,#258cff00 48%),
+  radial-gradient(ellipse at 81% 52%,#ed4a61d0 0%,#ed4a6100 48%),
+  radial-gradient(ellipse at 50% 47%,#ffffff 0%,transparent 68%)!important;
+ filter:blur(5px)!important;opacity:.95!important;
+}
+.game-emblem::after{border-color:#ffffffd0!important;box-shadow:inset 0 0 9px #ffffffb8!important}
+#player-select-ui{
+ border:1px solid #b5c9d8!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#edf5faef,#cbdce8ef)!important;
+ box-shadow:inset 0 2px 5px #ffffffdc,inset 0 -3px 8px #8199ad35,0 6px 16px #263c5126!important;
+}
+.player-count-options button,.pair-options button{
+ position:relative!important;
+ clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)!important;
+ border-radius:0!important;
+ min-height:53px!important;padding:8px 5px!important;
+ border:2px solid #a9bdcd!important;
+ background:linear-gradient(145deg,#ffffff 0%,#eaf2f7 44%,#b7cbd9 100%)!important;
+ color:#2b4359!important;
+ box-shadow:inset 0 2px 0 #fff,inset 0 -4px 7px #6d849833,0 5px 10px #2c465a48!important;
+}
+.player-count-options button::after,.pair-options button::after{
+ content:""!important;position:absolute!important;inset:4px!important;
+ border:1px solid #ffffffc9!important;border-radius:0!important;
+ clip-path:polygon(12% 0,88% 0,100% 50%,88% 100%,12% 100%,0 50%)!important;
+ pointer-events:none!important;
+}
+.player-count-options button.chosen,.pair-options button.chosen{
+ border-color:#f2cd77!important;
+ background:linear-gradient(145deg,#fff5d9 0%,#f0cf7d 46%,#bf8732 100%)!important;
+ color:#61451d!important;
+ box-shadow:inset 0 2px 0 #fff,inset 0 -4px 7px #93632235,0 0 0 2px #f3d58d55,0 5px 13px #5a421d45!important;
+}
+.player-count-options button.chosen::after,.pair-options button.chosen::after{border-color:#fff5df!important}
+.main-menu-actions button:not(.menu-play){
+ clip-path:polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)!important;
+ border-radius:0!important;
+}
+.main-menu-actions .menu-play,.overlay-actions #overlay-primary{
+ clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)!important;
+ border-radius:0!important;
+ background:linear-gradient(105deg,#147cf4 0%,#2d8bf0 34%,#d9435c 75%,#ef5968 100%)!important;
+ color:#fff!important;
+ border:2px solid #edf7fd!important;
+ text-shadow:0 1px 3px #122840b0!important;
+ box-shadow:inset 0 2px 0 #ffffffa8,inset 0 -4px 7px #172b4540,0 6px 16px #122c4b66,0 0 16px #3d91ff22!important;
+}
+.main-menu-actions .menu-play::after,.overlay-actions #overlay-primary::after{
+ inset:4px!important;border-radius:0!important;
+ clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)!important;
+ border:1px solid #ffffffa0!important;
+}
+.game-card .game-eyebrow{color:#455d70!important}
+.menu-heading{color:#162b3e!important}
+.menu-tagline{color:#536a7d!important}
+.overlay-title{color:#172b40!important}
+.overlay-copy{color:#42596c!important}
+.menu-footer{color:#5b7081!important}
+.menu-footer span{color:#3c89d6!important}
+.pause-card h2{color:#172b40!important}
+.pause-controls button{color:#29445b!important}
+.resume-button{
+ clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%)!important;
+ border-radius:0!important;
+ background:linear-gradient(105deg,#147cf4,#2d8bf0 40%,#d9435c 100%)!important;
+}
+.pause-controls .volume-control{color:#2c465d!important}
+.pause-controls output{color:#315b7b!important}
+.dialog{border-color:#b5c8d7!important}
+.choices button{color:#29445b!important}
+@media(max-width:380px){
+ .game-card{padding:19px 13px 16px!important}
+ .player-count-options{gap:5px!important}
+ .player-count-options button{min-height:46px!important;font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none!important}
+ .game-emblem svg{filter:none!important}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -2496,9 +2638,21 @@ body::after{
 
 </main>
 <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy" aria-live="polite"><section class="game-card">
- <div class="game-emblem" aria-hidden="true"><span>✦</span></div>
+ <div class="game-emblem" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+ <path d="M24 73C9 61 12 44 25 31C22 18 31 8 43 5C39 20 48 25 45 37C58 48 49 66 35 76Z" fill="#2b91ff"/>
+ <path d="M76 73C91 61 88 44 75 31C78 18 69 8 57 5C61 20 52 25 55 37C42 48 51 66 65 76Z" fill="#ed5065"/>
+ <path d="M50 9L86 37V66L50 92L14 66V37Z" fill="#d8e5ee" stroke="#71899d" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M50 15L79 40V63L50 85L21 63V40Z" fill="#263b50" stroke="#f8fcff" stroke-width="2"/>
+ <path d="M50 25L74 50L50 75L26 50Z" fill="#edf5fa" stroke="#9bb1c2" stroke-width="2"/>
+ <rect x="34" y="37" width="15" height="15" rx="2" fill="#247df4"/>
+ <rect x="51" y="37" width="15" height="15" rx="2" fill="#e7465b"/>
+ <rect x="34" y="54" width="15" height="15" rx="2" fill="#10a879"/>
+ <rect x="51" y="54" width="15" height="15" rx="2" fill="#f09a35"/>
+ <path d="M50 31L54 43L67 50L54 57L50 69L46 57L33 50L46 43Z" fill="#ffffff" stroke="#71899d" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M18 24L22 18L25 27M82 24L78 18L75 27" fill="none" stroke="#f6fbff" stroke-width="3" stroke-linecap="round"/>
+ </svg></div>
  <div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div>
- <h1 id="overlay-title" class="overlay-title" hidden>PLAYER SELECT</h1><p id="overlay-copy" class="overlay-copy" hidden>Choose how many players will join this round.</p>
+ <h1 id="overlay-title" class="overlay-title" hidden>CHAWA ASTHA</h1><p id="overlay-copy" class="overlay-copy" hidden>Choose how many players will join this round.</p>
  <div id="main-menu-ui" class="main-menu-ui">
   <h1 class="menu-heading">Chawa Astha</h1>
   <p class="menu-tagline">A CLASSIC COIN STRATEGY GAME</p>
@@ -2520,7 +2674,19 @@ body::after{
  <div id="player-select-ui" class="player-select-ui" hidden><div class="player-count-options"><button type="button" data-player-count="2">2 PLAYERS</button><button type="button" data-player-count="3">3 PLAYERS</button><button type="button" data-player-count="4" class="chosen">4 PLAYERS</button></div><div id="pair-options" class="pair-options" hidden><button type="button" data-pair-choice="blue,orange">Blue + Orange</button><button type="button" data-pair-choice="green,red">Green + Red</button></div><div id="three-player-options" class="pair-options" hidden><button type="button" data-player-choice="blue">Blue</button><button type="button" data-player-choice="green">Green</button><button type="button" data-player-choice="orange">Orange</button><button type="button" data-player-choice="red">Red</button></div><p id="player-select-note" hidden>Choose exactly two players.</p></div><div class="overlay-actions"><button id="overlay-secondary" type="button" hidden>Cancel</button><button id="overlay-primary" type="button">Start game</button></div></section></div>
 <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
  <section class="pause-card">
-  <div class="game-emblem" aria-hidden="true"><span>✦</span></div>
+  <div class="game-emblem" aria-hidden="true"><svg viewBox="0 0 100 100" role="presentation">
+ <path d="M24 73C9 61 12 44 25 31C22 18 31 8 43 5C39 20 48 25 45 37C58 48 49 66 35 76Z" fill="#2b91ff"/>
+ <path d="M76 73C91 61 88 44 75 31C78 18 69 8 57 5C61 20 52 25 55 37C42 48 51 66 65 76Z" fill="#ed5065"/>
+ <path d="M50 9L86 37V66L50 92L14 66V37Z" fill="#d8e5ee" stroke="#71899d" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M50 15L79 40V63L50 85L21 63V40Z" fill="#263b50" stroke="#f8fcff" stroke-width="2"/>
+ <path d="M50 25L74 50L50 75L26 50Z" fill="#edf5fa" stroke="#9bb1c2" stroke-width="2"/>
+ <rect x="34" y="37" width="15" height="15" rx="2" fill="#247df4"/>
+ <rect x="51" y="37" width="15" height="15" rx="2" fill="#e7465b"/>
+ <rect x="34" y="54" width="15" height="15" rx="2" fill="#10a879"/>
+ <rect x="51" y="54" width="15" height="15" rx="2" fill="#f09a35"/>
+ <path d="M50 31L54 43L67 50L54 57L50 69L46 57L33 50L46 43Z" fill="#ffffff" stroke="#71899d" stroke-width="2" stroke-linejoin="round"/>
+ <path d="M18 24L22 18L25 27M82 24L78 18L75 27" fill="none" stroke="#f6fbff" stroke-width="3" stroke-linecap="round"/>
+ </svg></div>
   <div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div>
   <h2 id="pause-title">GAME PAUSED</h2>
   <div class="controls pause-controls" aria-label="Game settings">
@@ -3251,7 +3417,7 @@ function showGameOverlay(mode,playerId){
  overlay.dataset.mode=mode;
  secondary.hidden=true;
  if(mode==='start'){
-  if(title){title.textContent='PLAYER SELECT';title.hidden=true;}
+  if(title){title.textContent='CHAWA ASTHA';title.hidden=true;}
   if(copy){copy.textContent='Choose how many players will join this round.';copy.hidden=true;}
   if(menu)menu.hidden=false;
   if(info)info.hidden=true;
@@ -3288,7 +3454,7 @@ document.getElementById('menu-play').addEventListener('click',()=>{
  sfx('tap');if(music)startMusic();mainMenu.hidden=true;menuInfo.hidden=true;
  const selector=document.getElementById('player-select-ui'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary');
  if(selector)selector.hidden=false;
- if(title){title.textContent='PLAYER SELECT';title.hidden=false;}
+ if(title){title.textContent='CHAWA ASTHA';title.hidden=false;}
  if(copy){copy.textContent='Choose how many players will join this round.';copy.hidden=false;}
  if(primary){primary.hidden=false;primary.textContent='START GAME';primary.disabled=false;}
 });

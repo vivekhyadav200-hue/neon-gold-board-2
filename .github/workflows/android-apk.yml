@@ -44,12 +44,19 @@ jobs:
           node --check /tmp/chawa-game.js
 
       - name: Prepare optional Play release signing key
-        if: ${{ secrets.CHAWA_KEYSTORE_BASE64 != '' && secrets.CHAWA_KEYSTORE_PASSWORD != '' && secrets.CHAWA_KEY_ALIAS != '' && secrets.CHAWA_KEY_PASSWORD != '' }}
         env:
           CHAWA_KEYSTORE_BASE64: ${{ secrets.CHAWA_KEYSTORE_BASE64 }}
+          CHAWA_KEYSTORE_PASSWORD: ${{ secrets.CHAWA_KEYSTORE_PASSWORD }}
+          CHAWA_KEY_ALIAS: ${{ secrets.CHAWA_KEY_ALIAS }}
+          CHAWA_KEY_PASSWORD: ${{ secrets.CHAWA_KEY_PASSWORD }}
         run: |
-          printf '%s' "$CHAWA_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/chawa-release.jks"
-          echo "CHAWA_RELEASE_STORE_FILE=$RUNNER_TEMP/chawa-release.jks" >> "$GITHUB_ENV"
+          if [ -n "$CHAWA_KEYSTORE_BASE64" ] && [ -n "$CHAWA_KEYSTORE_PASSWORD" ] && [ -n "$CHAWA_KEY_ALIAS" ] && [ -n "$CHAWA_KEY_PASSWORD" ]; then
+            printf '%s' "$CHAWA_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/chawa-release.jks"
+            echo "CHAWA_RELEASE_STORE_FILE=$RUNNER_TEMP/chawa-release.jks" >> "$GITHUB_ENV"
+            echo "Play release signing key is configured."
+          else
+            echo "No Play release keystore secrets configured; the release AAB will be unsigned."
+          fi
 
       - name: Build debug APK and Play release bundle
         working-directory: android

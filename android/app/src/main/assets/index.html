@@ -2271,7 +2271,7 @@ body::after{
 }
 .game-card>*{position:relative;z-index:1}
 .game-emblem{
- display:grid!important;place-items:center!important;position:relative!important;
+ display:grid!important;place-items:center!important;position:relative!important;isolation:isolate!important;
  width:72px!important;height:72px!important;margin:0 auto 10px!important;
  border:2px solid #a7bdce!important;border-radius:21px!important;
  background:linear-gradient(145deg,#ffffff,#d8e7f1 55%,#aabfd0)!important;
@@ -2280,7 +2280,7 @@ body::after{
  filter:drop-shadow(0 2px 4px #243c5350);
 }
 .game-emblem::before{
- content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;
+ content:"";position:absolute;inset:-9px;z-index:0;border-radius:50%;
  background:
   radial-gradient(ellipse at 17% 50%,#288cffb8 0%,#288cff00 46%),
   radial-gradient(ellipse at 83% 50%,#ef4658b8 0%,#ef465800 46%),
@@ -3300,10 +3300,10 @@ document.getElementById('menu-howto').addEventListener('click',()=>{
  document.getElementById('menu-info-title').textContent='HOW TO PLAY';
  document.getElementById('menu-info-copy').innerHTML=
   '<strong>Players</strong><br>Choose 2, 3 or 4 players. In 2-player mode, use Blue + Orange or Green + Red.<br><br>'+
-  '<strong>Toss and move</strong><br>Tap your active colour’s TOSS button. Use the available results to move a valid piece. Some results allow another toss under the game rules.<br><br>'+
+  '<strong>Toss and move</strong><br>Tap your active colour’s TOSS button. Use the available results to move a valid piece. A result of 4 or 8 lets you either move a valid piece or toss again. When multiple results are available, follow the move picker to choose the result order. If no legal move is available, the turn passes to the next player.<br><br>'+
   '<strong>Safe points</strong><br>The four coloured cross boxes and the centre are safe. Other route boxes follow the capture rules.<br><br>'+
   '<strong>Capture and inner route</strong><br>A capture is only allowed when the landing box has exactly one opponent colour represented. A successful capture unlocks that player’s inner route.<br><br>'+
-  '<strong>Home and finish</strong><br>Pieces return to their own home when captured. Bring all four of your pieces to the centre to win.';
+  '<strong>Home and finish</strong><br>Captured pieces return to their own home. Home stacks use the game’s fixed layout rules; the final centre keeps each player’s colour group separate. Bring all four of your pieces to the centre to win.';
 });
 document.getElementById('menu-settings').addEventListener('click',()=>{
  sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;document.getElementById('menu-info-title').textContent='SETTINGS';

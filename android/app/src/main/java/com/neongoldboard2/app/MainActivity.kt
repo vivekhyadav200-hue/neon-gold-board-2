@@ -1,6 +1,7 @@
 package com.neongoldboard2.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.os.Bundle
 import android.os.Build
 import android.graphics.Color
@@ -12,7 +13,7 @@ import android.webkit.WebViewClient
 
 class MainActivity : Activity() {
     private var gameWebView: WebView? = null
-    private val background = Color.rgb(7, 15, 27)
+    private val background = Color.rgb(9, 14, 24)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -77,6 +78,15 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun showExitConfirmation() {
+        AlertDialog.Builder(this)
+            .setTitle("Exit Chawa Astha?")
+            .setMessage("Do you want to close the game?")
+            .setNegativeButton("CANCEL", null)
+            .setPositiveButton("EXIT") { _, _ -> finish() }
+            .show()
+    }
+
     override fun onResume() {
         super.onResume()
         gameWebView?.onResume()
@@ -106,16 +116,9 @@ class MainActivity : Activity() {
             return
         }
         web.evaluateJavascript(
-            "String(typeof gameStarted!=='undefined'&&gameStarted)",
+            "String(window.handleAndroidBack ? window.handleAndroidBack() : false)",
             android.webkit.ValueCallback<String> { value ->
-                if (value == "\"true\"") {
-                    web.evaluateJavascript(
-                        "if(typeof pauseGame==='function')pauseGame()",
-                        null
-                    )
-                } else {
-                    finish()
-                }
+                if (value != "\"true\"") showExitConfirmation()
             }
         )
     }

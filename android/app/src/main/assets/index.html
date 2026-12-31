@@ -1948,6 +1948,77 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  .resume-button{min-height:36px!important;margin-top:6px!important}
 }
 
+
+/* Signature main menu: clean navy glass, restrained gold frame, blue-to-red play CTA. */
+.game-overlay{background:#06111d!important;padding:16px!important}
+.game-card{
+ width:min(100%,390px)!important;padding:clamp(22px,5vh,34px) 22px 19px!important;
+ border:1.5px solid #d9bb76!important;border-radius:27px!important;
+ background:radial-gradient(ellipse at 50% -8%,#203b56 0%,#12283e 36%,#0a1929 78%,#071421 100%)!important;
+ box-shadow:0 0 0 3px #14243a,0 0 0 4px #c8a85b55,0 20px 56px #000c,inset 0 1px 0 #ffffff26!important;
+}
+.game-card::before{content:"";position:absolute;inset:7px;border:1px solid #c9aa6655;border-radius:20px;pointer-events:none}
+.game-emblem{
+ position:relative;width:66px;height:66px;margin:0 auto 13px;border:1px solid #e8c77a;
+ border-radius:20px;background:linear-gradient(145deg,#3a3a31,#17283a 72%);
+ color:#ffe3a0;font-size:35px;box-shadow:inset 0 1px 8px #fff2,0 0 24px #e8c77a26;
+}
+.game-eyebrow{font-size:10px;letter-spacing:.24em;color:#e9cb83}
+.main-menu-ui,.menu-info-ui{position:relative;z-index:1}
+.menu-heading{margin:10px 0 7px!important;color:#fff0c7!important;font-size:clamp(22px,6vw,29px)!important;line-height:1.12!important;letter-spacing:.055em!important;font-weight:1000!important}
+.menu-tagline{margin:0 auto 24px!important;color:#aebfd0!important;font-size:12px!important;letter-spacing:.09em!important}
+.main-menu-actions{display:grid;gap:11px}
+.main-menu-actions button{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:11px;
+ width:100%;min-height:53px;padding:11px 15px;border:1px solid #9fb0c0;border-radius:14px;
+ background:linear-gradient(145deg,#f7f4e9 0%,#dce5eb 48%,#b8c9d5 100%);
+ color:#14283c;font-size:14px;font-weight:1000;letter-spacing:.055em;
+ box-shadow:inset 0 1px 0 #fff,0 5px 12px #0006,0 0 0 2px #1c3850;
+ transition:transform .13s,filter .13s;
+}
+.main-menu-actions button:active{transform:translateY(2px) scale(.99);filter:brightness(1.08)}
+.main-menu-actions .menu-play{
+ min-height:59px;border:1.5px solid #f5d68e;color:#fff8e7;
+ background:linear-gradient(105deg,#0879ee 0%,#1654a5 32%,#9c344e 69%,#e13c50 100%);
+ box-shadow:inset 0 1px 0 #ffffff66,0 0 0 2px #c5d7e8,0 7px 18px #0008,0 0 20px #397bce44;
+ font-size:15px;letter-spacing:.07em;
+}
+.menu-play-icon{font-size:18px;text-shadow:0 1px 4px #0008}
+.menu-action-icon{font-size:18px;color:#263e55}
+.menu-footer{margin:20px 0 0;color:#9eafc0;font-size:9px;font-weight:850;letter-spacing:.17em}
+.menu-footer span{color:#e7c879;margin:0 5px}
+.menu-info-ui h1{margin:11px 0 8px;color:#fff0c7;font-size:23px;letter-spacing:.08em}
+.menu-info-ui>p{margin:0 auto 15px;color:#b7c6d4;font-size:12px;line-height:1.5}
+.menu-settings-host{margin:0 auto 14px;width:100%;max-width:300px}
+.menu-settings-host .pause-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+.menu-settings-host .pause-controls button{min-height:42px!important;font-size:12px!important}
+.menu-settings-host .pause-controls .volume-control{min-height:44px!important}
+.menu-settings-host .pause-controls #motion{grid-column:1/-1!important;width:65%!important;justify-self:center!important}
+.menu-back{
+ min-height:40px;padding:9px 17px;border:1px solid #d8bb78;border-radius:12px;
+ background:linear-gradient(145deg,#263c53,#102236);color:#f8e5b3;
+ font-size:11px;font-weight:950;letter-spacing:.06em;box-shadow:inset 0 1px 0 #ffffff22,0 4px 10px #0006;
+}
+#player-select-ui{position:relative;z-index:1}
+#player-select-ui .player-count-options{margin-top:5px}
+@media(max-width:380px){
+ .game-card{padding:20px 16px 16px!important}
+ .game-emblem{width:56px;height:56px;margin-bottom:10px}
+ .main-menu-actions{gap:9px}
+ .main-menu-actions button{min-height:48px;font-size:13px}
+ .main-menu-actions .menu-play{min-height:54px}
+ .menu-tagline{margin-bottom:19px!important}
+}
+@media(max-height:620px){
+ .game-card{padding:15px 18px!important}
+ .game-emblem{width:48px;height:48px;margin-bottom:8px}
+ .main-menu-actions{gap:7px}
+ .main-menu-actions button{min-height:42px}
+ .main-menu-actions .menu-play{min-height:48px}
+ .menu-tagline{margin-bottom:13px!important}
+ .menu-footer{margin-top:12px}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -1959,7 +2030,26 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 <div class="status" id="status">Blue starts. Press Blue Toss.</div>
 
 </main>
-<div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy" aria-live="polite"><section class="game-card"><div class="game-emblem" aria-hidden="true">✦</div><div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div><h1 id="overlay-title">NEON GOLD BOARD 2</h1><p id="overlay-copy">Get ready for a new round.</p><div id="player-select-ui" class="player-select-ui" hidden><div class="player-count-options"><button type="button" data-player-count="2">2 PLAYERS</button><button type="button" data-player-count="3">3 PLAYERS</button><button type="button" data-player-count="4" class="chosen">4 PLAYERS</button></div><div id="pair-options" class="pair-options" hidden><button type="button" data-pair-choice="blue,orange">Blue + Orange</button><button type="button" data-pair-choice="green,red">Green + Red</button></div><div id="three-player-options" class="pair-options" hidden><button type="button" data-player-choice="blue">Blue</button><button type="button" data-player-choice="green">Green</button><button type="button" data-player-choice="orange">Orange</button><button type="button" data-player-choice="red">Red</button></div><p id="player-select-note" hidden>Choose exactly two players.</p></div><div class="overlay-actions"><button id="overlay-secondary" type="button" hidden>Cancel</button><button id="overlay-primary" type="button">Start game</button></div></section></div>
+<div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy" aria-live="polite"><section class="game-card">
+ <div class="game-emblem" aria-hidden="true"><span>✦</span></div>
+ <div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div>
+ <div id="main-menu-ui" class="main-menu-ui">
+  <h1 class="menu-heading">NEON GOLD BOARD 2</h1>
+  <p class="menu-tagline">Strategy • Precision • Victory</p>
+  <div class="main-menu-actions">
+   <button type="button" id="menu-play" class="menu-play"><span class="menu-play-icon">▶</span> PLAY GAME</button>
+   <button type="button" id="menu-settings"><span class="menu-action-icon">⚙</span> SETTINGS</button>
+   <button type="button" id="menu-about"><span class="menu-action-icon">ⓘ</span> ABOUT</button>
+  </div>
+  <div class="menu-footer"><span>✦</span> FOUR PLAYERS. ONE BOARD. <span>✦</span></div>
+ </div>
+ <div id="menu-info-ui" class="menu-info-ui" hidden>
+  <h1 id="menu-info-title">SETTINGS</h1>
+  <p id="menu-info-copy">Customize your game experience.</p>
+  <div id="menu-settings-host" class="menu-settings-host" hidden></div>
+  <button type="button" id="menu-info-back" class="menu-back">← BACK TO MENU</button>
+ </div>
+ <div id="player-select-ui" class="player-select-ui" hidden><div class="player-count-options"><button type="button" data-player-count="2">2 PLAYERS</button><button type="button" data-player-count="3">3 PLAYERS</button><button type="button" data-player-count="4" class="chosen">4 PLAYERS</button></div><div id="pair-options" class="pair-options" hidden><button type="button" data-pair-choice="blue,orange">Blue + Orange</button><button type="button" data-pair-choice="green,red">Green + Red</button></div><div id="three-player-options" class="pair-options" hidden><button type="button" data-player-choice="blue">Blue</button><button type="button" data-player-choice="green">Green</button><button type="button" data-player-choice="orange">Orange</button><button type="button" data-player-choice="red">Red</button></div><p id="player-select-note" hidden>Choose exactly two players.</p></div><div class="overlay-actions"><button id="overlay-secondary" type="button" hidden>Cancel</button><button id="overlay-primary" type="button">Start game</button></div></section></div>
 <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
  <section class="pause-card">
   <div class="pause-brand"><span>✦</span> NEON GOLD BOARD 2 <span>✦</span></div>
@@ -2712,13 +2802,18 @@ function resumeGame(){
 document.getElementById('pause-button').addEventListener('click',()=>{pauseGame();sfx('tap')});document.getElementById('resume-button').addEventListener('click',resumeGame);document.getElementById('home-button').addEventListener('click',()=>{sfx('tap');resumeGame();gameStarted=false;showGameOverlay('start');});document.querySelector('.pause-card').addEventListener('click',e=>{if(e.target.closest('button')&&e.target.id!=='home-button'&&e.target.id!=='newgame'&&e.target.id!=='resume-button')sfx('tap');});
 function showGameOverlay(mode,playerId){
  const overlay=document.getElementById('game-overlay'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary'),secondary=document.getElementById('overlay-secondary');
+ const menu=document.getElementById('main-menu-ui'),info=document.getElementById('menu-info-ui'),selector=document.getElementById('player-select-ui');
+ if(mode!=='start'){if(menu)menu.hidden=true;if(info)info.hidden=true;}
+
  overlay.dataset.mode=mode;
  secondary.hidden=true;
  if(mode==='start'){
   title.textContent='NEON GOLD BOARD 2';
   copy.textContent='Choose how many players will join this round.';
   const selector=document.getElementById('player-select-ui');
-  if(selector){selector.hidden=false;selector.classList.remove('portal-open');}
+  const menu=document.getElementById('main-menu-ui'),info=document.getElementById('menu-info-ui');
+  if(menu)menu.hidden=false;if(info)info.hidden=true;
+  if(selector)selector.hidden=true;
   primary.textContent='Start Game';primary.disabled=false;
   primary.onclick=()=>{
    order=selectedPlayerIds.slice();turn=0;turnGlowConsumed=false;gameStarted=true;overlay.classList.remove('show');newGame();sfx('start');
@@ -2738,6 +2833,28 @@ function showGameOverlay(mode,playerId){
  }
  overlay.classList.add('show');
 }
+const mainMenu=document.getElementById('main-menu-ui'),menuInfo=document.getElementById('menu-info-ui'),menuSettingsHost=document.getElementById('menu-settings-host'),pauseControls=document.querySelector('.pause-controls'),pauseCard=document.querySelector('.pause-card');
+function restoreMenuSettings(){if(pauseControls&&pauseCard&&!pauseCard.contains(pauseControls))pauseCard.insertBefore(pauseControls,document.getElementById('resume-button'));}
+document.getElementById('menu-play').addEventListener('click',()=>{
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=true;document.getElementById('player-select-ui').hidden=false;
+ document.getElementById('overlay-copy').textContent='Choose how many players will join this round.';
+ document.getElementById('overlay-title').textContent='PLAYER SELECT';
+});
+document.getElementById('menu-settings').addEventListener('click',()=>{
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('menu-info-title').textContent='SETTINGS';
+ document.getElementById('menu-info-copy').textContent='Tune sound, music and motion for your game.';
+ menuSettingsHost.hidden=false;
+ if(pauseControls&&!menuSettingsHost.contains(pauseControls))menuSettingsHost.appendChild(pauseControls);
+});
+document.getElementById('menu-about').addEventListener('click',()=>{
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;menuSettingsHost.hidden=true;
+ document.getElementById('menu-info-title').textContent='ABOUT';
+ document.getElementById('menu-info-copy').textContent='NEON GOLD BOARD 2 is a four-player coin strategy game. Choose your players, plan every move and race to the centre. Built for focused play, smart decisions and friendly competition.';
+});
+document.getElementById('menu-info-back').addEventListener('click',()=>{
+ sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;
+});
+document.getElementById('overlay-primary').addEventListener('click',()=>restoreMenuSettings());
 function updateMotionControl(){
  const button=document.getElementById('motion');
  document.documentElement.classList.toggle('reduce-motion',reducedMotion);

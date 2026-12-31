@@ -2019,6 +2019,18 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  .menu-footer{margin-top:12px}
 }
 
+
+/* Pause portal: reuse the player-selection portal's exact card and button language. */
+.pause-overlay{background:rgba(3,9,17,.24)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;padding:14px!important;}
+.pause-card{width:min(350px,100%)!important;padding:25px 21px 21px!important;border:1px solid #d8b96f!important;border-radius:23px!important;text-align:center!important;background:radial-gradient(ellipse at 50% 0%,#263a50 0%,#14263a 38%,#091522 100%)!important;box-shadow:0 0 0 1px #f3d58b33,0 16px 55px #000c,0 0 32px #e8c77a25!important;animation:cardArrive 180ms cubic-bezier(.2,.75,.25,1) both!important;}
+.pause-card:before{display:none!important}.pause-card .game-emblem{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 12px;border:1px solid #e8c77a99;border-radius:17px;background:linear-gradient(145deg,#544322,#192a3b);color:#ffe3a0;font-size:29px;box-shadow:inset 0 1px 5px #fff3,0 0 20px #e8c77a22;}
+.pause-card .game-eyebrow{color:#e8c77a;font-size:9px;font-weight:900;letter-spacing:.22em}.pause-card h2{margin:8px 0 15px!important;color:#fff0c7!important;font-size:clamp(21px,6vw,27px)!important;font-weight:950!important;letter-spacing:.07em!important;line-height:1.1!important;text-shadow:0 2px 10px #0008!important;}
+.pause-controls{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important}.pause-controls button{min-height:46px!important;border:1px solid #8c713c!important;border-radius:12px!important;background:linear-gradient(145deg,#253b53,#0e1d2c)!important;color:#f7e6b7!important;font-size:11px!important;font-weight:950!important;letter-spacing:.04em!important;box-shadow:inset 0 1px 0 #ffffff22,0 4px 10px #0006!important;}
+.pause-controls .resume-button{grid-column:1/-1!important;width:100%!important;margin:0!important;min-height:48px!important;border-color:#ffe08a!important;background:linear-gradient(145deg,#f4d47f,#9d6d25)!important;color:#142033!important;font-size:13px!important;box-shadow:0 0 0 2px #e8c77a33,0 0 18px #e8c77a44,inset 0 1px 0 #fff9!important;}
+.pause-controls #home-button,.pause-controls #newgame{border-color:#8c713c!important;background:linear-gradient(145deg,#253b53,#0e1d2c)!important;color:#f7e6b7!important;}
+.pause-controls .volume-control{grid-column:1/-1!important;min-height:42px!important;display:grid!important;grid-template-columns:42px 1fr 42px!important;align-items:center!important;gap:8px!important;padding:5px 9px!important;border:1px solid #8c713c!important;border-radius:12px!important;background:#0d1c2a!important;color:#fff!important;font-size:12px!important;font-weight:850!important;}
+.pause-controls input{width:100%!important;accent-color:#e4c276!important}.pause-controls output{text-align:right!important;color:#ffe3a0!important;font-variant-numeric:tabular-nums!important}.pause-controls #motion{grid-column:1/-1!important;width:70%!important;justify-self:center!important;}
+@media(max-width:380px){.pause-card{padding:18px 14px 15px!important}.pause-card .game-emblem{width:46px;height:46px;margin-bottom:8px}.pause-controls{gap:7px!important}.pause-controls button{min-height:42px!important}}
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -2052,21 +2064,17 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  <div id="player-select-ui" class="player-select-ui" hidden><div class="player-count-options"><button type="button" data-player-count="2">2 PLAYERS</button><button type="button" data-player-count="3">3 PLAYERS</button><button type="button" data-player-count="4" class="chosen">4 PLAYERS</button></div><div id="pair-options" class="pair-options" hidden><button type="button" data-pair-choice="blue,orange">Blue + Orange</button><button type="button" data-pair-choice="green,red">Green + Red</button></div><div id="three-player-options" class="pair-options" hidden><button type="button" data-player-choice="blue">Blue</button><button type="button" data-player-choice="green">Green</button><button type="button" data-player-choice="orange">Orange</button><button type="button" data-player-choice="red">Red</button></div><p id="player-select-note" hidden>Choose exactly two players.</p></div><div class="overlay-actions"><button id="overlay-secondary" type="button" hidden>Cancel</button><button id="overlay-primary" type="button">Start game</button></div></section></div>
 <div class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title">
  <section class="pause-card">
-  <div class="pause-brand"><span>✦</span> NEON GOLD BOARD 2 <span>✦</span></div>
-  <div class="pause-emblem" aria-hidden="true">
-   <span class="pause-flame pause-flame-blue"></span><span class="pause-flame pause-flame-red"></span>
-   <span class="pause-wing pause-wing-blue"></span><span class="pause-wing pause-wing-red"></span>
-   <span class="pause-emblem-core"><span class="pause-core-face"><i>✦</i></span></span>
-  </div>
+  <div class="game-emblem" aria-hidden="true"><span>✦</span></div>
+  <div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div>
   <h2 id="pause-title">GAME PAUSED</h2>
   <div class="controls pause-controls" aria-label="Game settings">
-   <button id="home-button" type="button">Home</button><button id="newgame" type="button">New Game</button>
+   <button id="resume-button" class="resume-button" type="button">▶ RESUME</button>
+   <button id="home-button" type="button">HOME</button><button id="newgame" type="button">NEW GAME</button>
    <button id="sound" type="button" aria-pressed="true">Sound: On</button><button id="music" type="button" aria-pressed="false">Music: Off</button>
    <label class="volume-control"><span>FX</span><output id="sfx-value">75%</output><input id="sfx-volume" type="range" min="0" max="100" value="75" aria-label="Sound effects volume"></label>
    <label class="volume-control"><span>Music</span><output id="music-value">60%</output><input id="music-volume" type="range" min="0" max="100" value="60" aria-label="Music volume"></label>
    <button id="motion" type="button" aria-pressed="false">Motion: Full</button>
   </div>
-  <button id="resume-button" class="resume-button" type="button">▶ RESUME</button>
  </section>
 </div>
 <div class="modal" id="modal"><div class="dialog"><h3>Choose saved toss</h3><p id="modaltext">Which result should this piece use first?</p><div class="choices" id="choices"></div><button class="small" id="cancel" style="margin-top:12px">Cancel</button></div></div>
@@ -2311,66 +2319,33 @@ function coinRotationSound(){
  try{
   if(ctx.state==="suspended")ctx.resume().catch(()=>{});
   const now=ctx.currentTime,duration=1.58;
-  const master=ctx.createGain(),tone=ctx.createBiquadFilter(),softShelf=ctx.createBiquadFilter();
-  const level=Math.min(.82,.58*sfxVolume*1.35);
+  const master=ctx.createGain(),filter=ctx.createBiquadFilter();
+  const level=.34*sfxVolume;
   master.gain.setValueAtTime(.0001,now);
-  master.gain.linearRampToValueAtTime(level,now+.055);
-  master.gain.setValueAtTime(level*.94,now+1.18);
+  master.gain.linearRampToValueAtTime(level,now+.045);
+  master.gain.setValueAtTime(level*.82,now+1.12);
   master.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  tone.type="lowpass";tone.frequency.setValueAtTime(3600,now);
-  tone.frequency.exponentialRampToValueAtTime(1550,now+duration);tone.Q.value=.42;
-  softShelf.type="highshelf";softShelf.frequency.value=2200;softShelf.gain.value=-5;
-  tone.connect(softShelf);softShelf.connect(master);master.connect(ctx.destination);
-
-  /* Warm, soft rolling bed with a smooth airy edge; no piercing metallic resonance. */
+  filter.type="lowpass";filter.frequency.setValueAtTime(2100,now);filter.frequency.exponentialRampToValueAtTime(1050,now+duration);filter.Q.value=.28;
+  filter.connect(master);master.connect(ctx.destination);
   const length=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
-  let seed=61379,smoothed=0;
-  for(let i=0;i<length;i++){
-   seed=(seed*16807)%2147483647;
-   const white=(seed/2147483647)*2-1;
-   smoothed=smoothed*.72+white*.28;
-   const t=i/ctx.sampleRate;
-   const flutter=.52+.20*Math.sin(2*Math.PI*13*t)+.10*Math.sin(2*Math.PI*23*t);
-   const settle=.92-.18*(t/duration);
-   data[i]=smoothed*flutter*settle*.75;
+  let seed=81421,smoothed=0;
+  for(let i=0;i<length;i++){seed=(seed*16807)%2147483647;const white=seed/2147483647*2-1;smoothed=smoothed*.78+white*.22;const t=i/ctx.sampleRate;data[i]=smoothed*(.10+.08*Math.sin(t*19))*((1-.28*t/duration));}
+  const bed=ctx.createBufferSource(),bedGain=ctx.createGain();bed.buffer=buffer;bedGain.gain.value=.7*sfxVolume;bed.connect(filter);filter.connect(master);bed.start(now);bed.stop(now+duration);
+  const voices=[];
+  /* Soft hollow plastic clacks: fast at first, then naturally settling. */
+  for(let i=0;i<31;i++){
+   const p=i/30,at=now+.025+p*1.31+p*p*.19;
+   const osc=ctx.createOscillator(),env=ctx.createGain(),tone=ctx.createBiquadFilter();
+   const pitch=168+(i%5)*13-p*25;
+   osc.type="triangle";osc.frequency.setValueAtTime(pitch,at);osc.frequency.exponentialRampToValueAtTime(pitch*.66,at+.045);
+   tone.type="lowpass";tone.frequency.value=780+(i%3)*80;tone.Q.value=.25;
+   const amp=(.026+(i%4)*.004)*(1-p*.42)*sfxVolume;
+   env.gain.setValueAtTime(.0001,at);env.gain.linearRampToValueAtTime(amp,at+.004);env.gain.exponentialRampToValueAtTime(.0001,at+.058);
+   osc.connect(tone);tone.connect(env);env.connect(filter);osc.start(at);osc.stop(at+.062);voices.push(osc);
+   osc.onended=()=>{try{osc.disconnect();tone.disconnect();env.disconnect()}catch(e){}};
   }
-  const bed=ctx.createBufferSource(),bedFilter=ctx.createBiquadFilter(),bedGain=ctx.createGain();
-  bed.buffer=buffer;bedFilter.type="bandpass";bedFilter.frequency.setValueAtTime(920,now);
-  bedFilter.frequency.exponentialRampToValueAtTime(680,now+duration);bedFilter.Q.value=.38;
-  bedGain.gain.value=.36*sfxVolume*1.25;
-  bed.connect(bedFilter);bedFilter.connect(bedGain);bedGain.connect(tone);
-  bed.start(now);bed.stop(now+duration);
-
-  /* Rounded plastic/wooden ticks: lightly pitched, irregular and progressively softer. */
-  const taps=[];
-  const count=25;
-  for(let i=0;i<count;i++){
-   const p=i/(count-1),at=now+.035+p*1.34+p*p*.12;
-   const osc=ctx.createOscillator(),env=ctx.createGain(),filter=ctx.createBiquadFilter();
-   const pitch=(225+(i%4)*19)*(1-p*.19);
-   osc.type="sine";osc.frequency.setValueAtTime(pitch,at);
-   osc.frequency.exponentialRampToValueAtTime(Math.max(105,pitch*.72),at+.052);
-   filter.type="lowpass";filter.frequency.setValueAtTime(1500,at);
-   filter.frequency.exponentialRampToValueAtTime(820,at+.065);filter.Q.value=.35;
-   const accent=(i%5===0?1.13:1);
-   env.gain.setValueAtTime(.0001,at);
-   env.gain.linearRampToValueAtTime((.034+(i%3)*.004)*sfxVolume*1.4*accent,at+.006);
-   env.gain.exponentialRampToValueAtTime(.0001,at+.075);
-   osc.connect(filter);filter.connect(env);env.connect(tone);
-   osc.start(at);osc.stop(at+.082);taps.push(osc);
-   osc.onended=()=>{try{osc.disconnect();filter.disconnect();env.disconnect()}catch(e){}};
-  }
-
   let stopped=false;
-  coinSpinVoice=()=>{
-   if(stopped)return;stopped=true;
-   try{
-    const t=ctx.currentTime;master.gain.cancelScheduledValues(t);
-    master.gain.setTargetAtTime(.0001,t,.035);
-    bed.stop(t+.12);taps.forEach(o=>{try{o.stop(t+.12)}catch(e){}});
-    setTimeout(()=>{try{tone.disconnect();softShelf.disconnect();master.disconnect()}catch(e){}},200);
-   }catch(e){}
-  };
+  coinSpinVoice=()=>{if(stopped)return;stopped=true;try{const t=ctx.currentTime;master.gain.cancelScheduledValues(t);master.gain.setTargetAtTime(.0001,t,.025);bed.stop(t+.08);voices.forEach(v=>{try{v.stop(t+.08)}catch(e){}});setTimeout(()=>{try{filter.disconnect();master.disconnect()}catch(e){}},160);}catch(e){}};
   coinSpinUntil=performance.now()+duration*1000;
   bed.onended=()=>{if(typeof coinSpinVoice==="function")coinSpinVoice();};
  }catch(e){stopCoinRotationSound();}

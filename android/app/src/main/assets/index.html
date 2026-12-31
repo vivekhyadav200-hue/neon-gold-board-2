@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111c"><title>Neon Gold Board 2</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#07111c"><title>Chawa Astha</title>
 <style>
 #activecointray.corner-cointray{width:100%;min-height:112px;height:112px;display:grid!important;grid-template-columns:repeat(2,44px);grid-template-rows:repeat(2,44px);gap:8px!important;justify-content:center!important;align-content:center!important;align-items:center!important;justify-items:center!important;position:relative;padding:4px 0!important;margin:0!important;flex:none!important;box-sizing:border-box}
 #activecointray>.coin{width:44px!important;height:44px!important;min-width:44px!important;max-width:44px!important;flex:none!important;margin:0!important;position:relative!important;inset:auto!important}
@@ -2054,6 +2054,77 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 .pause-controls .volume-control{grid-column:1/-1!important;min-height:40px!important;display:grid!important;grid-template-columns:38px 1fr 38px!important;align-items:center!important;gap:8px!important;padding:5px 9px!important;border:1px solid #8c713c!important;border-radius:12px!important;background:#0d1c2a!important;color:#fff!important;font-size:12px!important;}
 .pause-controls #motion{grid-column:1/-1!important;width:70%!important;justify-self:center!important;}
 @media(max-width:380px){.game-card,.pause-card{padding:18px 14px 15px!important}.main-menu-actions{gap:7px!important}.main-menu-actions button{min-height:45px!important}.main-menu-actions .menu-play{min-height:51px!important}.pause-controls{gap:7px!important}}
+
+/* Chawa Astha premium identity: restrained navy, champagne gold and original player colours */
+:root{
+ --bg:#0d1728!important;--panel:#152238!important;--gold:#d6ad5b!important;
+ --blue:#347edb!important;--green:#159b70!important;--red:#d83d4d!important;--orange:#e99538!important;
+ color-scheme:dark;
+}
+body{background:radial-gradient(ellipse at 50% 46%,#1a2b43 0%,#0d1728 70%)!important;color:#f5f6f8!important}
+.boardwrap{
+ background:linear-gradient(135deg,#f1d99e 0%,#a77c3b 18%,#d6ad5b 52%,#795625 84%,#f1d99e 100%)!important;
+ box-shadow:0 0 0 1px #d6ad5b88,0 8px 22px #0008!important;
+}
+.board{
+ background:linear-gradient(145deg,#152238,#0b1423)!important;
+ border:2px solid #b18a49!important;
+ box-shadow:inset 0 0 18px #0008!important;
+}
+.cell{box-shadow:inset 0 1px 3px #fff8,0 2px 4px #0005!important}
+.cell.path{background:linear-gradient(145deg,#f4f0e5,#d8cfbb)!important}
+.game-overlay{background:rgba(5,11,20,.86)!important;backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.game-card{
+ border-color:#d6ad5b!important;
+ background:radial-gradient(ellipse at 50% -8%,#263b55 0%,#15253a 42%,#0b1626 100%)!important;
+ box-shadow:0 0 0 1px #d6ad5b33,0 18px 48px #000b!important;
+}
+.game-emblem{border-color:#d6ad5b!important;background:linear-gradient(145deg,#3b3427,#17263a)!important;color:#f4d58e!important;box-shadow:inset 0 1px 5px #fff2,0 0 16px #d6ad5b20!important}
+.game-eyebrow{color:#e2c27d!important}
+.menu-heading{color:#f3dfb3!important;letter-spacing:.045em!important}
+.menu-tagline{color:#b8c5d5!important}
+.main-menu-actions button{
+ border:1px solid #9aa8b8!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#24364c,#142238)!important;
+ color:#edf1f6!important;box-shadow:inset 0 1px 0 #ffffff18,0 4px 10px #0006!important;
+}
+.main-menu-actions .menu-play{
+ border:1.5px solid #e4c47e!important;
+ background:linear-gradient(145deg,#d6ad5b,#a97a31)!important;
+ color:#142033!important;
+ box-shadow:inset 0 1px 0 #fff8,0 5px 14px #0007!important;
+}
+.menu-action-icon{color:#e2c27d!important}
+.menu-footer span{color:#d6ad5b!important}
+.player-select-ui{border-color:#c8a45d!important;background:linear-gradient(145deg,#172a42ee,#0d1929ee)!important;box-shadow:inset 0 1px 0 #fff2,0 8px 22px #0007!important}
+.player-count-options button,.pair-options button{
+ border-color:#9a7b43!important;background:linear-gradient(145deg,#263950,#142238)!important;color:#f2e4c2!important;
+}
+.player-count-options button.chosen,.pair-options button.chosen{
+ border-color:#f0d38b!important;background:linear-gradient(145deg,#e8ca82,#b4863b)!important;color:#152238!important;
+ box-shadow:0 0 0 1px #d6ad5b55,0 4px 12px #0006!important;
+}
+.pause-overlay{background:rgba(5,11,20,.88)!important;backdrop-filter:blur(8px)!important}
+.pause-card{
+ border-color:#d6ad5b!important;border-radius:21px!important;
+ background:linear-gradient(150deg,#1c3049 0%,#122238 48%,#0b1626 100%)!important;
+ box-shadow:0 0 0 1px #d6ad5b22,0 20px 55px #000c!important;
+}
+.pause-card:before{background:linear-gradient(90deg,transparent,#f4dfa5,#b88a43,transparent)!important}
+.pause-brand,.pause-card h2,.pause-mark{color:#f0d38b!important}
+.pause-controls button{
+ border-color:#687a91!important;background:linear-gradient(145deg,#263b54,#142238)!important;color:#f2f5f8!important;
+}
+.pause-controls #home-button,.pause-controls #newgame{
+ border-color:#d6ad5b!important;color:#f4dfad!important;background:linear-gradient(145deg,#34445a,#17263a)!important;
+}
+.resume-button{border-color:#f0d38b!important;background:linear-gradient(145deg,#d6ad5b,#a97a31)!important;color:#142033!important}
+.overlay-actions button{border-color:#e4c47e!important;background:linear-gradient(145deg,#e5c77e,#b8893d)!important;color:#152238!important}
+.overlay-actions #overlay-secondary{border-color:#65768b!important;background:linear-gradient(145deg,#293d55,#142238)!important;color:#f0f3f7!important}
+.status{border-color:#43536a!important;background:#142238!important;color:#e8d5a6!important}
+.top #pause-button{border-color:#d6ad5b!important;background:linear-gradient(135deg,#263950,#122238)!important;color:#f2dca6!important}
+@media(prefers-reduced-motion:reduce){.game-card{animation:none!important}}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -2070,7 +2141,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  <div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div>
  <h1 id="overlay-title" class="overlay-title" hidden>PLAYER SELECT</h1><p id="overlay-copy" class="overlay-copy" hidden>Choose how many players will join this round.</p>
  <div id="main-menu-ui" class="main-menu-ui">
-  <h1 class="menu-heading">NEON GOLD BOARD 2</h1>
+  <h1 class="menu-heading">Chawa Astha</h1>
   <p class="menu-tagline">Strategy • Precision • Victory</p>
   <div class="main-menu-actions">
    <button type="button" id="menu-play" class="menu-play"><span class="menu-play-icon">▶</span> PLAY GAME</button>
@@ -2857,7 +2928,7 @@ document.getElementById('menu-settings').addEventListener('click',()=>{
 document.getElementById('menu-about').addEventListener('click',()=>{
  sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;menuSettingsHost.hidden=true;
  document.getElementById('menu-info-title').textContent='ABOUT';
- document.getElementById('menu-info-copy').textContent='NEON GOLD BOARD 2 is a four-player coin strategy game. Choose your players, plan every move and race to the centre. Built for focused play, smart decisions and friendly competition.';
+ document.getElementById('menu-info-copy').textContent='Chawa Astha is a four-player coin strategy game. Choose your players, plan every move and race to the centre. Built for focused play, smart decisions and friendly competition.';
 });
 document.getElementById('menu-info-back').addEventListener('click',()=>{
  sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;

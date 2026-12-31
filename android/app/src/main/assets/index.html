@@ -1965,6 +1965,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 }
 .game-eyebrow{font-size:10px;letter-spacing:.24em;color:#e9cb83}
 .main-menu-ui,.menu-info-ui{position:relative;z-index:1}
+ .overlay-title{position:relative;z-index:1;margin:12px 0 7px;color:#fff0c7;font-size:clamp(21px,6vw,27px);font-weight:950;letter-spacing:.07em;line-height:1.1;text-shadow:0 2px 10px #0008}.overlay-copy{position:relative;z-index:1;margin:0 auto 13px;max-width:270px;color:#c7d4e2;font-size:12px;line-height:1.45}
 .menu-heading{margin:10px 0 7px!important;color:#fff0c7!important;font-size:clamp(22px,6vw,29px)!important;line-height:1.12!important;letter-spacing:.055em!important;font-weight:1000!important}
 .menu-tagline{margin:0 auto 24px!important;color:#aebfd0!important;font-size:12px!important;letter-spacing:.09em!important}
 .main-menu-actions{display:grid;gap:11px}
@@ -2045,6 +2046,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
 <div class="game-overlay" id="game-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" aria-describedby="overlay-copy" aria-live="polite"><section class="game-card">
  <div class="game-emblem" aria-hidden="true"><span>✦</span></div>
  <div class="game-eyebrow">FOUR-PLAYER COIN BOARD</div>
+ <h1 id="overlay-title" class="overlay-title" hidden>PLAYER SELECT</h1><p id="overlay-copy" class="overlay-copy" hidden>Choose how many players will join this round.</p>
  <div id="main-menu-ui" class="main-menu-ui">
   <h1 class="menu-heading">NEON GOLD BOARD 2</h1>
   <p class="menu-tagline">Strategy • Precision • Victory</p>
@@ -2778,32 +2780,33 @@ document.getElementById('pause-button').addEventListener('click',()=>{pauseGame(
 function showGameOverlay(mode,playerId){
  const overlay=document.getElementById('game-overlay'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary'),secondary=document.getElementById('overlay-secondary');
  const menu=document.getElementById('main-menu-ui'),info=document.getElementById('menu-info-ui'),selector=document.getElementById('player-select-ui');
+ if(!overlay||!primary||!secondary)return;
  if(mode!=='start'){if(menu)menu.hidden=true;if(info)info.hidden=true;}
-
  overlay.dataset.mode=mode;
  secondary.hidden=true;
  if(mode==='start'){
-  title.textContent='NEON GOLD BOARD 2';
-  copy.textContent='Choose how many players will join this round.';
-  const selector=document.getElementById('player-select-ui');
-  const menu=document.getElementById('main-menu-ui'),info=document.getElementById('menu-info-ui');
-  if(menu)menu.hidden=false;if(info)info.hidden=true;
+  if(title){title.textContent='PLAYER SELECT';title.hidden=true;}
+  if(copy){copy.textContent='Choose how many players will join this round.';copy.hidden=true;}
+  if(menu)menu.hidden=false;
+  if(info)info.hidden=true;
   if(selector)selector.hidden=true;
-  primary.textContent='Start Game';primary.disabled=false;
+  primary.hidden=true;primary.disabled=false;
   primary.onclick=()=>{
    order=selectedPlayerIds.slice();turn=0;turnGlowConsumed=false;gameStarted=true;overlay.classList.remove('show');newGame();sfx('start');
   };
- }else if(mode==='reset'){const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=true;
-  title.textContent='START A NEW GAME?';
-  copy.textContent='The current round will be cleared and a new first player will be chosen.';
-  primary.textContent='Reset game';
+ }else if(mode==='reset'){
+  if(selector)selector.hidden=true;
+  if(title){title.textContent='START A NEW GAME?';title.hidden=false;}
+  if(copy){copy.textContent='The current round will be cleared and a new first player will be chosen.';copy.hidden=false;}
+  primary.hidden=false;primary.textContent='Reset game';
   secondary.hidden=false;secondary.textContent='Cancel';
   secondary.onclick=()=>overlay.classList.remove('show');
   primary.onclick=()=>{sfx('start');newGame();};
- }else if(mode==='winner'){const selector=document.getElementById('player-select-ui');if(selector)selector.hidden=true;
-  title.textContent=players[playerId].name.toUpperCase()+' WINS!';
-  copy.textContent='All four pieces have reached the centre. A new round is ready when you are.';
-  primary.textContent='Play again';
+ }else if(mode==='winner'){
+  if(selector)selector.hidden=true;
+  if(title){title.textContent=players[playerId].name.toUpperCase()+' WINS!';title.hidden=false;}
+  if(copy){copy.textContent='All four pieces have reached the centre. A new round is ready when you are.';copy.hidden=false;}
+  primary.hidden=false;primary.textContent='Play again';
   primary.onclick=()=>{sfx('start');newGame();};
  }
  overlay.classList.add('show');
@@ -2811,23 +2814,26 @@ function showGameOverlay(mode,playerId){
 const mainMenu=document.getElementById('main-menu-ui'),menuInfo=document.getElementById('menu-info-ui'),menuSettingsHost=document.getElementById('menu-settings-host'),pauseControls=document.querySelector('.pause-controls'),pauseCard=document.querySelector('.pause-card');
 function restoreMenuSettings(){if(pauseControls&&pauseCard&&!pauseCard.contains(pauseControls))pauseCard.insertBefore(pauseControls,document.getElementById('resume-button'));}
 document.getElementById('menu-play').addEventListener('click',()=>{
- sfx('tap');mainMenu.hidden=true;menuInfo.hidden=true;document.getElementById('player-select-ui').hidden=false;
- document.getElementById('overlay-copy').textContent='Choose how many players will join this round.';
- document.getElementById('overlay-title').textContent='PLAYER SELECT';
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=true;
+ const selector=document.getElementById('player-select-ui'),title=document.getElementById('overlay-title'),copy=document.getElementById('overlay-copy'),primary=document.getElementById('overlay-primary');
+ if(selector)selector.hidden=false;
+ if(title){title.textContent='PLAYER SELECT';title.hidden=false;}
+ if(copy){copy.textContent='Choose how many players will join this round.';copy.hidden=false;}
+ if(primary){primary.hidden=false;primary.textContent='START GAME';primary.disabled=false;}
 });
 document.getElementById('menu-settings').addEventListener('click',()=>{
- sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('menu-info-title').textContent='SETTINGS';
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;document.getElementById('menu-info-title').textContent='SETTINGS';
  document.getElementById('menu-info-copy').textContent='Tune sound, music and motion for your game.';
  menuSettingsHost.hidden=false;
  if(pauseControls&&!menuSettingsHost.contains(pauseControls))menuSettingsHost.appendChild(pauseControls);
 });
 document.getElementById('menu-about').addEventListener('click',()=>{
- sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;menuSettingsHost.hidden=true;
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;menuSettingsHost.hidden=true;
  document.getElementById('menu-info-title').textContent='ABOUT';
  document.getElementById('menu-info-copy').textContent='NEON GOLD BOARD 2 is a four-player coin strategy game. Choose your players, plan every move and race to the centre. Built for focused play, smart decisions and friendly competition.';
 });
 document.getElementById('menu-info-back').addEventListener('click',()=>{
- sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;
+ sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;
 });
 document.getElementById('overlay-primary').addEventListener('click',()=>restoreMenuSettings());
 function updateMotionControl(){

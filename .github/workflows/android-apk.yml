@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Chawa Astha Android
 on:
   workflow_dispatch:
   push:
@@ -12,19 +12,64 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
-      - name: Build debug APK
+          gradle-version: '8.11.1'
+
+      - name: Validate game HTML and JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("android/app/src/main/assets/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>(.*?)</script>", source, flags=re.I | re.S)
+          if not scripts:
+              raise SystemExit("No inline game script found")
+          Path("/tmp/chawa-game.js").write_text("\\n".join(scripts), encoding="utf-8")
+          required = ["Chawa Astha", "menu-howto", "#cell-12.cell.center", "player-select-ui"]
+          missing = [value for value in required if value not in source]
+          if missing:
+              raise SystemExit("Missing required app features: " + ", ".join(missing))
+          if re.search(r"Neon Gold Board 2", source, flags=re.I):
+              raise SystemExit("Old visible game branding remains in the HTML")
+          print("HTML feature and branding checks passed")
+          PY
+          node --check /tmp/chawa-game.js
+
+      - name: Prepare optional Play release signing key
+        if: ${{ secrets.CHAWA_KEYSTORE_BASE64 != '' && secrets.CHAWA_KEYSTORE_PASSWORD != '' && secrets.CHAWA_KEY_ALIAS != '' && secrets.CHAWA_KEY_PASSWORD != '' }}
+        env:
+          CHAWA_KEYSTORE_BASE64: ${{ secrets.CHAWA_KEYSTORE_BASE64 }}
+        run: |
+          printf '%s' "$CHAWA_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/chawa-release.jks"
+          echo "CHAWA_RELEASE_STORE_FILE=$RUNNER_TEMP/chawa-release.jks" >> "$GITHUB_ENV"
+
+      - name: Build debug APK and Play release bundle
         working-directory: android
-        run: gradle assembleDebug
-      - name: Upload APK
+        env:
+          CHAWA_RELEASE_STORE_PASSWORD: ${{ secrets.CHAWA_KEYSTORE_PASSWORD }}
+          CHAWA_RELEASE_KEY_ALIAS: ${{ secrets.CHAWA_KEY_ALIAS }}
+          CHAWA_RELEASE_KEY_PASSWORD: ${{ secrets.CHAWA_KEY_PASSWORD }}
+        run: gradle clean assembleDebug bundleRelease
+
+      - name: Upload installable debug APK
         uses: actions/upload-artifact@v4
         with:
           name: chawa-astha-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload Play release AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: chawa-astha-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 90

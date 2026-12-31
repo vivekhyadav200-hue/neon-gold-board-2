@@ -2507,6 +2507,7 @@ body::after{
    <button type="button" id="menu-howto"><span class="menu-action-icon">▤</span> HOW TO PLAY</button>
    <button type="button" id="menu-settings"><span class="menu-action-icon">⚙</span> SETTINGS</button>
    <button type="button" id="menu-about"><span class="menu-action-icon">ⓘ</span> ABOUT</button>
+   <button type="button" id="menu-privacy"><span class="menu-action-icon">◇</span> PRIVACY</button>
   </div>
   <div class="menu-footer"><span>✦</span> FOUR COLOURS. ONE BOARD. <span>✦</span></div>
  </div>
@@ -3309,6 +3310,17 @@ document.getElementById('menu-settings').addEventListener('click',()=>{
  document.getElementById('menu-info-copy').textContent='Tune sound, music and motion for your game.';
  menuSettingsHost.hidden=false;
  if(pauseControls&&!menuSettingsHost.contains(pauseControls))menuSettingsHost.appendChild(pauseControls);
+});
+document.getElementById('menu-privacy').addEventListener('click',()=>{
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;menuSettingsHost.hidden=true;
+ document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;
+ document.getElementById('overlay-primary').hidden=true;
+ document.getElementById('menu-info-title').textContent='PRIVACY';
+ document.getElementById('menu-info-copy').innerHTML=
+  '<strong>Offline by design</strong><br>Chawa Astha is designed for local play on one device. The current app does not request network access and does not require an account.<br><br>'+
+  '<strong>Local settings</strong><br>Sound, music, volume and motion preferences are saved on this device only.<br><br>'+
+  '<strong>Personal information</strong><br>The current version does not include advertising or analytics SDKs and does not send personal information to a server.<br><br>'+
+  'For the full privacy policy and publisher contact details, use the policy link in the official store listing once published.';
 });
 document.getElementById('menu-about').addEventListener('click',()=>{
  sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;menuSettingsHost.hidden=true;

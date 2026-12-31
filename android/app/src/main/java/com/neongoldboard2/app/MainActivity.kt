@@ -10,7 +10,6 @@ import android.webkit.WebViewClient
 class MainActivity : Activity() {
     private var gameWebView: WebView? = null
     private val background = Color.rgb(13, 23, 40)
-    private val gold = Color.rgb(214, 173, 91)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -22,7 +21,7 @@ class MainActivity : Activity() {
 
     private fun openGame() {
         val web = WebView(this).apply {
-            setBackgroundColor(background)
+            setBackgroundColor(this@MainActivity.background)
             setLayerType(View.LAYER_TYPE_HARDWARE, null)
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
@@ -67,12 +66,14 @@ class MainActivity : Activity() {
             super.onBackPressed()
             return
         }
-        web.evaluateJavascript("String(typeof gameStarted!=='undefined'&&gameStarted)", null) { value ->
+        web.evaluateJavascript(
+            "String(typeof gameStarted!=='undefined'&&gameStarted)",
+            android.webkit.ValueCallback<String> { value ->
             if (value == "\"true\"") {
                 web.evaluateJavascript("if(typeof pauseGame==='function')pauseGame()", null)
             } else {
                 finish()
             }
-        }
+        })
     }
 }

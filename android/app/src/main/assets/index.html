@@ -2125,6 +2125,365 @@ body{background:radial-gradient(ellipse at 50% 46%,#1a2b43 0%,#0d1728 70%)!impor
 .top #pause-button{border-color:#d6ad5b!important;background:linear-gradient(135deg,#263950,#122238)!important;color:#f2dca6!important}
 @media(prefers-reduced-motion:reduce){.game-card{animation:none!important}}
 
+
+/* =========================================================
+   CHAWA ASTHA — ICE / CHROME PORTAL THEME + RED/BLUE/WHITE
+   Original board geometry, player colours and toss mechanic
+   are intentionally kept intact.
+   ========================================================= */
+:root{
+ --chawa-ink:#172a3d;
+ --chawa-muted:#53697d;
+ --chawa-ice:#f5fbff;
+ --chawa-silver:#c8d8e4;
+ --chawa-blue:#247df4;
+ --chawa-red:#e7465b;
+ --chawa-gold:#e5bd69;
+}
+html,body{background:#070f1b!important}
+body{
+ position:relative!important;isolation:isolate!important;overflow-x:hidden!important;
+ background:
+  radial-gradient(ellipse at 50% 42%,#17263a 0%,#0a1422 54%,#050b14 100%)!important;
+ color:#f4f8fc!important;
+}
+body::before,body::after{
+ content:"";position:fixed;inset:-16%;z-index:-1;pointer-events:none;
+ transform:translate3d(0,0,0);will-change:transform,opacity;
+}
+body::before{
+ background:
+  radial-gradient(ellipse at 8% 28%,rgba(28,112,255,.38) 0%,rgba(28,112,255,.18) 13%,transparent 32%),
+  radial-gradient(ellipse at 94% 68%,rgba(228,45,68,.34) 0%,rgba(228,45,68,.16) 14%,transparent 33%),
+  radial-gradient(ellipse at 48% 5%,rgba(241,248,255,.16) 0%,transparent 28%),
+  radial-gradient(ellipse at 48% 96%,rgba(241,248,255,.12) 0%,transparent 25%);
+ filter:blur(35px);opacity:.9;animation:chawaSmokeDrift 19s ease-in-out infinite alternate;
+}
+body::after{
+ background:
+  radial-gradient(ellipse at 18% 78%,rgba(244,249,255,.13) 0%,transparent 23%),
+  radial-gradient(ellipse at 82% 18%,rgba(244,249,255,.11) 0%,transparent 23%),
+  radial-gradient(ellipse at 5% 52%,rgba(30,112,248,.18) 0%,transparent 22%),
+  radial-gradient(ellipse at 96% 46%,rgba(232,54,74,.17) 0%,transparent 22%);
+ filter:blur(58px);opacity:.7;animation:chawaSmokeDrift 27s ease-in-out infinite alternate-reverse;
+}
+@keyframes chawaSmokeDrift{
+ from{transform:translate3d(-1.5%,-1%,0) scale(1)}
+ to{transform:translate3d(1.5%,1.5%,0) scale(1.06)}
+}
+.app{position:relative!important;z-index:1!important;background:transparent!important}
+.top #pause-button{
+ color:#eaf5ff!important;border:1px solid #c0d3e2!important;
+ background:linear-gradient(145deg,#344c68,#15283e)!important;
+ box-shadow:inset 0 1px 0 #ffffff40,0 5px 15px #0008,0 0 14px #3988f533!important;
+}
+.player{
+ background:linear-gradient(145deg,#14263b,#0b1726)!important;
+ border-color:color-mix(in srgb,var(--c) 48%,#465c73)!important;
+ box-shadow:inset 0 1px 0 #ffffff12,0 7px 18px #0008!important;
+}
+.player.active{
+ border-color:var(--c)!important;
+ box-shadow:0 0 0 1px var(--c),0 0 17px color-mix(in srgb,var(--c) 50%,transparent),inset 0 1px 0 #ffffff20!important;
+}
+.toss{
+ filter:saturate(1.15)!important;
+ box-shadow:inset 0 1px 0 #ffffff70,0 4px 12px color-mix(in srgb,var(--c) 36%,transparent)!important;
+}
+.coin{
+ border:2px solid #e3edf5!important;
+ background:radial-gradient(circle at 30% 20%,#fff 0%,#f7fbff 42%,#c9d5e1 72%,#8e9eaf 100%)!important;
+ box-shadow:inset 0 2px 4px #fff,inset 0 -4px 8px #7a899b66,0 4px 8px #000b,0 0 10px #dcecff33!important;
+}
+.coin.coin-black{
+ border-color:#b9c8d8!important;
+ background:radial-gradient(circle at 30% 20%,#9aa9ba 0%,#4e5d70 40%,#1c2939 76%,#0a111c 100%)!important;
+ color:#fff!important;
+ box-shadow:inset 0 2px 4px #ffffff66,inset 0 -4px 8px #000b,0 4px 8px #000c,0 0 10px #dcecff28!important;
+}
+.result-pill,.corner-result{
+ color:#21374b!important;border-color:#bed0df!important;
+ background:linear-gradient(145deg,#f7fbff,#d7e5ef)!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 12px #0005!important;
+}
+
+/* The centre is also a route cell; this high-specificity rule prevents
+   the later cream .cell.path rule from hiding its four original quadrants. */
+#cell-12.cell.center{
+ background:conic-gradient(
+  #e7465b 0deg 90deg,
+  #f09a35 90deg 180deg,
+  #10a879 180deg 270deg,
+  #247df4 270deg 360deg
+ )!important;
+ border:2px solid #dbe9f3!important;
+ color:#ffffff!important;
+ text-shadow:0 2px 5px #07111e!important;
+ box-shadow:inset 0 0 0 1px #ffffff70,0 2px 5px #0007!important;
+}
+#cell-12.cell.center::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:linear-gradient(135deg,#ffffff32,transparent 45%,#07111e1c);
+}
+.cell.home{filter:saturate(1.08) contrast(1.02)!important}
+.cell.start .arrow-icon{filter:drop-shadow(0 2px 3px #26384f66)!important}
+
+/* Frosted silver player panels and glass menu card inspired by the supplied reference. */
+.game-overlay{
+ background:rgba(3,9,17,.72)!important;
+ backdrop-filter:blur(5px) saturate(1.08)!important;
+ -webkit-backdrop-filter:blur(5px) saturate(1.08)!important;
+ padding:16px!important;
+}
+.game-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(430px,calc(100vw - 30px))!important;
+ max-height:calc(100dvh - 34px)!important;overflow-y:auto!important;
+ padding:26px 22px 22px!important;
+ border:2px solid #d5e3ec!important;border-radius:27px!important;
+ color:var(--chawa-ink)!important;text-align:center!important;
+ background:
+  radial-gradient(ellipse at 50% 2%,#ffffff 0%,rgba(255,255,255,.98) 34%,rgba(235,244,250,.97) 72%,#dce8f0 100%)!important;
+ box-shadow:
+  0 0 0 2px #ffffffb8,
+  0 0 0 5px #8ba8bd55,
+  inset 0 1px 0 #ffffff,
+  inset 0 0 26px #a7c6dc44,
+  0 22px 60px #000c!important;
+ animation:chawaPortalIn .24s cubic-bezier(.2,.7,.2,1) both!important;
+}
+@keyframes chawaPortalIn{
+ from{opacity:0;transform:translateY(7px) scale(.985)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.game-card::before{
+ content:"";position:absolute;inset:8px;z-index:0;pointer-events:none;
+ border:1px solid #9db5c8b8;border-radius:19px;
+ box-shadow:inset 0 0 0 4px #ffffff70,0 0 0 1px #ffffffa0;
+}
+.game-card::after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:
+  linear-gradient(135deg,transparent 0 5%,#ffffffa0 5.3% 6.2%,transparent 6.5%) top left/75px 75px no-repeat,
+  linear-gradient(225deg,transparent 0 5%,#ffffffa0 5.3% 6.2%,transparent 6.5%) top right/75px 75px no-repeat,
+  linear-gradient(45deg,transparent 0 5%,#ffffffa0 5.3% 6.2%,transparent 6.5%) bottom left/75px 75px no-repeat,
+  linear-gradient(315deg,transparent 0 5%,#ffffffa0 5.3% 6.2%,transparent 6.5%) bottom right/75px 75px no-repeat;
+}
+.game-card>*{position:relative;z-index:1}
+.game-emblem{
+ display:grid!important;place-items:center!important;position:relative!important;
+ width:72px!important;height:72px!important;margin:0 auto 10px!important;
+ border:2px solid #a7bdce!important;border-radius:21px!important;
+ background:linear-gradient(145deg,#ffffff,#d8e7f1 55%,#aabfd0)!important;
+ color:#b8893e!important;font-size:37px!important;
+ box-shadow:inset 0 2px 5px #fff, inset 0 -5px 10px #6f879c55,0 5px 14px #506d8440!important;
+ filter:drop-shadow(0 2px 4px #243c5350);
+}
+.game-emblem::before{
+ content:"";position:absolute;inset:-9px;z-index:-1;border-radius:50%;
+ background:
+  radial-gradient(ellipse at 17% 50%,#288cffb8 0%,#288cff00 46%),
+  radial-gradient(ellipse at 83% 50%,#ef4658b8 0%,#ef465800 46%),
+  radial-gradient(ellipse at 50% 50%,#ffffff 0%,transparent 65%);
+ filter:blur(5px);opacity:.9;
+}
+.game-emblem::after{
+ content:"";position:absolute;inset:8px;border:1px solid #ffffffc9;border-radius:15px;
+ box-shadow:inset 0 0 9px #ffffffaa;pointer-events:none;
+}
+.game-emblem span{position:relative;z-index:2;color:#d6a34e!important;text-shadow:0 1px 0 #fff,0 2px 5px #45596d55!important}
+.game-eyebrow{
+ color:#455c6d!important;font-size:10px!important;font-weight:950!important;
+ letter-spacing:.21em!important;text-shadow:none!important;
+}
+.overlay-title,.game-card h1{
+ color:#162a3d!important;text-shadow:0 1px 0 #fff!important;
+}
+.overlay-title{
+ margin:12px 0 8px!important;font-size:clamp(22px,6vw,29px)!important;
+ letter-spacing:.075em!important;font-weight:1000!important;
+}
+.overlay-copy,.game-card p{
+ color:#41586b!important;font-size:13px!important;line-height:1.48!important;
+}
+.menu-heading{
+ margin:11px 0 8px!important;color:#152b3f!important;
+ font-size:clamp(24px,6.2vw,32px)!important;line-height:1.1!important;
+ letter-spacing:.045em!important;font-weight:1000!important;
+ text-shadow:0 1px 0 #fff,0 2px 5px #90a8ba55!important;
+}
+.menu-tagline{
+ color:#52687a!important;font-size:11px!important;font-weight:800!important;
+ letter-spacing:.12em!important;margin:0 auto 21px!important;
+}
+.main-menu-actions{display:grid!important;gap:9px!important}
+.main-menu-actions button{
+ position:relative!important;min-height:48px!important;width:100%!important;
+ border:1px solid #90a9bc!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#ffffff 0%,#e7f0f6 45%,#bdcfdd 100%)!important;
+ color:#294258!important;font-size:13px!important;font-weight:950!important;
+ letter-spacing:.055em!important;
+ box-shadow:inset 0 2px 0 #fff, inset 0 -3px 5px #768da233,0 4px 10px #475e7340!important;
+}
+.main-menu-actions button:active{transform:translateY(2px)!important;filter:brightness(1.04)!important}
+.main-menu-actions .menu-play{
+ min-height:56px!important;border:2px solid #dcebf5!important;
+ background:linear-gradient(105deg,#167ff4 0%,#287fe7 32%,#d94159 74%,#ee5262 100%)!important;
+ color:#ffffff!important;font-size:15px!important;letter-spacing:.08em!important;
+ text-shadow:0 1px 3px #132b49b0!important;
+ box-shadow:inset 0 2px 0 #ffffff90,inset 0 -4px 7px #192f4f44,0 5px 15px #153d6966,0 0 16px #3d91ff33!important;
+}
+.main-menu-actions .menu-play::after,.overlay-actions #overlay-primary::after{
+ content:"";position:absolute;inset:3px;border:1px solid #ffffff7a;border-radius:9px;pointer-events:none;
+}
+.menu-play-icon{color:#fff!important;font-size:19px!important}
+.menu-action-icon{color:#3876ac!important}
+.menu-footer{
+ margin:17px 0 0!important;color:#536a7d!important;
+ font-size:9px!important;font-weight:900!important;letter-spacing:.15em!important;
+}
+.menu-footer span{color:#d1a653!important}
+.menu-info-ui h1{color:#172d41!important;text-shadow:none!important}
+.menu-info-ui>p{
+ color:#40576a!important;background:#ffffff91!important;border:1px solid #c1d3df!important;
+ border-radius:15px!important;padding:13px!important;line-height:1.55!important;
+}
+.menu-info-ui>p strong{color:#173752!important;letter-spacing:.03em}
+.menu-back{
+ border:1px solid #91aabc!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#fff,#dce8f0)!important;color:#284258!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 10px #0002!important;
+}
+#player-select-ui{
+ margin:15px 0 3px!important;padding:15px!important;
+ border:1px solid #b6c9d8!important;border-radius:21px!important;
+ background:linear-gradient(145deg,#e9f2f8eF,#cddde8eF)!important;
+ box-shadow:inset 0 2px 5px #ffffffd9,inset 0 -3px 8px #829bb133,0 5px 14px #314e6422!important;
+}
+.player-count-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.player-count-options button,.pair-options button{
+ position:relative!important;min-height:49px!important;padding:7px 4px!important;
+ border:2px solid #91aabd!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#ffffff 0%,#edf4f8 45%,#b9cad7 100%)!important;
+ color:#2e465b!important;font-size:clamp(10px,2.8vw,13px)!important;
+ font-weight:1000!important;letter-spacing:.02em!important;
+ box-shadow:inset 0 2px 0 #fff,inset 0 -4px 6px #6f879b38,0 4px 8px #314c6238!important;
+}
+.player-count-options button.chosen,.pair-options button.chosen{
+ border-color:#f0c76d!important;
+ background:linear-gradient(145deg,#fff1c9 0%,#edc56c 46%,#c58b31 100%)!important;
+ color:#60451c!important;
+ box-shadow:inset 0 2px 0 #fff9, inset 0 -4px 6px #8a5d2333,0 0 0 2px #f2d58a66,0 4px 12px #6b4c1e44!important;
+}
+.player-count-options button.chosen::after,.pair-options button.chosen::after{
+ content:"";position:absolute;inset:3px;border:1px solid #fff8;border-radius:8px;pointer-events:none;
+}
+.pair-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:11px!important}
+#three-player-options button{min-height:43px!important}
+#player-select-note{color:#40596d!important;font-weight:800!important}
+.overlay-actions{margin-top:14px!important}
+.overlay-actions button{
+ min-height:48px!important;min-width:120px!important;
+ border:1px solid #b4c8d8!important;border-radius:13px!important;
+ background:linear-gradient(145deg,#fff,#dce8f0)!important;color:#294258!important;
+ box-shadow:inset 0 1px 0 #fff,0 4px 10px #314b5e3d!important;
+}
+.overlay-actions #overlay-primary{
+ position:relative!important;min-width:190px!important;min-height:55px!important;
+ border:2px solid #dcebf5!important;border-radius:15px!important;
+ background:linear-gradient(105deg,#0878f1 0%,#277fe9 36%,#d83f59 74%,#ed4e60 100%)!important;
+ color:#fff!important;font-size:15px!important;font-weight:1000!important;
+ letter-spacing:.07em!important;text-shadow:0 1px 3px #172a45a8!important;
+ box-shadow:inset 0 2px 0 #ffffff9c,inset 0 -4px 7px #1b315044,0 6px 16px #24486b55!important;
+}
+.overlay-actions #overlay-secondary{
+ background:linear-gradient(145deg,#fff,#dce8f0)!important;color:#294258!important;border-color:#91aabd!important;
+}
+
+/* Pause/settings use the same bright glass language rather than a separate dark portal. */
+.pause-overlay{
+ background:rgba(4,10,18,.75)!important;backdrop-filter:blur(5px)!important;
+ -webkit-backdrop-filter:blur(5px)!important;
+}
+.pause-card{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(430px,calc(100vw - 30px))!important;max-height:calc(100dvh - 34px)!important;overflow-y:auto!important;
+ padding:24px 20px 20px!important;border:2px solid #d5e3ec!important;border-radius:25px!important;
+ text-align:center!important;color:#172a3d!important;
+ background:linear-gradient(155deg,#fff 0%,#edf5fa 58%,#dce8f0 100%)!important;
+ box-shadow:0 0 0 3px #ffffffa8,inset 0 0 22px #aac6d944,0 20px 55px #000c!important;
+}
+.pause-card::before{
+ content:"";position:absolute;inset:8px;border:1px solid #a5bacb;border-radius:18px;pointer-events:none;z-index:0;
+}
+.pause-card>*{position:relative;z-index:1}
+.pause-card .game-emblem{width:58px!important;height:58px!important;margin-bottom:8px!important}
+.pause-card .game-eyebrow{color:#455c6d!important}
+.pause-card h2{
+ color:#192f43!important;font-size:clamp(21px,5.5vw,26px)!important;
+ letter-spacing:.08em!important;text-shadow:0 1px 0 #fff!important;
+}
+.pause-brand{color:#405a70!important;text-shadow:none!important}
+.pause-mark{color:#3d6484!important}
+.pause-controls{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;align-items:stretch!important;
+}
+.pause-controls button{
+ min-height:44px!important;padding:8px 7px!important;border:1px solid #91aabd!important;
+ border-radius:12px!important;background:linear-gradient(145deg,#fff,#d6e4ed)!important;
+ color:#2c455b!important;font-size:11px!important;font-weight:950!important;
+ box-shadow:inset 0 1px 0 #fff,0 3px 8px #405b7033!important;
+}
+.pause-controls .resume-button{
+ grid-column:1/-1!important;width:100%!important;margin:0!important;min-height:51px!important;
+ border:2px solid #dcebf5!important;
+ background:linear-gradient(105deg,#147cf0,#2b80e8 40%,#d9435c 100%)!important;
+ color:#fff!important;font-size:14px!important;text-shadow:0 1px 3px #172a45a8!important;
+}
+.pause-controls #home-button,.pause-controls #newgame{
+ background:linear-gradient(145deg,#fff,#d6e4ed)!important;color:#2c455b!important;border-color:#91aabd!important;
+}
+.pause-controls .volume-control{
+ grid-column:1/-1!important;min-height:42px!important;
+ border:1px solid #a3b9c9!important;border-radius:12px!important;
+ background:linear-gradient(145deg,#f9fcff,#dce8f0)!important;color:#2b4358!important;
+}
+.pause-controls input{accent-color:#267be6!important}
+.pause-controls output{color:#345a79!important}
+.pause-controls #motion{grid-column:1/-1!important;width:75%!important;justify-self:center!important}
+.status{
+ background:linear-gradient(145deg,#f7fbff,#d7e5ee)!important;
+ border:1px solid #bdcfdd!important;color:#334d63!important;
+}
+.dialog{
+ border:1px solid #b2c7d7!important;border-radius:17px!important;
+ background:linear-gradient(145deg,#ffffff,#e4eef5)!important;color:#1e3448!important;
+ box-shadow:inset 0 1px 0 #fff,0 12px 30px #0008!important;
+}
+.dialog h3{color:#234862!important}
+.choices button{
+ border:1px solid #8fa9bd!important;background:linear-gradient(145deg,#fff,#d6e4ed)!important;
+ color:#29445b!important;box-shadow:inset 0 1px 0 #fff,0 3px 8px #304d6538!important;
+}
+.choices button.total{
+ border-color:#e9bf65!important;background:linear-gradient(145deg,#fff1c9,#dcb05a)!important;color:#60451c!important;
+}
+.dialog .small{display:inline-block!important;background:linear-gradient(145deg,#fff,#d6e4ed)!important;color:#29445b!important;border-color:#8fa9bd!important}
+
+/* Keep effects outside the board's playable cells and respect reduced-motion settings. */
+@media(max-width:380px){
+ .game-card{padding:21px 14px 17px!important}
+ .game-emblem{width:60px!important;height:60px!important}
+ .player-count-options{gap:6px!important}
+ .player-count-options button{min-height:44px!important;font-size:10px!important}
+ .pause-card{padding:19px 14px 15px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body::before,body::after{animation:none!important}
+ .game-card{animation:none!important}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -2142,13 +2501,14 @@ body{background:radial-gradient(ellipse at 50% 46%,#1a2b43 0%,#0d1728 70%)!impor
  <h1 id="overlay-title" class="overlay-title" hidden>PLAYER SELECT</h1><p id="overlay-copy" class="overlay-copy" hidden>Choose how many players will join this round.</p>
  <div id="main-menu-ui" class="main-menu-ui">
   <h1 class="menu-heading">Chawa Astha</h1>
-  <p class="menu-tagline">Strategy • Precision • Victory</p>
+  <p class="menu-tagline">A CLASSIC COIN STRATEGY GAME</p>
   <div class="main-menu-actions">
    <button type="button" id="menu-play" class="menu-play"><span class="menu-play-icon">▶</span> PLAY GAME</button>
+   <button type="button" id="menu-howto"><span class="menu-action-icon">▤</span> HOW TO PLAY</button>
    <button type="button" id="menu-settings"><span class="menu-action-icon">⚙</span> SETTINGS</button>
    <button type="button" id="menu-about"><span class="menu-action-icon">ⓘ</span> ABOUT</button>
   </div>
-  <div class="menu-footer"><span>✦</span> FOUR PLAYERS. ONE BOARD. <span>✦</span></div>
+  <div class="menu-footer"><span>✦</span> FOUR COLOURS. ONE BOARD. <span>✦</span></div>
  </div>
  <div id="menu-info-ui" class="menu-info-ui" hidden>
   <h1 id="menu-info-title">SETTINGS</h1>
@@ -2919,6 +3279,19 @@ document.getElementById('menu-play').addEventListener('click',()=>{
  if(copy){copy.textContent='Choose how many players will join this round.';copy.hidden=false;}
  if(primary){primary.hidden=false;primary.textContent='START GAME';primary.disabled=false;}
 });
+document.getElementById('menu-howto').addEventListener('click',()=>{
+ sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;menuSettingsHost.hidden=true;
+ document.getElementById('overlay-title').hidden=true;
+ document.getElementById('overlay-copy').hidden=true;
+ document.getElementById('overlay-primary').hidden=true;
+ document.getElementById('menu-info-title').textContent='HOW TO PLAY';
+ document.getElementById('menu-info-copy').innerHTML=
+  '<strong>Players</strong><br>Choose 2, 3 or 4 players. In 2-player mode, use Blue + Orange or Green + Red.<br><br>'+
+  '<strong>Toss and move</strong><br>Tap your active colour’s TOSS button. Use the available results to move a valid piece. Some results allow another toss under the game rules.<br><br>'+
+  '<strong>Safe points</strong><br>The four coloured cross boxes and the centre are safe. Other route boxes follow the capture rules.<br><br>'+
+  '<strong>Capture and inner route</strong><br>A capture is only allowed when the landing box has exactly one opponent colour represented. A successful capture unlocks that player’s inner route.<br><br>'+
+  '<strong>Home and finish</strong><br>Pieces return to their own home when captured. Bring all four of your pieces to the centre to win.';
+});
 document.getElementById('menu-settings').addEventListener('click',()=>{
  sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;document.getElementById('menu-info-title').textContent='SETTINGS';
  document.getElementById('menu-info-copy').textContent='Tune sound, music and motion for your game.';
@@ -2928,7 +3301,7 @@ document.getElementById('menu-settings').addEventListener('click',()=>{
 document.getElementById('menu-about').addEventListener('click',()=>{
  sfx('tap');mainMenu.hidden=true;menuInfo.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;menuSettingsHost.hidden=true;
  document.getElementById('menu-info-title').textContent='ABOUT';
- document.getElementById('menu-info-copy').textContent='Chawa Astha is a four-player coin strategy game. Choose your players, plan every move and race to the centre. Built for focused play, smart decisions and friendly competition.';
+ document.getElementById('menu-info-copy').textContent='Chawa Astha is an original four-colour coin strategy board game. Play locally with 2, 3 or 4 players, learn the rules, plan your moves and race to the centre. Designed for offline play on one device.';
 });
 document.getElementById('menu-info-back').addEventListener('click',()=>{
  sfx('tap');restoreMenuSettings();menuSettingsHost.hidden=true;menuInfo.hidden=true;mainMenu.hidden=false;document.getElementById('overlay-title').hidden=true;document.getElementById('overlay-copy').hidden=true;document.getElementById('overlay-primary').hidden=true;

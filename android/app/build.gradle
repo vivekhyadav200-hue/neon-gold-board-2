@@ -3,23 +3,50 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+def releaseStoreFile = System.getenv("CHAWA_RELEASE_STORE_FILE")
+
 android {
     namespace 'com.neongoldboard2.app'
-    compileSdk 35
+    compileSdk 36
+
     defaultConfig {
+        // Keep the existing application ID stable for future Play Store updates.
         applicationId 'com.neongoldboard2.app'
         minSdk 23
-        targetSdk 35
+        targetSdk 36
         versionCode 1
         versionName '1.0.0'
     }
+
+    signingConfigs {
+        release {
+            if (releaseStoreFile) {
+                storeFile file(releaseStoreFile)
+                storePassword System.getenv("CHAWA_RELEASE_STORE_PASSWORD")
+                keyAlias System.getenv("CHAWA_RELEASE_KEY_ALIAS")
+                keyPassword System.getenv("CHAWA_RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Debug builds remain installable for device testing.
+        }
+        release {
+            minifyEnabled false
+            if (releaseStoreFile) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+
     kotlinOptions {
         jvmTarget = '17'
     }
 }
-
-// Rebuild after animation and sound refinements.

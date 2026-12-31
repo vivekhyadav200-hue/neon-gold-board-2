@@ -67,9 +67,12 @@ class MainActivity : Activity() {
             super.onBackPressed()
             return
         }
-        web.evaluateJavascript(
-            "if(typeof gameStarted!=='undefined'&&gameStarted&&typeof pauseGame==='function'){pauseGame()}else{AndroidBackExit?.exit?.()}",
-            null
-        )
+        web.evaluateJavascript("String(typeof gameStarted!=='undefined'&&gameStarted)", null) { value ->
+            if (value == "\"true\"") {
+                web.evaluateJavascript("if(typeof pauseGame==='function')pauseGame()", null)
+            } else {
+                finish()
+            }
+        }
     }
 }

@@ -1858,6 +1858,96 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffe4a0!important;out
  .resume-button{min-height:38px!important;margin-top:6px!important}
 }
 
+
+/* Compact pause portal: preserve live board behind it and reuse player-selector button language. */
+.pause-overlay{
+  position:fixed!important;inset:0!important;z-index:12000!important;
+  display:none!important;align-items:center!important;justify-content:center!important;
+  padding:12px!important;overflow:hidden!important;
+  background:rgba(2,8,16,.34)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  pointer-events:auto!important;
+}
+.pause-overlay.show{display:flex!important}
+.pause-card{
+  box-sizing:border-box!important;position:relative!important;isolation:isolate!important;
+  width:min(330px,calc(100vw - 30px))!important;max-height:calc(100dvh - 28px)!important;
+  overflow:auto!important;padding:12px 13px 13px!important;
+  border:1.5px solid #d8b96f!important;border-radius:19px!important;
+  background:linear-gradient(145deg,#10243a 0%,#0b1c2d 58%,#071421 100%)!important;
+  color:#f7e6b7!important;text-align:center!important;
+  box-shadow:0 0 0 2px #d8b96f33,0 12px 34px #0009,inset 0 1px 0 #ffffff20!important;
+  overscroll-behavior:contain!important;
+}
+.pause-card::before{
+  content:""!important;position:absolute!important;z-index:0!important;inset:6px!important;
+  border:1px solid #d8b96f55!important;border-radius:14px!important;pointer-events:none!important;
+}
+.pause-card::after{display:none!important}
+.pause-brand,.pause-emblem{display:none!important}
+.pause-card h2{
+  position:relative!important;z-index:1!important;
+  margin:1px 0 10px!important;padding:2px 0 8px!important;
+  color:#ffe3a0!important;font-size:clamp(17px,4.8vw,21px)!important;
+  line-height:1.1!important;letter-spacing:.10em!important;font-weight:1000!important;
+  border-bottom:1px solid #d8b96f55!important;text-shadow:0 2px 8px #0009!important;
+}
+.pause-controls{
+  position:relative!important;z-index:1!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;align-items:stretch!important;
+}
+.pause-controls button{
+  box-sizing:border-box!important;min-width:0!important;min-height:39px!important;
+  padding:7px 6px!important;border:1px solid #8c713c!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#253b53,#0e1d2c)!important;
+  color:#f7e6b7!important;font-size:clamp(11px,3.2vw,13px)!important;
+  font-weight:950!important;letter-spacing:.025em!important;
+  box-shadow:inset 0 1px 0 #ffffff22,0 3px 8px #0006!important;
+  transition:transform .12s,filter .12s!important;
+}
+.pause-controls button:active{transform:translateY(1px) scale(.985)!important;filter:brightness(1.12)!important}
+.pause-controls #home-button,.pause-controls #newgame{
+  border-color:#8c713c!important;
+  background:linear-gradient(145deg,#253b53,#0e1d2c)!important;color:#f7e6b7!important;
+  box-shadow:inset 0 1px 0 #ffffff22,0 3px 8px #0006!important;
+}
+.pause-controls #sound,.pause-controls #music{
+  display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;
+  white-space:nowrap!important;overflow:hidden!important;
+}
+.pause-controls .volume-control{
+  box-sizing:border-box!important;display:grid!important;
+  grid-template-columns:1fr auto!important;grid-template-rows:auto auto!important;
+  align-items:center!important;gap:3px 6px!important;min-width:0!important;
+  padding:6px 8px!important;border:1px solid #8c713c!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#253b53,#0e1d2c)!important;
+  color:#f7e6b7!important;font-size:11px!important;font-weight:900!important;
+}
+.pause-controls .volume-control span{text-align:left!important}
+.pause-controls .volume-control output{color:#ffe3a0!important;text-align:right!important;font-size:11px!important}
+.pause-controls input[type="range"]{
+  grid-column:1/-1!important;width:100%!important;height:6px!important;margin:4px 0 1px!important;
+  accent-color:#e8c77a!important;
+}
+.pause-controls #motion{grid-column:1/-1!important;justify-self:center!important;width:62%!important;min-height:36px!important}
+.resume-button{
+  position:relative!important;z-index:1!important;display:block!important;
+  width:100%!important;min-height:42px!important;margin:9px 0 0!important;padding:8px 12px!important;
+  border:1.5px solid #ffe08a!important;border-radius:11px!important;
+  background:linear-gradient(145deg,#f4d47f,#9d6d25)!important;
+  color:#142033!important;font-size:14px!important;font-weight:1000!important;
+  box-shadow:0 0 0 2px #e8c77a22,0 4px 11px #0007,inset 0 1px 0 #fff9!important;
+}
+@media(max-height:620px){
+ .pause-card{padding:9px 11px 10px!important}
+ .pause-card h2{margin-bottom:7px!important;padding-bottom:6px!important}
+ .pause-controls{gap:5px!important}
+ .pause-controls button{min-height:34px!important;padding:5px!important}
+ .pause-controls .volume-control{padding:4px 6px!important}
+ .resume-button{min-height:36px!important;margin-top:6px!important}
+}
+
 </style></head><body><main class="app">
 <header class="top"><div class="top-actions"><button id="pause-button" type="button" aria-label="Pause game">Ⅱ Pause</button></div></header>
 <section class="players" id="topplayers"></section>
@@ -1957,8 +2047,9 @@ function homePieceLayout(items,homeOwner){
  if(items.length===5){
   /* The most recently arrived piece is the visual centre of a five-piece home stack. */
   const arrival=item=>Math.max(Number(item.piece.homeArrivalSeq)||0,Number(item.piece.stackArrivalSeq)||0);
-  const byArrival=items.slice().sort((a,b)=>arrival(a)-arrival(b)||a.p.id.localeCompare(b.p.id)||a.piece.id-b.piece.id);
-  const newest=byArrival[byArrival.length-1],others=byArrival.slice(0,-1);
+  const justArrived=homeLandingKey?items.find(item=>keyOf(item)===homeLandingKey):null;
+  const newest=justArrived||items.slice().sort((a,b)=>arrival(a)-arrival(b)||a.p.id.localeCompare(b.p.id)||a.piece.id-b.piece.id).pop();
+  const others=items.filter(item=>item!==newest);
   const cornerSlots=[[5,5],[64,5],[5,64],[64,64]];
   others.forEach((item,index)=>place(item,cornerSlots[index][0],cornerSlots[index][1],31));
   place(newest,32,32,36);
@@ -2129,73 +2220,69 @@ function coinRotationSound(){
  const ctx=getCaptureAudioContext();if(!ctx)return;
  try{
   if(ctx.state==="suspended")ctx.resume().catch(()=>{});
-  const now=ctx.currentTime,duration=1.62;
-  const master=ctx.createGain(),toneFilter=ctx.createBiquadFilter();
-  const outputLevel=Math.min(.94,.72*sfxVolume*1.7);
+  const now=ctx.currentTime,duration=1.58;
+  const master=ctx.createGain(),tone=ctx.createBiquadFilter(),softShelf=ctx.createBiquadFilter();
+  const level=Math.min(.82,.58*sfxVolume*1.35);
   master.gain.setValueAtTime(.0001,now);
-  master.gain.linearRampToValueAtTime(outputLevel,now+.04);
-  master.gain.setValueAtTime(outputLevel,now+1.34);
+  master.gain.linearRampToValueAtTime(level,now+.055);
+  master.gain.setValueAtTime(level*.94,now+1.18);
   master.gain.exponentialRampToValueAtTime(.0001,now+duration);
-  toneFilter.type="lowpass";
-  toneFilter.frequency.setValueAtTime(3000,now);
-  toneFilter.frequency.exponentialRampToValueAtTime(1180,now+duration);
-  toneFilter.Q.value=.48;
-  toneFilter.connect(master);master.connect(ctx.destination);
+  tone.type="lowpass";tone.frequency.setValueAtTime(3600,now);
+  tone.frequency.exponentialRampToValueAtTime(1550,now+duration);tone.Q.value=.42;
+  softShelf.type="highshelf";softShelf.frequency.value=2200;softShelf.gain.value=-5;
+  tone.connect(softShelf);softShelf.connect(master);master.connect(ctx.destination);
 
-  /* Soft, filtered rolling texture: plastic rattle rather than a metallic coin-spin tone. */
-  const length=Math.ceil(ctx.sampleRate*duration);
-  const buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
-  let seed=91731;
+  /* Warm, soft rolling bed with a smooth airy edge; no piercing metallic resonance. */
+  const length=Math.ceil(ctx.sampleRate*duration),buffer=ctx.createBuffer(1,length,ctx.sampleRate),data=buffer.getChannelData(0);
+  let seed=61379,smoothed=0;
   for(let i=0;i<length;i++){
    seed=(seed*16807)%2147483647;
-   const noise=(seed/2147483647)*2-1;
-   const time=i/ctx.sampleRate;
-   const flutter=.48+.30*Math.sin(2*Math.PI*17*time)+.16*Math.sin(2*Math.PI*31*time);
-   const swell=.78+.22*Math.sin(Math.PI*time/duration);
-   data[i]=noise*flutter*swell*.58;
+   const white=(seed/2147483647)*2-1;
+   smoothed=smoothed*.72+white*.28;
+   const t=i/ctx.sampleRate;
+   const flutter=.52+.20*Math.sin(2*Math.PI*13*t)+.10*Math.sin(2*Math.PI*23*t);
+   const settle=.92-.18*(t/duration);
+   data[i]=smoothed*flutter*settle*.75;
   }
-  const source=ctx.createBufferSource(),body=ctx.createBiquadFilter(),bodyGain=ctx.createGain();
-  source.buffer=buffer;body.type="bandpass";
-  body.frequency.setValueAtTime(760,now);
-  body.frequency.exponentialRampToValueAtTime(590,now+duration);
-  body.Q.value=.52;bodyGain.gain.value=.56*sfxVolume*1.35;
-  source.connect(body);body.connect(bodyGain);bodyGain.connect(toneFilter);
-  source.start(now);source.stop(now+duration);
+  const bed=ctx.createBufferSource(),bedFilter=ctx.createBiquadFilter(),bedGain=ctx.createGain();
+  bed.buffer=buffer;bedFilter.type="bandpass";bedFilter.frequency.setValueAtTime(920,now);
+  bedFilter.frequency.exponentialRampToValueAtTime(680,now+duration);bedFilter.Q.value=.38;
+  bedGain.gain.value=.36*sfxVolume*1.25;
+  bed.connect(bedFilter);bedFilter.connect(bedGain);bedGain.connect(tone);
+  bed.start(now);bed.stop(now+duration);
 
-  /* Small, soft plastic clacks that gradually settle as the toss finishes. */
+  /* Rounded plastic/wooden ticks: lightly pitched, irregular and progressively softer. */
   const taps=[];
-  for(let i=0;i<29;i++){
-   const progress=i/28;
-   const at=now+.025+progress*1.39+progress*progress*.11;
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),tapFilter=ctx.createBiquadFilter();
-   const basePitch=(178+(i%5)*17)*(1-progress*.24);
-   osc.type="triangle";
-   osc.frequency.setValueAtTime(basePitch,at);
-   osc.frequency.exponentialRampToValueAtTime(Math.max(78,basePitch*.62),at+.045);
-   tapFilter.type="lowpass";tapFilter.frequency.setValueAtTime(1250,at);tapFilter.frequency.exponentialRampToValueAtTime(720,at+.05);
-   gain.gain.setValueAtTime(.0001,at);
-   gain.gain.linearRampToValueAtTime((.040+(i%4)*.006)*sfxVolume*1.7,at+.004);
-   gain.gain.exponentialRampToValueAtTime(.0001,at+.052);
-   osc.connect(tapFilter);tapFilter.connect(gain);gain.connect(master);
-   osc.start(at);osc.stop(at+.058);taps.push(osc);
-   osc.onended=()=>{try{osc.disconnect();tapFilter.disconnect();gain.disconnect()}catch(e){}};
+  const count=25;
+  for(let i=0;i<count;i++){
+   const p=i/(count-1),at=now+.035+p*1.34+p*p*.12;
+   const osc=ctx.createOscillator(),env=ctx.createGain(),filter=ctx.createBiquadFilter();
+   const pitch=(225+(i%4)*19)*(1-p*.19);
+   osc.type="sine";osc.frequency.setValueAtTime(pitch,at);
+   osc.frequency.exponentialRampToValueAtTime(Math.max(105,pitch*.72),at+.052);
+   filter.type="lowpass";filter.frequency.setValueAtTime(1500,at);
+   filter.frequency.exponentialRampToValueAtTime(820,at+.065);filter.Q.value=.35;
+   const accent=(i%5===0?1.13:1);
+   env.gain.setValueAtTime(.0001,at);
+   env.gain.linearRampToValueAtTime((.034+(i%3)*.004)*sfxVolume*1.4*accent,at+.006);
+   env.gain.exponentialRampToValueAtTime(.0001,at+.075);
+   osc.connect(filter);filter.connect(env);env.connect(tone);
+   osc.start(at);osc.stop(at+.082);taps.push(osc);
+   osc.onended=()=>{try{osc.disconnect();filter.disconnect();env.disconnect()}catch(e){}};
   }
 
   let stopped=false;
   coinSpinVoice=()=>{
-   if(stopped)return;
-   stopped=true;
+   if(stopped)return;stopped=true;
    try{
-    const t=ctx.currentTime;
-    master.gain.cancelScheduledValues(t);
-    master.gain.setTargetAtTime(.0001,t,.025);
-    source.stop(t+.10);
-    taps.forEach(o=>{try{o.stop(t+.10)}catch(e){}});
-    setTimeout(()=>{try{toneFilter.disconnect();master.disconnect()}catch(e){}},180);
+    const t=ctx.currentTime;master.gain.cancelScheduledValues(t);
+    master.gain.setTargetAtTime(.0001,t,.035);
+    bed.stop(t+.12);taps.forEach(o=>{try{o.stop(t+.12)}catch(e){}});
+    setTimeout(()=>{try{tone.disconnect();softShelf.disconnect();master.disconnect()}catch(e){}},200);
    }catch(e){}
   };
   coinSpinUntil=performance.now()+duration*1000;
-  source.onended=()=>{if(typeof coinSpinVoice==="function")coinSpinVoice();};
+  bed.onended=()=>{if(typeof coinSpinVoice==="function")coinSpinVoice();};
  }catch(e){stopCoinRotationSound();}
 }
 function playTurnHandoff(){ /* Passing the turn is intentionally silent. */ }
